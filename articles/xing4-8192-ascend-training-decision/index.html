@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="中国电信开放 Xing4.1-Preview 权重与 32 页技术报告：MoE 架构总参数 2850 亿、单 token 激活 170 亿，用 8192 张昇腾 910C 与昇思 MindSpore 从头训练。报告把架构取舍、混合分片、算子调优和后训练底座写得足够细。跑分是第三方口径，吞吐与可用率提升是团队口径…"><meta name="keywords" content="Xing4.1-Preview, 昇腾 910C, MindSpore, HSDP, MoE, 国产算力, 技术报告"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/xing4-8192-ascend-training-decision/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/xing4-8192-ascend-training-decision/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/xing4-8192-ascend-training-decision/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/xing4-8192-ascend-training-decision/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/xing4-8192-ascend-training-decision/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="8192张卡训出285B，32页图纸全公开"><meta property="og:description" content="中国电信开放 Xing4.1-Preview 权重与 32 页技术报告：MoE 架构总参数 2850 亿、单 token 激活 170 亿，用 8192 张昇腾 910C 与昇思 MindSpore 从头训练。报告把架构取舍、混合分片、算子调优和后训练底座写得足够细。跑分是第三方口径，吞吐与可用率提升是团队口径，万亿模型仍在训练中。想把这套经验用在自己的集群上，先看图纸里哪些条件与自己相符。"><meta property="og:url" content="https://www.zouic.com/articles/xing4-8192-ascend-training-decision/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="8192张卡训出285B，32页图纸全公开"><meta name="twitter:description" content="中国电信开放 Xing4.1-Preview 权重与 32 页技术报告：MoE 架构总参数 2850 亿、单 token 激活 170 亿，用 8192 张昇腾 910C 与昇思 MindSpore 从头训练。报告把架构取舍、混合分片、算子调优和后训练底座写得足够细。跑分是第三方口径，吞吐与可用率提升是团队口径，万亿模型仍在训练中。想把这套经验用在自己的集群上，先看图纸里哪些条件与自己相符。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u4e2d\u56fd\u7535\u4fe1\u5f00\u653e Xing4.1-Preview \u6743\u91cd\u4e0e 32 \u9875\u6280\u672f\u62a5\u544a\uff1aMoE \u67b6\u6784\u603b\u53c2\u6570 2850 \u4ebf\u3001\u5355 token \u6fc0\u6d3b 170 \u4ebf\uff0c\u7528 8192 \u5f20\u6607\u817e 910C \u4e0e\u6607\u601d MindSpore \u4ece\u5934\u8bad\u7ec3\u3002\u62a5\u544a\u628a\u67b6\u6784\u53d6\u820d\u3001\u6df7\u5408\u5206\u7247\u3001\u7b97\u5b50\u8c03\u4f18\u548c\u540e\u8bad\u7ec3\u5e95\u5ea7\u5199\u5f97\u8db3\u591f\u7ec6\u3002\u8dd1\u5206\u662f\u7b2c\u4e09\u65b9\u53e3\u5f84\uff0c\u541e\u5410\u4e0e\u53ef\u7528\u7387\u63d0\u5347\u662f\u56e2\u961f\u53e3\u5f84\uff0c\u4e07\u4ebf\u6a21\u578b\u4ecd\u5728\u8bad\u7ec3\u4e2d\u3002\u60f3\u628a\u8fd9\u5957\u7ecf\u9a8c\u7528\u5728\u81ea\u5df1\u7684\u96c6\u7fa4\u4e0a\uff0c\u5148\u770b\u56fe\u7eb8\u91cc\u54ea\u4e9b\u6761\u4ef6\u4e0e\u81ea\u5df1\u76f8\u7b26\u3002", "headline": "8192\u5f20\u5361\u8bad\u51fa285B\uff0c32\u9875\u56fe\u7eb8\u5168\u516c\u5f00", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/xing4-8192-ascend-training-decision/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/xing4-8192-ascend-training-decision/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/xing4-8192-ascend-training-decision/", "name": "8192\u5f20\u5361\u8bad\u51fa285B\uff0c32\u9875\u56fe\u7eb8\u5168\u516c\u5f00", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u91c7\u7528 MoE \u67b6\u6784\uff0c\u603b\u53c2\u6570 2850 \u4ebf\u3001\u5355 token \u6fc0\u6d3b 170 \u4ebf\uff0c\u539f\u751f\u652f\u6301\u767e\u4e07 token \u4e0a\u4e0b\u6587\uff0c\u4e3b\u6253\u4ee3\u7801\u4e0e\u957f\u7a0b\u667a\u80fd\u4f53\u4efb\u52a1\u3002\u6743\u91cd\u4e0e API \u5df2\u5f00\u653e\uff0c\u9664 MindSpore \u683c\u5f0f\u5916\u8fd8\u63d0\u4f9b PyTorch \u683c\u5f0f\uff0c\u53ef\u7528 Transformers\u3001SGLang\u3001vLLM \u90e8\u7f72\u3002"}, "name": "Xing4.1-Preview \u7684\u6a21\u578b\u89c4\u683c\u662f\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u80fd\u3002\u8fd9\u4e9b\u6570\u5b57\u6765\u81ea\u56e2\u961f\u6280\u672f\u62a5\u544a\u4e0e\u76f4\u64ad\u62ab\u9732\uff0c\u5c5e\u4e8e\u56e2\u961f\u53e3\u5f84\uff0c\u672a\u89c1\u7b2c\u4e09\u65b9\u72ec\u7acb\u590d\u73b0\uff1bSuperCLUE \u7684 96.2 \u5206\u548c 73.3 \u5206\u662f\u7b2c\u4e09\u65b9\u699c\u5355\u53e3\u5f84\u4e14\u4f1a\u52a8\u6001\u53d8\u5316\u3002\u91c7\u8d2d\u524d\u8981\u7528\u81ea\u5df1\u7684\u8d1f\u8f7d\u548c\u96c6\u7fa4\u914d\u7f6e\u590d\u6d4b\u3002"}, "name": "\u62a5\u544a\u91cc\u7684 93% \u8bad\u7ec3\u6548\u7387\u548c 16.1% \u541e\u5410\u63d0\u5347\uff0c\u80fd\u5f53\u91c7\u8d2d\u9a8c\u6536\u503c\u5417\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u662f\u6a21\u578b\u53c2\u6570\uff0c\u800c\u662f\u5de5\u7a0b\u53d6\u820d\u7684\u6761\u4ef6\uff1a\u8d85\u8282\u70b9\u5185\u5916\u5e26\u5bbd\u5dee\u5f02\u660e\u663e\u65f6\u624d\u503c\u5f97\u8bd5\u6df7\u5408\u5206\u7247\uff0c\u957f\u5e8f\u5217\u624d\u6709\u9009\u62e9\u6027\u91cd\u8ba1\u7b97\u7684\u7a7a\u95f4\uff0cCPU \u7ed1\u6838\u4e0e\u6838\u9694\u79bb\u5728\u516b\u5343\u5361\u89c4\u6a21\u4e0b\u6709\u989d\u5916\u6536\u76ca\u3002\u7167\u642c\u589e\u5e45\u6570\u5b57\uff0c\u4e0d\u5982\u5148\u6838\u5bf9\u81ea\u5bb6\u96c6\u7fa4\u662f\u5426\u6ee1\u8db3\u8fd9\u4e9b\u524d\u63d0\u3002"}, "name": "\u8fd9\u4efd\u62a5\u544a\u5bf9\u81ea\u5efa\u96c6\u7fa4\u7684\u56e2\u961f\u6700\u6709\u7528\u7684\u90e8\u5206\u662f\u4ec0\u4e48\uff1f"}]}]}
+    </script>
+    
+    
+    <title>8192张卡训出285B，32页图纸全公开 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/xing4-8192-ascend-training-decision/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/xing4-8192-ascend-training-decision/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/xing4-8192-ascend-training-decision/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">8192张卡训出285B，32页图纸全公开</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">8192张卡训出285B，32页图纸全公开</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>11 月 28 日，中国电信把 Xing4.1-Preview 的权重和 32 页技术报告一起放了出去。全部公开，没有留一手。这类消息过去常见的是一句“成功跑通”配几张跑分图，这次递过来的是一套施工图纸：2850 亿总参数、单 token 激活 170 亿、百万上下文，8192 张昇腾 910C 加昇思 MindSpore 从头训完。图纸能不能照着盖，得先看它标了哪些尺寸、哪些只是样机上的验收值。</p><h2>图纸上写了什么</h2><p>报告把三件事摊开：架构怎么选、8192 张卡怎么带、智能体后训练怎么做。模型采用 MoE 架构，团队先给规模划了两条硬线：总参数低于 3000 亿、单 token 激活低于 200 亿。理由写在报告里：任务链越长，越需要大参数撑住规划与纠错，也越需要长上下文装下历史；但智能体往往连续多次调用模型，上下文越长，每一步的延迟都会在串行执行里累加。于是有了 2850 亿总参与 170 亿激活这组数。SuperCLUE 2026 年 11 月两个场景总榜上，智能体 96.2 分、代码 73.3 分，均列第三；榜单会动态变化，是第三方口径。比分数更值钱的，是后面那些怎么让卡不空转的记录。</p><h2>为什么把网络做宽做浅？</h2><p>团队点出昇腾 910C 的特点：矩阵计算能力强，向量计算和显存带宽相对受限。翻译成工地上的话，搅拌机很快，可运料的小车接不上，现场照样堵。参数预算相当的前提下，他们比过两套方案：60 层窄专家与 45 层宽专家。专家加宽后矩阵乘法的块更大，正好喂饱芯片擅长的矩阵算力；砍掉的 15 层，省下归一化、路由、调度这些偏向量和串行的开销。报告称仅这一项就把大规模训练吞吐提高约 10%。面对百万上下文，模型把 MoE 按需激活、MLA 压缩历史 KV、DSA 稀疏筛选和 IndexShare 每 4 层刷新索引串成流水线，256K 上下文下仿真预填充吞吐最高拉升 4.68 倍。这些是团队口径，不是独立复现。</p><h2>8192张卡怎样少干等</h2><p>千亿参数单卡装不下，常规做法是流水线并行，按层切开让几组卡接力。毛病也直白：前一组没算完，后面的卡只能站着。团队改用 HSDP 混合分片替掉流水线：同一个超节点内部互联快，参数拆散存到各卡、算到哪层就近凑齐；超节点之间网速慢，各留一份完整副本，算完统一同步一次。再配上“一边算当前层、一边提前传下一层数据”的重叠调度，显存扛住了，等待也省了。报告实测去掉流水线并行后训练吞吐提升 16.1%。更新参数的 Muon 优化器改为每组指定一张卡集中算完再分发，省去多卡重复计算。八千卡规模下，CPU 绑核与核隔离又带来 5% 至 10% 的提升。整套系统改造的端到端收益，团队给的是 15% 至 30%。</p><h2>93%是谁给的口径？</h2><p>直播里团队给了一个更直观的参照：业内此前流传早期 910B 开箱效率仅为 H200 十五分之一的说法，星辰团队在 910C 上开箱做到英伟达同等算力的 60%，从复用 FSDP 踩坑转向 HSDP，再做调度与算子协同，最终把训练效率拉到 93%；集群可用率 96% 以上，故障恢复从 3 小时压到分钟级。这几个数都来自团队自述，没有第三方独立验证，不能当采购验收值。截至 2026-11-29，公开可查的是报告、权重仓库、第三方榜单，以及团队直播里给出的这些口径。把口径写在句子里，比把它们单独摆成一栏更不容易被误读。</p><h2>跑分之外还留下什么？</h2><p>后训练部分有个叫 TeleGym 的执行底座，把沙盒环境、工作区、结果验收，以及自研 TeleAgent 和外部 Agent 框架接到同一套接口上。模型在真实环境里动手，“做了什么、结果对不对”的完整轨迹会送进策略优化。长程任务里任务长短不一、设备容易空转，TeleGym 把任务采样和参数更新拆到不同设备池异步推进，还加入部分轨迹续跑：策略权重更新时，没跑完的长任务暂停生成，留住工作区、会话和进度，换上新权重接着走，同时记下每段轨迹对应的策略版本。图纸不只画了模型的骨架，还画了它怎么在工位上被反复纠正。</p><h2>一张图纸给谁用</h2><p>权重已经开放，原生 MindSpore 格式外还有转换好的 PyTorch 格式，可经 Transformers、SGLang、vLLM 部署。官方估算显示，BF16 权重本身约需 8 张 80GB 显卡的显存，上下文越长还要留出更多资源。想跑代码任务或长文档，先接 API 比先攒多卡环境实际。对训练团队，这份报告的用法不是照抄参数，而是拿它对照自己的集群：有没有明显的超节点内外带宽差异，混合分片才值得优先试；有没有长序列导致的显存压力，选择性重计算才有用。报告里的增幅是在特定配置上测出来的，直接搬进自家预算，等于拿别人的施工图量自家的地基。</p><h2>万亿模型的暗坑</h2><p>报告结尾透露，团队正在昇腾平台上训练该系列的万亿参数模型。直播里他们也讲了从 285B 走到万亿时冒出来的怪象：曾出现损失比 285B 更低、评测却反而不如的情况，最后查出是被容忍的训推误差作祟，从 FFN 到 Attention 逐层对齐压进 8e-8 才恢复正常；同一批在 285B 上安然无恙的数据，到万亿模型上也会出现毛刺。这些坑写在图纸边上，比模型参数更值钱。一个生态开始公开自己踩过的坑，说明它不再只靠高光片段撑场面。</p><h2>图纸摊开之后</h2><p>8192 张卡、2850 亿参数、32 页报告，三个数字里最容易被忽略的是最后一个。模型权重可以开源，榜单分数会随时间变化，真正难复制的是把八千张卡组织成一台机器的工程经验。这份图纸把它写成可查的层数、分片方式、吞吐增幅和失败案例，后来者至少知道从哪一步开始验证。图纸不会替谁盖好楼，但它让“能不能建”这个问题，第一次有了按图核对的答案。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Xing4.1-Preview 的模型规格是什么？</h3><p class="faq-a">采用 MoE 架构，总参数 2850 亿、单 token 激活 170 亿，原生支持百万 token 上下文，主打代码与长程智能体任务。权重与 API 已开放，除 MindSpore 格式外还提供 PyTorch 格式，可用 Transformers、SGLang、vLLM 部署。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>报告里的 93% 训练效率和 16.1% 吞吐提升，能当采购验收值吗？</h3><p class="faq-a">不能。这些数字来自团队技术报告与直播披露，属于团队口径，未见第三方独立复现；SuperCLUE 的 96.2 分和 73.3 分是第三方榜单口径且会动态变化。采购前要用自己的负载和集群配置复测。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>这份报告对自建集群的团队最有用的部分是什么？</h3><p class="faq-a">不是模型参数，而是工程取舍的条件：超节点内外带宽差异明显时才值得试混合分片，长序列才有选择性重计算的空间，CPU 绑核与核隔离在八千卡规模下有额外收益。照搬增幅数字，不如先核对自家集群是否满足这些前提。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261106a"
+            data-api="https://waedon.pythonanywhere.com" data-site="zouic"></script>
+    
+    <img src="https://waedon.pythonanywhere.com/pixel?path=/articles/xing4-8192-ascend-training-decision/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
