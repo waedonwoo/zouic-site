@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="DeepSeek hat produktionsreifen DeepInfer-Inferenzcode für Huawei Ascend offengelegt, mit Offline-Inferenz und Unterstützung für DeepSeek-V4.1-Flash.…"><meta name="keywords" content="DeepInfer, Ascend, DeepSeek, Inferenz-Deployment, Time to First Token, heimische Rechenleistung"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/de/articles/deepinfer-ascend-deploy-checklist/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/deepinfer-ascend-deploy-checklist/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/deepinfer-ascend-deploy-checklist/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/deepinfer-ascend-deploy-checklist/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/deepinfer-ascend-deploy-checklist/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst prüft"><meta property="og:description" content="DeepSeek hat produktionsreifen DeepInfer-Inferenzcode für Huawei Ascend offengelegt, mit Offline-Inferenz und Unterstützung für DeepSeek-V4.1-Flash. Offizielle Werte auf der Ascend 950DT-PC16 UBL128 nennen 277 ms P50 bis zum ersten Token bei etwa 98K Eingabe-Token und 138 Ausgabe-Token pro Sekunde. Bevor man den Code ins eigene Rechenzentrum holt: Kompatibilität, dann Latenz, dann Rechnung prüfen."><meta property="og:url" content="https://www.zouic.com/de/articles/deepinfer-ascend-deploy-checklist/"><meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC – Plattform für Open-Source-Entwicklungsboards · GeekWeidong"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst prüft"><meta name="twitter:description" content="DeepSeek hat produktionsreifen DeepInfer-Inferenzcode für Huawei Ascend offengelegt, mit Offline-Inferenz und Unterstützung für DeepSeek-V4.1-Flash. Offizielle Werte auf der Ascend 950DT-PC16 UBL128 nennen 277 ms P50 bis zum ersten Token bei etwa 98K Eingabe-Token und 138 Ausgabe-Token pro Sekunde. Bevor man den Code ins eigene Rechenzentrum holt: Kompatibilität, dann Latenz, dann Rechnung prüfen."><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "DeepSeek hat produktionsreifen DeepInfer-Inferenzcode f\u00fcr Huawei Ascend offengelegt, mit Offline-Inferenz und Unterst\u00fctzung f\u00fcr DeepSeek-V4.1-Flash. Offizielle Werte auf der Ascend 950DT-PC16 UBL128 nennen 277 ms P50 bis zum ersten Token bei etwa 98K Eingabe-Token und 138 Ausgabe-Token pro Sekunde. Bevor man den Code ins eigene Rechenzentrum holt: Kompatibilit\u00e4t, dann Latenz, dann Rechnung pr\u00fcfen.", "headline": "277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst pr\u00fcft", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "de", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/deepinfer-ascend-deploy-checklist/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/deepinfer-ascend-deploy-checklist/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/deepinfer-ascend-deploy-checklist/", "name": "277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst pr\u00fcft", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Laut DeepSeek bietet die offengelegte DeepInfer-Version Offline-Inferenz f\u00fcr DeepSeek-V4.1-Flash und unterst\u00fctzt NVIDIA-SM100-GPUs sowie Huawei-Ascend-950-NPUs mit aarch64-Host. Vor dem Deployment sollten exakte Versionen im Repository gepr\u00fcft werden."}, "name": "Welche Hardware und Modelle unterst\u00fctzt die Ver\u00f6ffentlichung?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Werte wurden unter konkreten Bedingungen ver\u00f6ffentlicht: Ascend 950DT-PC16 UBL128, durchschnittliche Eingabel\u00e4nge etwa 98K Token. 277 ms sind die P50-Zeit bis zum ersten Token, 138 Token pro Sekunde die Einstrom-Geschwindigkeit; Eingabel\u00e4nge, Parallelit\u00e4t und Hardware ver\u00e4ndern das Ergebnis."}, "name": "Kann man 277 ms und 138 Token pro Sekunde direkt \u00fcbernehmen?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Es handelt sich um einen zu Nebenlastpreisen umgerechneten Einnahmewert, der Dienstqualit\u00e4t und wirtschaftlichen Ertrag illustrieren soll, nicht um eine Renditezusage. Tats\u00e4chliche Einnahmen h\u00e4ngen von Nebenlastpreis, effektiver Auslastung und abgeschlossenen Anfragen je Stunde ab."}, "name": "Ist 118 Yuan pro Karte und Stunde eine Garantie?"}]}]}
+    </script>
+    
+    
+    <title>277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst prüft</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="Hauptnavigation"><div class="container"><a class="navbar-brand" href="/de/" aria-label="ZouIC-Startseite"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Navigation umschalten"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/de/">Startseite</a></li><li class="nav-item"><a class="nav-link" href="/de/all-projects/">Open-Source-Projekte</a></li><li class="nav-item"><a class="nav-link" href="/de/boards/">Open-Source-Boards</a></li><li class="nav-item"><a class="nav-link" href="/de/board-guide/">Dokumentation</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/de/services/component-matching/">Geschäftskontakt</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            Mehr
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/de/products/"><i class="fas fa-box me-2"></i>Produkte</a></li><li><a class="dropdown-item" href="/de/services/"><i class="fas fa-cogs me-2"></i>Leistungen</a></li><li><a class="dropdown-item" href="/de/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>elektronische BauteileVermittlung</a></li><li><a class="dropdown-item" href="/de/news/"><i class="fas fa-newspaper me-2"></i>Neuigkeiten</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/tutorials/"><i class="fas fa-graduation-cap me-2"></i>Anleitungen</a></li><li><a class="dropdown-item" href="/de/documentation/"><i class="fas fa-book me-2"></i>Dokumentation</a></li><li><a class="dropdown-item" href="/de/resources/"><i class="fas fa-compass me-2"></i>Ressourcennavigation</a></li><li><a class="dropdown-item" href="/de/rank/"><i class="fas fa-trophy me-2"></i>GeekBoard</a></li><li><a class="dropdown-item" href="/de/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>Online-Werkzeuge</a></li><li><a class="dropdown-item" href="/de/tools/"><i class="fas fa-calculator me-2"></i>Hardware calculators</a></li><li><a class="dropdown-item" href="/de/cases/"><i class="fas fa-briefcase me-2"></i>Projektbeispiele</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/open-source/"><i class="fas fa-code-branch me-2"></i>Open-Source-Projekte</a></li><li><a class="dropdown-item" href="/de/articles/"><i class="fas fa-pen-fancy me-2"></i>Fachbeiträge</a></li><li><a class="dropdown-item" href="/de/contribute/"><i class="fas fa-handshake me-2"></i>Mitwirken</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/dashuju/"><i class="fas fa-chart-line me-2"></i>Datenübersicht</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/de/search/"><i class="fas fa-search me-1"></i>Suche</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="Boards, Projekte oder Schlagworte suchen …" aria-label="Suchen" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="Suchtyp:"><option value="">Alle Kategorien</option><option value="board">Open-Source-Boards</option><option value="project">Open-Source-Projekte</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="Suchen"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="Smart-Suche öffnen"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> Deutsch
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/deepinfer-ascend-deploy-checklist/"><i class="fas fa-language me-2"></i> Chinesisch
+                            </a></li><li><a class="dropdown-item" href="/en/articles/deepinfer-ascend-deploy-checklist/"><i class="fas fa-language me-2"></i> Englisch
+                            </a></li><li><a class="dropdown-item" href="/de/articles/deepinfer-ascend-deploy-checklist/"><i class="fas fa-language me-2"></i> Deutsch
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/de/">Startseite</a></li><li class="breadcrumb-item"><a href="/de/articles/">Fachbeiträge</a></li><li class="breadcrumb-item active" aria-current="page">277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst prüft</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">Frei zugänglich · Weitergabe erwünscht</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">277 Millisekunden bis zum ersten Token: Was man an Ascend-Inferenzcode zuerst prüft</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">Notizen zur Compute-Branche · GeekWaedon @GeekWaedon</p><p class="text-secondary text-sm mt-4">GeekWaedon @GeekWaedon · November 2026</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p><strong>Zuerst das Repository klonen, noch keinen Spitzenwert messen. Am 1. Dezember veröffentlichte DeepSeek produktionsreifen DeepInfer-Code für Huawei Ascend unter github.com/deepseek-ai/DeepInfer. Die Version bietet Offline-Inferenz, unterstützt DeepSeek-V4.1-Flash und deckt NVIDIA-SM100-GPUs sowie Ascend-950-NPUs mit aarch64-Host ab. Den Code ins Rack zu holen gleicht dem Heben eines Motors auf den Montagebock: Passform prüfen, Kaltstart anhören, dann sehen, wie weit er läuft.</strong></p><h2>Zuerst das Repository klonen</h2><p>Kompatibilität steht vor Leistung. DeepSeek zufolge optimiert die Version systematisch Kernoperatoren, Kommunikation und Speicherverwaltung, Inferenzablauf und Aufgabenplanung, damit Produktionsinferenz auf Ascend läuft; der Code habe bereits großen Nutzerverkehr für DeepSeek-V4.1-Flash getragen. Engineeringseitig sind drei Dinge zu bestätigen: ein aarch64-Host, eine NPU in der unterstützten Liste und die unterstützte Modellversion. Mit einem nahen Verwandten zu improvisieren ist riskant: Operator-Optimierungen hängen an der Hardwaregeneration, eine Generation daneben kann eine andere Binärdatei bedeuten. Schreiben Sie diese drei Zeilen ins Deployment-Protokoll, damit spätere Unterschiede einen Ausgangspunkt haben. Auch am Montagebock gilt: Zahlen vor übereinstimmendem Werkzeug zählen nicht.</p><h2>Was wird geprüft?</h2><p>Prüfen Sie in fester Reihenfolge drei Dinge: Es startet, es liefert stabile Ausgaben, es reproduziert die genannten Bedingungen. Starten heißt, Abhängigkeiten und Treiber passen zum Repository. Stabile Ausgaben heißen, dass lange Eingaben nicht abbrechen oder driftend werden. Reproduzieren heißt, Eingabelänge, Parallelität und Maschinentyp festzuhalten. Die offiziellen Bedingungen sind konkret: eine Ascend 950DT-PC16 UBL128 und durchschnittlich etwa 98K Eingabe-Token. Wer mit kürzeren Eingaben testet und mit offiziellen Werten vergleicht, vermischt zwei Prüfungen. In der Werkstatt probe laufen zu lassen und dann Last aufzubringen ist sinnvoll; hier genauso. Erst die berichteten Bedingungen nachbauen, dann über die eigene Last sprechen.</p><h2>277 ms richtig hören</h2><p>Die nützlichste offizielle Zahl ist die P50-Zeit bis zum ersten Token von 277 ms: Wie lange dauert es, bis das erste Zeichen erscheint? Sie muss mit der durchschnittlichen Eingabe von etwa 98K Token gelesen werden; kürzere oder längere Eingaben verändern sie. Die zweite Zahl sind 138 Ausgabe-Token pro Sekunde und beschreiben, was nach dem ersten Token passiert. Erstes Token ist die Zündung, Ausgabegeschwindigkeit der Gleichlauf. Wer nur auf den Gleichlauf achtet, quält interaktive Nutzer; wer nur auf die Zündung achtet, unterschätzt lange Antworten. Speichern Sie zwei Kurven: Latenz bis zum ersten Token nach Eingabelänge und Ausgabegeschwindigkeit nach Parallelität. Wenn Nutzer später sagen, es sei langsamer geworden, wissen Sie, welche von beiden sich geändert hat.</p><h2>138 Token pro Sekunde</h2><p>138 Ausgabe-Token pro Sekunde im Einzelstrom heißt je nach Länge und Zeilenumbrüchen mehrere Sekunden Warten auf eine Antwort von einigen hundert Zeichen. Das ist keine allgemeine Konstante: Die offizielle Zahl nennt Maschine, Eingabelänge und Produktionsverkehr, aber keine vollständige Tabelle für alle Parallelitätsstufen. Führen Sie zehn echte Prompts aus, notieren Sie Zeit bis zum ersten Token und Fertigstellungszeit, und vergleichen Sie mit dem, was Ihr Produkt toleriert. Ein Support-Bot darf früh streamen und später auffüllen; Stapeljobs interessieren sich für die Gesamtlaufzeit. Dieselbe Geschwindigkeit bedeutet in verschiedenen Produkten Unterschiedliches. Geschwindigkeit in Wartezeit zu übersetzen hilft mehr als sie in eine Einkaufstabelle zu kopieren.</p><h2>118 Yuan je Karte und Stunde</h2><p>Die dritte offizielle Zahl ist ein umgerechneter Einnahmewert von rund 118 Yuan je Karte und Stunde zu Nebenlastpreisen. Er lässt sich leicht als Garantie lesen, dass jede Karte so viel verdient. Vorsichtiger gelesen: Es ist ein Einnahmewert unter bestimmter Maschine, Verkehrsmischung und Nebenlastannahme und zeigt, dass Dienstqualität und Ertrag zusammenpassen können, keine Preisliste mit Garantie. Rechnen Sie selbst mit drei Variablen: tatsächlicher Nebenlastpreis, effektive Auslastung und abgeschlossene Anfragen pro Stunde. Denken Sie an eine Karte, die zwölf Stunden täglich zu Nebenlastpreisen und zur Hälfte ausgelastet läuft; der Vergleichswert muss reduziert werden. Zuerst die Auslastung, dann der Ertrag; umgekehrt entstehen Phantasiebudgets.</p><h2>Ist ein Spitzenwert ein Versprechen?</h2><p>DeepSeek sagt, der vollständige Quellcode werde offengelegt, damit mehr Teams auf heimischer Rechenleistung deployen und optimieren können. Das ist eine Richtung, kein Versprechen. Offen ist ein reproduzierbarer Ausgangspunkt: Operatoren, Kommunikation, Speicherverwaltung, Inferenzablauf und Planung. Das Verhalten auf einer konkreten Maschine hängt weiterhin von Treibern, Modellversionen, Eingabeverteilung und Parallelität ab. Die Herstellerbeschreibung von erstklassiger Latenz und Wirtschaftlichkeit ist eine Selbstaussage ohne einheitlichen Drittanbieter-Vergleich. Sie als bereits gleichwertig mit anderer Architektur zu schreiben, geht zu weit. Treffender: Der Nicht-CUDA-Pfad hat heute Produktionszahlen zum Nachsehen und herunterladbaren Code zum Nachvollziehen, und das wiegt mehr als jeder Spitzenwert.</p><h2>Wo hört Reproduktion auf?</h2><p>Reproduktion hat zwei Schichten. Funktional bedeutet: dasselbe Modell, dieselbe Maschine und derselbe Code liefern Ergebnisse; das trägt das Repository. Leistungsmäßig heißt es ähnliche Latenz und Durchsatz unter gleichen Bedingungen, empfindlicher gegenüber Software- und Hardwareversionen und vollständig protokollierten Parametern. Schreiben Sie beides getrennt in Abnahmeberichte. Funktional bestanden ist nicht leistungsmäßig bestanden; leistungsmäßig bestanden überträgt sich nicht auf andere Lasten. Noch eine Grenze: Die Herstellervergleichstabelle nutzte unterschiedliche Kartenverhältnisse, Zahlen lassen sich nicht spaltenweise subtrahieren. Vermerken Sie im Bericht, dass nur die veröffentlichten Bedingungen nachgestellt wurden, und extrapolieren Sie nicht auf alle Szenarien.</p><h2>Bevor Karten getauscht werden</h2><p>Was dieser Code wirklich ändert, ist nicht eine stärkere Karte, sondern ein Weg, den ein Team selbst prüfen kann. Die Diskussion kann von „läuft es?“ zu „unter welchen Bedingungen und wie gut?“ übergehen, weil Produktionsverkehrsdaten und herunterladbarer Quellcode nebeneinander stehen. Am 2. Dezember 2026 sind Mitteilung, Repository und veröffentlichte Bedingungen prüfbar; umfangreiche Nachmessungen durch Dritte fehlen. Reproduzieren Sie einmal unter den berichteten Bedingungen und fahren Sie dann eine Woche mit eigenem Verkehr, mit Latenz bis zum ersten Token, Ausgabegeschwindigkeit, Auslastung und Rechnung nebeneinander. Der Motor liegt auf dem Bock. Jetzt den Schlüssel drehen und zuhören.</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">Häufige Fragen</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Welche Hardware und Modelle unterstützt die Veröffentlichung?</h3><p class="faq-a">Laut DeepSeek bietet die offengelegte DeepInfer-Version Offline-Inferenz für DeepSeek-V4.1-Flash und unterstützt NVIDIA-SM100-GPUs sowie Huawei-Ascend-950-NPUs mit aarch64-Host. Vor dem Deployment sollten exakte Versionen im Repository geprüft werden.</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Kann man 277 ms und 138 Token pro Sekunde direkt übernehmen?</h3><p class="faq-a">Nein. Die Werte wurden unter konkreten Bedingungen veröffentlicht: Ascend 950DT-PC16 UBL128, durchschnittliche Eingabelänge etwa 98K Token. 277 ms sind die P50-Zeit bis zum ersten Token, 138 Token pro Sekunde die Einstrom-Geschwindigkeit; Eingabelänge, Parallelität und Hardware verändern das Ergebnis.</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Ist 118 Yuan pro Karte und Stunde eine Garantie?</h3><p class="faq-a">Nein. Es handelt sich um einen zu Nebenlastpreisen umgerechneten Einnahmewert, der Dienstqualität und wirtschaftlichen Ertrag illustrieren soll, nicht um eine Renditezusage. Tatsächliche Einnahmen hängen von Nebenlastpreis, effektiver Auslastung und abgeschlossenen Anfragen je Stunde ab.</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/de/articles/" class="btn-zouic">Fachbeiträge</a><a href="/de/boards/" class="btn-zouic">Entwicklungsboards</a><a href="/de/compare/" class="btn-zouic btn-zouic-primary">Board-Vergleich</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">Wöchentliche Updates von @GeekWaedon</h3><p class="text-secondary text-sm mb-4 mb-lg-0">Board-Empfehlungen, Projektanalysen und Tipps aus der Hardware-Entwicklung – zuerst auf WeChat und im Knowledge Planet.</p></div><div class="col-lg-5"><a href="/de/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">So folgen Sie mir</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> Wöchentlich kuratierte Board-Empfehlungen</span><span class="newsletter-benefit"><i class="fas fa-check"></i> Exklusive Projektanalysen</span><span class="newsletter-benefit"><i class="fas fa-check"></i> Aktualisiert auf WeChat und im Knowledge Planet</span></div></div></div></div></div></section><section class="py-4" aria-label="Hergestellt von"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">Erstellt von GeekWaedon <span>@GeekWaedon</span></div><div class="author-card-bio">Hardware-Bastler und KI-Praktiker. Diese gesamte Website wurde mit KI-Werkzeugen selbst gebaut.</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>Meinem Knowledge Planet beitreten</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>WeChat: nach „GeekWaedon“ suchen</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/de/" class="footer-brand" aria-label="ZouIC-Startseite"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">Ausgewählte Open-Source-Hardwareprojekte von Plattformen weltweit · Ausschließlich als Referenz für Entwickler</p><p class="footer-business-contact">
+                        Geschäftskontakt &amp; Bauteilbeschaffung:
+                        <a href="mailto:waedon@zouic.com?subject=Gesch%C3%A4ftliche%20Anfrage"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            Hergestellt von · <strong>GeekWaedon</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> Hardware-Enthusiast</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> KI-Praktiker</span><a href="/de/services" class="footer-slash-tag footer-slash-tag--highlight" title="WeCom-Lösungsanbieter"><i class="fab fa-weixin"></i> WeCom-Lösungsanbieter
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Knowledge Planet · GeekWaedon" title="Knowledge Planet · GeekWaedon"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Toutiao · GeekWaedon" title="Toutiao · GeekWaedon"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="iQIYI · GeekWaedon" title="iQIYI · GeekWaedon"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Weibo · @GeekWaedon" title="Weibo · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Zhihu · GeekWaedon" title="Zhihu · GeekWaedon"><i class="fab fa-zhihu"></i></a><a href="/de/#follow" class="footer-social-link" aria-label="WeChat-Offizieller Account · GeekWaedon" title="WeChat-Offizieller Account · GeekWaedon"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Douyin · GeekWaedon" title="Douyin · GeekWaedon"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WeChat Channels · GeekWaedon" title="WeChat Channels · GeekWaedon"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Bilibili · GeekWaedon" title="Bilibili · GeekWaedon"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Tencent News · GeekWaedon" title="Tencent News · GeekWaedon"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Produkte</h5><ul><li><a href="/de/products/">Produkte</a></li><li><a href="/de/services/">Leistungen</a></li><li><a href="/de/services/website-building/">Website-Erstellung</a></li><li><a href="/de/services/component-matching/">elektronische BauteileVermittlung</a></li><li><a href="/de/news/">Neuigkeiten</a></li><li><a href="/de/boards/">Entwicklungsboards</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Ressourcen</h5><ul><li><a href="/de/board-guide/">Leitfaden zur Board-Auswahl</a></li><li><a href="/de/compare/">Board-Vergleich</a></li><li><a href="/de/tutorials/">Anleitungen</a></li><li><a href="/de/documentation/">Dokumentation</a></li><li><a href="/de/online-tools/">Online-Werkzeuge</a></li><li><a href="/de/tools/">Hardware calculators</a></li><li><a href="/de/cases/">Projektbeispiele</a></li><li><a href="/de/help/">Dokumentation</a></li><li><a href="/de/games/resistor/">Widerstands-Farbcode-Quiz</a></li><li><a href="/de/dashuju/">Datenübersicht</a></li><li><a href="/de/rank/">GeekBoard</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Open Source</h5><ul><li><a href="/de/open-source/">Open-Source-Projekte</a></li><li><a href="/de/all-projects/">Alle Projekte</a></li><li><a href="/de/articles/">Fachbeiträge</a></li><li><a href="/de/contribute/">Mitwirken</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>Über</h5><ul><li><a href="/de/about/">Über uns</a></li><li><a href="/de/about/#contact">Kontakt</a></li><li><a href="/de/licenses/">Open-Source-Lizenzen</a></li><li><a href="/de/pricing/">Preise</a></li><li><a href="/de/privacy/">Datenschutz</a></li><li><a href="/de/terms/">Nutzungsbedingungen</a></li><li><a href="/de/refund/">Rückerstattung</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">Beliebte Kategorien</span><div class="footer-category-links"><a href="/de/category/">alle</a><a href="/de/category/fpga/">FPGA</a><a href="/de/category/general/">Allgemein</a><a href="/de/category/ai_hardware/">KI-Hardware</a><a href="/de/category/vision/">Computer Vision</a><a href="/de/category/esp32/">ESP32</a><a href="/de/category/robotics/">Robotik</a><a href="/de/source/github/">GitHub</a><a href="/de/source/hackster/">Hackster.io</a><a href="/de/resources/">Ressourcennavigation</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="GeekWaedon" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">Allein entwickelt von GeekWaedon (@GeekWaedon) · <span style="color:#a78bfa;">Mensch und KI, Seite an Seite</span></div><div class="text-xs text-secondary">Ein Ein-Personen-Projekt, betrieben von einem echten Menschen: Website-Aufbau, Datenabgleich, Artikel und Grafiken stammen von mir (mit Unterstützung einiger KI-Agenten). <a href="/de/about/" class="text-primary" style="text-decoration:none;">Die Person dahinter kennenlernen →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. Alle Rechte vorbehalten.</p><p>Die hier gebündelten Projekte dienen ausschließlich als Referenz für Entwickler: ZouIC verweist auf sie und hostet weder Code noch Dateien; Urheberrecht und Lizenz verbleiben bei den Autoren. Einzelheiten finden Sie auf der <a href="/de/licenses/">Open-Source-Lizenzen</a> Seite.</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="Nach oben"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="Intelligente Suche auf der Website"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="Boards, Projekte und Artikel suchen oder Frage eintippen…"
+                       aria-label="Intelligente Suche auf der Website"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> Auswählen</span><span><kbd>↵</kbd> Öffnen</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> Kopiert';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('Aus Favoriten entfernt');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('Zu Favoriten hinzugefügt');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261106a"
+            data-api="https://waedon.pythonanywhere.com" data-site="zouic"></script>
+    
+    <img src="https://waedon.pythonanywhere.com/pixel?path=/articles/deepinfer-ascend-deploy-checklist/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=de-DE'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
