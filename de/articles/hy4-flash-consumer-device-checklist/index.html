@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="Tencent Hunyuan meldet, dass die täglichen Token-Aufrufe der Hy4-Serie erstmals 100 Billionen überschritten. Nach dem internen WorkIndex-Benchmark kostet…"><meta name="keywords" content="Tencent Hunyuan, Hy4 flash, GGUF, Consumer-Deployment, Cache-Treffer, Inferenzkosten"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/de/articles/hy4-flash-consumer-device-checklist/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/hy4-flash-consumer-device-checklist/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/hy4-flash-consumer-device-checklist/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/hy4-flash-consumer-device-checklist/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/hy4-flash-consumer-device-checklist/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="30 Prozent Gewichte auf Consumer-Hardware: Was zuerst geprüft wird"><meta property="og:description" content="Tencent Hunyuan meldet, dass die täglichen Token-Aufrufe der Hy4-Serie erstmals 100 Billionen überschritten. Nach dem internen WorkIndex-Benchmark kostet eine Hy4-flash-Aufgabe etwa ein Zwanzigstel einer Hy4-Aufgabe, mit 0,5 Yuan für Eingaben, 2 Yuan für Ausgaben und 0,02 Yuan für Cache-Treffer je Million Token. Das kleinste GGUF-quantierte Gewicht soll etwa 30 Prozent des Originals umfassen und auf Consumer-Geräten laufen. Vor der lokalen Installation ist einiges zu prüfen."><meta property="og:url" content="https://www.zouic.com/de/articles/hy4-flash-consumer-device-checklist/"><meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC – Plattform für Open-Source-Entwicklungsboards · GeekWeidong"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="30 Prozent Gewichte auf Consumer-Hardware: Was zuerst geprüft wird"><meta name="twitter:description" content="Tencent Hunyuan meldet, dass die täglichen Token-Aufrufe der Hy4-Serie erstmals 100 Billionen überschritten. Nach dem internen WorkIndex-Benchmark kostet eine Hy4-flash-Aufgabe etwa ein Zwanzigstel einer Hy4-Aufgabe, mit 0,5 Yuan für Eingaben, 2 Yuan für Ausgaben und 0,02 Yuan für Cache-Treffer je Million Token. Das kleinste GGUF-quantierte Gewicht soll etwa 30 Prozent des Originals umfassen und auf Consumer-Geräten laufen. Vor der lokalen Installation ist einiges zu prüfen."><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "Tencent Hunyuan meldet, dass die t\u00e4glichen Token-Aufrufe der Hy4-Serie erstmals 100 Billionen \u00fcberschritten. Nach dem internen WorkIndex-Benchmark kostet eine Hy4-flash-Aufgabe etwa ein Zwanzigstel einer Hy4-Aufgabe, mit 0,5 Yuan f\u00fcr Eingaben, 2 Yuan f\u00fcr Ausgaben und 0,02 Yuan f\u00fcr Cache-Treffer je Million Token. Das kleinste GGUF-quantierte Gewicht soll etwa 30 Prozent des Originals umfassen und auf Consumer-Ger\u00e4ten laufen. Vor der lokalen Installation ist einiges zu pr\u00fcfen.", "headline": "30 Prozent Gewichte auf Consumer-Hardware: Was zuerst gepr\u00fcft wird", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "de", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/hy4-flash-consumer-device-checklist/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/hy4-flash-consumer-device-checklist/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/hy4-flash-consumer-device-checklist/", "name": "30 Prozent Gewichte auf Consumer-Hardware: Was zuerst gepr\u00fcft wird", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Tencent Hunyuan ver\u00f6ffentlichte GGUF-quantierte Gewichte der Hy4-Serie \u00fcber die AngelSlim-Werkzeugkette samt passender Inferenzcodes. Das kleinste Gewicht soll laut Unternehmen etwa 30 Prozent der Originalgr\u00f6\u00dfe haben und auf Consumer-Ger\u00e4ten laufen. Das ist ein relativer Wert ohne ver\u00f6ffentlichten Genauigkeitsverlust und muss auf der konkreten Quantisierungsstufe getestet werden."}, "name": "Was bedeutet das auf 30 Prozent quantisierte Gewicht?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Es sind die Preise von Hy4 flash je Million Token: 0,5 Yuan f\u00fcr Eingaben, 2 Yuan f\u00fcr Ausgaben, 0,02 Yuan f\u00fcr einen Cache-Treffer. Ein Treffer kostet ein F\u00fcnfundzwanzigstel einer Eingabe. Lokale Installation kennt keine solche Preisliste, doch Arbeitsspeicher und Grafikspeicher kosten ebenfalls etwas."}, "name": "Was bedeuten 0,5, 2 und 0,02 Yuan?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Zahl gilt f\u00fcr die Hy4-Serie. Der Bericht zitiert zus\u00e4tzlich OpenCode-Daten: Vom 16. bis 30. November verarbeitete Hy4 flash dort 125 Billionen Token f\u00fcr 164.800 unabh\u00e4ngige Nutzer. Die beiden Zahlen haben unterschiedliche Bezugsgr\u00f6\u00dfen und erlauben keinen Durchschnittswert pro Nutzer."}, "name": "Beziehen sich 100 Billionen Token auf ein einzelnes Modell?"}]}]}
+    </script>
+    
+    
+    <title>30 Prozent Gewichte auf Consumer-Hardware: Was zuerst geprüft wird</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="Hauptnavigation"><div class="container"><a class="navbar-brand" href="/de/" aria-label="ZouIC-Startseite"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Navigation umschalten"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/de/">Startseite</a></li><li class="nav-item"><a class="nav-link" href="/de/all-projects/">Open-Source-Projekte</a></li><li class="nav-item"><a class="nav-link" href="/de/boards/">Open-Source-Boards</a></li><li class="nav-item"><a class="nav-link" href="/de/board-guide/">Dokumentation</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/de/services/component-matching/">Geschäftskontakt</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            Mehr
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/de/products/"><i class="fas fa-box me-2"></i>Produkte</a></li><li><a class="dropdown-item" href="/de/services/"><i class="fas fa-cogs me-2"></i>Leistungen</a></li><li><a class="dropdown-item" href="/de/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>elektronische BauteileVermittlung</a></li><li><a class="dropdown-item" href="/de/news/"><i class="fas fa-newspaper me-2"></i>Neuigkeiten</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/tutorials/"><i class="fas fa-graduation-cap me-2"></i>Anleitungen</a></li><li><a class="dropdown-item" href="/de/documentation/"><i class="fas fa-book me-2"></i>Dokumentation</a></li><li><a class="dropdown-item" href="/de/resources/"><i class="fas fa-compass me-2"></i>Ressourcennavigation</a></li><li><a class="dropdown-item" href="/de/rank/"><i class="fas fa-trophy me-2"></i>GeekBoard</a></li><li><a class="dropdown-item" href="/de/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>Online-Werkzeuge</a></li><li><a class="dropdown-item" href="/de/tools/"><i class="fas fa-calculator me-2"></i>Hardware calculators</a></li><li><a class="dropdown-item" href="/de/cases/"><i class="fas fa-briefcase me-2"></i>Projektbeispiele</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/open-source/"><i class="fas fa-code-branch me-2"></i>Open-Source-Projekte</a></li><li><a class="dropdown-item" href="/de/articles/"><i class="fas fa-pen-fancy me-2"></i>Fachbeiträge</a></li><li><a class="dropdown-item" href="/de/contribute/"><i class="fas fa-handshake me-2"></i>Mitwirken</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/dashuju/"><i class="fas fa-chart-line me-2"></i>Datenübersicht</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/de/search/"><i class="fas fa-search me-1"></i>Suche</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="Boards, Projekte oder Schlagworte suchen …" aria-label="Suchen" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="Suchtyp:"><option value="">Alle Kategorien</option><option value="board">Open-Source-Boards</option><option value="project">Open-Source-Projekte</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="Suchen"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="Smart-Suche öffnen"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> Deutsch
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/hy4-flash-consumer-device-checklist/"><i class="fas fa-language me-2"></i> Chinesisch
+                            </a></li><li><a class="dropdown-item" href="/en/articles/hy4-flash-consumer-device-checklist/"><i class="fas fa-language me-2"></i> Englisch
+                            </a></li><li><a class="dropdown-item" href="/de/articles/hy4-flash-consumer-device-checklist/"><i class="fas fa-language me-2"></i> Deutsch
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/de/">Startseite</a></li><li class="breadcrumb-item"><a href="/de/articles/">Fachbeiträge</a></li><li class="breadcrumb-item active" aria-current="page">30 Prozent Gewichte auf Consumer-Hardware: Was zuerst geprüft wird</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">Frei zugänglich · Weitergabe erwünscht</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">30 Prozent Gewichte auf Consumer-Hardware: Was zuerst geprüft wird</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">Notizen zur Compute-Branche · GeekWaedon @GeekWaedon</p><p class="text-secondary text-sm mt-4">GeekWaedon @GeekWaedon · November 2026</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p><strong>Eine alte Workstation hervorholen, den Stecker rein, aber das Modell noch nicht installieren. Tencent Hunyuan meldet, dass die täglichen Token-Aufrufe der Hy4-Serie erstmals 100 Billionen überschritten, und ergänzt eine verlockendere Zeile: Das kleinste GGUF-quantierte Gewicht von Hy4 flash beträgt etwa 30 Prozent des Originals und läuft auf Consumer-Hardware. Ein zusammengeklapptes Fahrrad passt in den Kofferraum. Das heißt noch nicht, dass die Fahrt leicht wird. Zuerst wird gemessen.</strong></p><h2>Den Kofferraum ausmessen</h2><p>„Consumer-Gerät“ ist ein zu weiter Begriff. Ein Mini-PC mit 32 GB RAM, ein Laptop mit 16 GB und eine alte Grafikkarte mit 8 GB VRAM gehören alle dazu, bewältigen aber sehr unterschiedliche Modelle. Die veröffentlichten 30 Prozent sind ein relatives Gewichtsmaß, keine Byte-Zahl; die Formulierung lautet „etwa 30 Prozent des Originals“ und nennt keine Dateigröße für diese Stufe. Erster Schritt: die konkrete Quantisierungsdatei im Repository finden, ihre echte Größe lesen und abziehen, was System und andere Programme brauchen. Ob ein Klappfahrrad in den Kofferraum passt, hängt von den gefalteten Maßen ab, nicht vom Wort „klappbar“ im Prospekt.</p><h2>Woher kommen 30 Prozent?</h2><p>Quantisierung ersetzt hochpräzise Parameter durch niedrigpräzise und tauscht einen kleineren Speicherbedarf gegen etwas Genauigkeit ein. Die GGUF-Gewichte von Hy4 flash stammen aus der offenen AngelSlim-Werkzeugkette von Tencent Hunyuan, passender Inferenzcode liegt daneben. Ein leicht zu übersehender Punkt: Ein Modell hat mehrere Quantisierungsstufen, niedrigere Stufen schrumpfen weiter und bauen sichtbar mehr ab. Das Unternehmen sagt, die kleinste Stufe umfasse etwa 30 Prozent, aber nicht, wie viele Punkte sie bei welchen Aufgaben verliert. Wer sie nutzen will, lässt die eigenen drei oder vier Alltagsaufgaben einmal durchlaufen und vergleicht. Die Gewichtsgröße entscheidet, ob es passt; die Quantisierungsstufe entscheidet, wie viel Können übrig bleibt. Das sind zwei Fragen.</p><h2>Der Cache-Treffer für 0,02 Yuan</h2><p>Die unscheinbarste Zeile einer Preistabelle entscheidet oft die echte Rechnung. Hunyuan berechnet Hy4 flash mit 0,5 Yuan je Million Eingabe-Token, 2 Yuan für Ausgaben und 0,02 Yuan für einen Cache-Treffer. Ein Treffer kostet ein Fünfundzwanzigstel einer Eingabe, eine Lücke, die die Nutzung verändert: Dieselbe lange Datei wiederholt zu befragen verhält sich anders, als sie jedes Mal neu zu übertragen. Lokale Installation kennt keinen solchen Tarif, hat aber entsprechende Kosten in Arbeitsspeicher und VRAM. Längerer Kontext bedeutet einen größeren KV-Cache und weniger parallele Anfragen. In einer langen lokalen Sitzung zählt deshalb nicht der Eingabepreis, sondern wo der Cache liegt und wie viel Kapazität er belegt. Die Zeile mit 0,02 Yuan übersetzt sich schlicht: Halte keinen Cache für Inhalte vor, die niemand wieder fragt.</p><h2>Die Waage einer Million Token</h2><p>Die Hy4-Serie unterstützt einen Kontext von einer Million Token; das ist die veröffentlichte Spezifikation. Die Bedingungen, unter denen eine Spezifikation gilt, unterscheiden sich vom Alltag. In der Cloud ruht eine Million Token auf einem ganzen Stapel aus VRAM, SSD und Planung; auf einem Consumer-Gerät muss dieselbe Länge von quantisierten Gewichten, Speicherbandbreite und Auslagerung getragen werden. Ob eine Maschine eine Million Token verarbeiten kann und ob sie es flüssig kann, sind zwei Fragen. Ein gangbarer Test ist festgelegt: Die längste eigene Datei eingeben, eine Frage stellen, die über Absätze hinweg denkt, Zeit bis zur ersten Antwort und VRAM-Belegung notieren, dann zehn Rückfragen stellen und den Tempoabfall messen. Das ist nützlicher als das Datenblatt. Ein Klappfahrrad lässt sich fahren; ob es ohne Erschöpfung bergauf geht, ist eine andere Frage.</p><h2>Kostenlos bis 31. Dezember</h2><p>Hunyuan verlängerte den kostenlosen Zugang zu Hy4 flash in WorkBuddy bis zum 31. Dezember. Für jemanden, der Hardware anschaffen will, ist dieses Datum eine Erinnerung: Nutzung während der Gratisphase ist keine Nutzung zu Normalpreisen. Man fährt die Aufgaben in der Freiperiode voll aus und merkt erst danach, dass dieses Muster die echte Rechnung nicht trägt. Stabiler ist es, in der Freiperiode die Nutzungskurve aufzunehmen, aufgeteilt nach Funktion: Wie viele Token gingen in Eingaben, wie viele in Ausgaben, wie viele trafen den Cache? Mit dieser Kurve lässt sich eine Preisänderung am Tag ihres Inkrafttretens bewerten. Die Gratisperiode ist kein Grund zum Sparen, sondern ein Fenster zum Sammeln von Daten.</p><h2>Wer ruft 100 Billionen ab?</h2><p>Die Tageszahl von 100 Billionen Token gilt für die Hy4-Serie, nicht für Hy4 flash allein. Der Bericht zitiert zusätzlich OpenCode-Daten: In den zwei Wochen vom 16. bis 30. November verarbeitete Hy4 flash dort 125 Billionen Token, 164.800 unabhängige Nutzer probierten das Modell aus. Zwei unterschiedliche Bezugsgrößen — ein unternehmenseigener Tageshöchstwert einer Serie und ein dreizehnwöchiger? nein, ein zweiwöchiger Wert eines Drittanbieters —, aus denen sich durch Division kein Nutzerdurchschnitt ergäbe. Zusammen gelesen bestätigen sie nur eines: Das Modell wurde unter realen Bedingungen aufgerufen, nicht nur auf der Bühne benchmarkt. Stand 4. Dezember 2026 sind die öffentlichen Aufrufzahlen und die Preise prüfbar; die Geschwindigkeit auf Consumer-Hardware muss jeder selbst messen.</p><h2>Sechs Prüfungen vor der Installation</h2><p>Die Vorbereitung als sechs Punkte aufschreiben und abarbeiten. Erstens die tatsächliche Dateigröße der gewählten Quantisierungsstufe lesen und in RAM und VRAM Luft lassen. Zweitens prüfen, ob Inferenzcode und Gewichte aus demselben Repository in passender Version stammen. Drittens drei Alltagsaufgaben gegen eine Qualitätsbasis laufen lassen statt einer allgemeinen Rangliste zu trauen. Viertens die Zeit bis zur ersten Antwort und den Abfall nach zehn Rückfragen notieren. Fünftens eine Cache-Regel festlegen: Welcher Inhalt ist das Aufbewahren wert? Sechstens die Nutzungskurve in der Gratisperiode als Grundlage für ein späteres Budget festhalten. Keiner dieser Punkte wartet auf eine neue Ankündigung. Wird einer übersprungen, kauft man sich nach der Installation ein weiteres unerklärliches Problem.</p><h2>Das Fahrrad ist gefaltet</h2><p>Die 30 Prozent Gewichte machen das Modell tatsächlich kleiner. Die ein Zwanzigstel Aufgabenkosten stehen tatsächlich in einem internen Benchmark. Das sind zwei Tatsachen, keine identische. Dass es auf einer alten Maschine startet, ist nur Schritt eins; dass es die eigene Arbeit erledigt, ist die Bewährung. Nachdem das Klappfahrrad im Kofferraum liegt, zählt die Straße: Ist sie eben, und wie weit kommt man vor Erschöpfung? Beim Modell ist es ähnlich. Die Größe entscheidet, ob es mitkommt; Bandbreite, Cache und Kontext entscheiden, ob es täglich genutzt werden kann. Installieren, dann eine Woche echte Aufgaben laufen lassen, bevor die Cloud abgeschaltet wird. Die Antwort ergibt sich von selbst.</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">Häufige Fragen</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Was bedeutet das auf 30 Prozent quantisierte Gewicht?</h3><p class="faq-a">Tencent Hunyuan veröffentlichte GGUF-quantierte Gewichte der Hy4-Serie über die AngelSlim-Werkzeugkette samt passender Inferenzcodes. Das kleinste Gewicht soll laut Unternehmen etwa 30 Prozent der Originalgröße haben und auf Consumer-Geräten laufen. Das ist ein relativer Wert ohne veröffentlichten Genauigkeitsverlust und muss auf der konkreten Quantisierungsstufe getestet werden.</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Was bedeuten 0,5, 2 und 0,02 Yuan?</h3><p class="faq-a">Es sind die Preise von Hy4 flash je Million Token: 0,5 Yuan für Eingaben, 2 Yuan für Ausgaben, 0,02 Yuan für einen Cache-Treffer. Ein Treffer kostet ein Fünfundzwanzigstel einer Eingabe. Lokale Installation kennt keine solche Preisliste, doch Arbeitsspeicher und Grafikspeicher kosten ebenfalls etwas.</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Beziehen sich 100 Billionen Token auf ein einzelnes Modell?</h3><p class="faq-a">Nein. Die Zahl gilt für die Hy4-Serie. Der Bericht zitiert zusätzlich OpenCode-Daten: Vom 16. bis 30. November verarbeitete Hy4 flash dort 125 Billionen Token für 164.800 unabhängige Nutzer. Die beiden Zahlen haben unterschiedliche Bezugsgrößen und erlauben keinen Durchschnittswert pro Nutzer.</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/de/articles/" class="btn-zouic">Fachbeiträge</a><a href="/de/boards/" class="btn-zouic">Entwicklungsboards</a><a href="/de/compare/" class="btn-zouic btn-zouic-primary">Board-Vergleich</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">Wöchentliche Updates von @GeekWaedon</h3><p class="text-secondary text-sm mb-4 mb-lg-0">Board-Empfehlungen, Projektanalysen und Tipps aus der Hardware-Entwicklung – zuerst auf WeChat und im Knowledge Planet.</p></div><div class="col-lg-5"><a href="/de/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">So folgen Sie mir</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> Wöchentlich kuratierte Board-Empfehlungen</span><span class="newsletter-benefit"><i class="fas fa-check"></i> Exklusive Projektanalysen</span><span class="newsletter-benefit"><i class="fas fa-check"></i> Aktualisiert auf WeChat und im Knowledge Planet</span></div></div></div></div></div></section><section class="py-4" aria-label="Hergestellt von"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">Erstellt von GeekWaedon <span>@GeekWaedon</span></div><div class="author-card-bio">Hardware-Bastler und KI-Praktiker. Diese gesamte Website wurde mit KI-Werkzeugen selbst gebaut.</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>Meinem Knowledge Planet beitreten</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>WeChat: nach „GeekWaedon“ suchen</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/de/" class="footer-brand" aria-label="ZouIC-Startseite"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">Ausgewählte Open-Source-Hardwareprojekte von Plattformen weltweit · Ausschließlich als Referenz für Entwickler</p><p class="footer-business-contact">
+                        Geschäftskontakt &amp; Bauteilbeschaffung:
+                        <a href="mailto:waedon@zouic.com?subject=Gesch%C3%A4ftliche%20Anfrage"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            Hergestellt von · <strong>GeekWaedon</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> Hardware-Enthusiast</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> KI-Praktiker</span><a href="/de/services" class="footer-slash-tag footer-slash-tag--highlight" title="WeCom-Lösungsanbieter"><i class="fab fa-weixin"></i> WeCom-Lösungsanbieter
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Knowledge Planet · GeekWaedon" title="Knowledge Planet · GeekWaedon"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Toutiao · GeekWaedon" title="Toutiao · GeekWaedon"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="iQIYI · GeekWaedon" title="iQIYI · GeekWaedon"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Weibo · @GeekWaedon" title="Weibo · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Zhihu · GeekWaedon" title="Zhihu · GeekWaedon"><i class="fab fa-zhihu"></i></a><a href="/de/#follow" class="footer-social-link" aria-label="WeChat-Offizieller Account · GeekWaedon" title="WeChat-Offizieller Account · GeekWaedon"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Douyin · GeekWaedon" title="Douyin · GeekWaedon"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WeChat Channels · GeekWaedon" title="WeChat Channels · GeekWaedon"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Bilibili · GeekWaedon" title="Bilibili · GeekWaedon"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Tencent News · GeekWaedon" title="Tencent News · GeekWaedon"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Produkte</h5><ul><li><a href="/de/products/">Produkte</a></li><li><a href="/de/services/">Leistungen</a></li><li><a href="/de/services/website-building/">Website-Erstellung</a></li><li><a href="/de/services/component-matching/">elektronische BauteileVermittlung</a></li><li><a href="/de/news/">Neuigkeiten</a></li><li><a href="/de/boards/">Entwicklungsboards</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Ressourcen</h5><ul><li><a href="/de/board-guide/">Leitfaden zur Board-Auswahl</a></li><li><a href="/de/compare/">Board-Vergleich</a></li><li><a href="/de/tutorials/">Anleitungen</a></li><li><a href="/de/documentation/">Dokumentation</a></li><li><a href="/de/online-tools/">Online-Werkzeuge</a></li><li><a href="/de/tools/">Hardware calculators</a></li><li><a href="/de/cases/">Projektbeispiele</a></li><li><a href="/de/help/">Dokumentation</a></li><li><a href="/de/games/resistor/">Widerstands-Farbcode-Quiz</a></li><li><a href="/de/dashuju/">Datenübersicht</a></li><li><a href="/de/rank/">GeekBoard</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Open Source</h5><ul><li><a href="/de/open-source/">Open-Source-Projekte</a></li><li><a href="/de/all-projects/">Alle Projekte</a></li><li><a href="/de/articles/">Fachbeiträge</a></li><li><a href="/de/contribute/">Mitwirken</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>Über</h5><ul><li><a href="/de/about/">Über uns</a></li><li><a href="/de/about/#contact">Kontakt</a></li><li><a href="/de/licenses/">Open-Source-Lizenzen</a></li><li><a href="/de/pricing/">Preise</a></li><li><a href="/de/privacy/">Datenschutz</a></li><li><a href="/de/terms/">Nutzungsbedingungen</a></li><li><a href="/de/refund/">Rückerstattung</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">Beliebte Kategorien</span><div class="footer-category-links"><a href="/de/category/">alle</a><a href="/de/category/fpga/">FPGA</a><a href="/de/category/general/">Allgemein</a><a href="/de/category/ai_hardware/">KI-Hardware</a><a href="/de/category/vision/">Computer Vision</a><a href="/de/category/esp32/">ESP32</a><a href="/de/category/robotics/">Robotik</a><a href="/de/source/github/">GitHub</a><a href="/de/source/hackster/">Hackster.io</a><a href="/de/resources/">Ressourcennavigation</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="GeekWaedon" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">Allein entwickelt von GeekWaedon (@GeekWaedon) · <span style="color:#a78bfa;">Mensch und KI, Seite an Seite</span></div><div class="text-xs text-secondary">Ein Ein-Personen-Projekt, betrieben von einem echten Menschen: Website-Aufbau, Datenabgleich, Artikel und Grafiken stammen von mir (mit Unterstützung einiger KI-Agenten). <a href="/de/about/" class="text-primary" style="text-decoration:none;">Die Person dahinter kennenlernen →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. Alle Rechte vorbehalten.</p><p>Die hier gebündelten Projekte dienen ausschließlich als Referenz für Entwickler: ZouIC verweist auf sie und hostet weder Code noch Dateien; Urheberrecht und Lizenz verbleiben bei den Autoren. Einzelheiten finden Sie auf der <a href="/de/licenses/">Open-Source-Lizenzen</a> Seite.</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="Nach oben"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="Intelligente Suche auf der Website"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="Boards, Projekte und Artikel suchen oder Frage eintippen…"
+                       aria-label="Intelligente Suche auf der Website"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> Auswählen</span><span><kbd>↵</kbd> Öffnen</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> Kopiert';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('Aus Favoriten entfernt');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('Zu Favoriten hinzugefügt');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?path=/articles/hy4-flash-consumer-device-checklist/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=de-DE'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
