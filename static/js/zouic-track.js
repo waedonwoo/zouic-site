@@ -23,6 +23,13 @@
     }
     api = String(api).replace(/\/$/, '');
     if (!api) return;
+    // 托管平台公开链接的访问码：每个上报请求都要带，否则代理层直接 403。
+    var sharecode = (script && script.getAttribute('data-sharecode')) || '';
+    function withCode(path) {
+        return path + (sharecode
+            ? (path.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + encodeURIComponent(sharecode)
+            : '');
+    }
     var site = (script && script.getAttribute('data-site')) || window.MONITOR_SITE || 'zouic';
     var VID_TTL = 180 * 86400000;
     var CLICK_BATCH = 20;
@@ -69,12 +76,12 @@
         var body = JSON.stringify(payload);
         try {
             if (navigator.sendBeacon &&
-                navigator.sendBeacon(api + path, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) {
+                navigator.sendBeacon(api + withCode(path), new Blob([body], { type: 'text/plain;charset=UTF-8' }))) {
                 return;
             }
         } catch (e) { /* 走兜底 */ }
         try {
-            fetch(api + path, {
+            fetch(api + withCode(path), {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
                 body: body,
