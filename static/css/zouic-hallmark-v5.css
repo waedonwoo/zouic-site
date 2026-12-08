@@ -44,3 +44,29 @@
 .hm-track-head p{max-width:760px;margin:0;font-size:14px;line-height:1.8;color:var(--color-text-secondary,#a2adc6)}
 .hm-paths :focus-visible{outline:2px solid var(--color-primary,#22d3ee);outline-offset:2px}
 @media(max-width:767px){.hm-paths{top:56px}.hm-paths-inner{gap:6px}.hm-paths-label{width:100%;margin:0 0 2px}.hm-paths a{font-size:12px;padding:5px 9px}.hm-track-head{padding:26px 0 24px}}
+
+/* Hallmark v5 — source-template ordering. The published build keeps DOM order;
+   templates get the same visual order via flex `order` so exports stay identical. */
+body:has(.hm-hero--source) #main-content{display:flex;flex-direction:column}
+body:has(.hm-hero--source) .hm-hero{order:1}
+body:has(.hm-hero--source) .hm-paths{order:2}
+body:has(.hm-hero--source) #hm-dev{order:3}
+body:has(.hm-hero--source) .hm-sec-sources{order:4}
+body:has(.hm-hero--source) .hm-sec-platforms{order:5}
+body:has(.hm-hero--source) .hm-sec-brands{order:6}
+body:has(.hm-hero--source) .hm-sec-boards{order:7}
+body:has(.hm-hero--source) .hm-sec-projects{order:8}
+body:has(.hm-hero--source) .hm-sec-latest{order:9}
+body:has(.hm-hero--source) .hm-sec-scenario{order:10}
+body:has(.hm-hero--source) .hm-sec-tools{order:11}
+body:has(.hm-hero--source) .hm-sec-why{order:12}
+body:has(.hm-hero--source) #hm-biz{order:13}
+body:has(.hm-hero--source) .hm-sec-services{order:14}
+body:has(.hm-hero--source) .hm-sec-rank{order:15}
+body:has(.hm-hero--source) #hm-author{order:16}
+body:has(.hm-hero--source) .hm-sec-author{order:17}
+body:has(.hm-hero--source) .hm-sec-follow{order:18}
+body:has(.hm-hero--source) .hm-sec-planet{order:19}
+body:has(.hm-hero--source) .hm-sec-community{order:20}
+body:has(.hm-hero--source) .hm-sec-cta{order:21}
+body:has(.hm-hero--source) #contact{order:22}
