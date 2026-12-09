@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="Purism 在 12 月 7 日更新的众筹页写明，Librem 5 v2 换用进迭 K3 芯片，电池由 3500 毫安时升至 4500 毫安时，电池供电时只启用八颗核心中的四颗，接底座后全开；众筹截止 2027 年 2 月 15 日，交付目标为 2028 年 4 月至 5 月，价格维持 1599 美元。机身保留…"><meta name="keywords" content="Purism, Librem 5 v2, 进迭K3, 物理断电开关, 4500毫安时, 开源硬件选型"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/librem5-v2-k3-battery-switch-decision/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/librem5-v2-k3-battery-switch-decision/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="Librem 5 v2：1599美元，2028年才交货"><meta property="og:description" content="Purism 在 12 月 7 日更新的众筹页写明，Librem 5 v2 换用进迭 K3 芯片，电池由 3500 毫安时升至 4500 毫安时，电池供电时只启用八颗核心中的四颗，接底座后全开；众筹截止 2027 年 2 月 15 日，交付目标为 2028 年 4 月至 5 月，价格维持 1599 美元。机身保留三个物理断电开关，分别管蜂窝、无线、摄像头与麦克风，调制解调器与无线模块可更换。规格仍可能调整。要用它的人，得先分清自己买的是可更换性，还是一台现货笔记本。"><meta property="og:url" content="https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Librem 5 v2：1599美元，2028年才交货"><meta name="twitter:description" content="Purism 在 12 月 7 日更新的众筹页写明，Librem 5 v2 换用进迭 K3 芯片，电池由 3500 毫安时升至 4500 毫安时，电池供电时只启用八颗核心中的四颗，接底座后全开；众筹截止 2027 年 2 月 15 日，交付目标为 2028 年 4 月至 5 月，价格维持 1599 美元。机身保留三个物理断电开关，分别管蜂窝、无线、摄像头与麦克风，调制解调器与无线模块可更换。规格仍可能调整。要用它的人，得先分清自己买的是可更换性，还是一台现货笔记本。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "Purism \u5728 12 \u6708 7 \u65e5\u66f4\u65b0\u7684\u4f17\u7b79\u9875\u5199\u660e\uff0cLibrem 5 v2 \u6362\u7528\u8fdb\u8fed K3 \u82af\u7247\uff0c\u7535\u6c60\u7531 3500 \u6beb\u5b89\u65f6\u5347\u81f3 4500 \u6beb\u5b89\u65f6\uff0c\u7535\u6c60\u4f9b\u7535\u65f6\u53ea\u542f\u7528\u516b\u9897\u6838\u5fc3\u4e2d\u7684\u56db\u9897\uff0c\u63a5\u5e95\u5ea7\u540e\u5168\u5f00\uff1b\u4f17\u7b79\u622a\u6b62 2027 \u5e74 2 \u6708 15 \u65e5\uff0c\u4ea4\u4ed8\u76ee\u6807\u4e3a 2028 \u5e74 4 \u6708\u81f3 5 \u6708\uff0c\u4ef7\u683c\u7ef4\u6301 1599 \u7f8e\u5143\u3002\u673a\u8eab\u4fdd\u7559\u4e09\u4e2a\u7269\u7406\u65ad\u7535\u5f00\u5173\uff0c\u5206\u522b\u7ba1\u8702\u7a9d\u3001\u65e0\u7ebf\u3001\u6444\u50cf\u5934\u4e0e\u9ea6\u514b\u98ce\uff0c\u8c03\u5236\u89e3\u8c03\u5668\u4e0e\u65e0\u7ebf\u6a21\u5757\u53ef\u66f4\u6362\u3002\u89c4\u683c\u4ecd\u53ef\u80fd\u8c03\u6574\u3002\u8981\u7528\u5b83\u7684\u4eba\uff0c\u5f97\u5148\u5206\u6e05\u81ea\u5df1\u4e70\u7684\u662f\u53ef\u66f4\u6362\u6027\uff0c\u8fd8\u662f\u4e00\u53f0\u73b0\u8d27\u7b14\u8bb0\u672c\u3002", "headline": "Librem 5 v2\uff1a1599\u7f8e\u5143\uff0c2028\u5e74\u624d\u4ea4\u8d27", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/librem5-v2-k3-battery-switch-decision/", "name": "Librem 5 v2\uff1a1599\u7f8e\u5143\uff0c2028\u5e74\u624d\u4ea4\u8d27", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Purism \u5728 12 \u6708 7 \u65e5\u66f4\u65b0\u7684\u4f17\u7b79\u9875\u5199\u660e\uff1a\u6362\u7528\u8fdb\u8fed K3 \u82af\u7247\uff0c\u7535\u6c60\u7531 3500 \u6beb\u5b89\u65f6\u5347\u81f3 4500 \u6beb\u5b89\u65f6\uff0c\u7535\u6c60\u4f9b\u7535\u65f6\u53ea\u542f\u7528\u516b\u9897\u6838\u5fc3\u4e2d\u7684\u56db\u9897\uff0c\u63a5\u5e95\u5ea7\u540e\u5168\u5f00\u3002\u4f17\u7b79\u622a\u6b62 2027 \u5e74 2 \u6708 15 \u65e5\uff0c\u4ea4\u4ed8\u76ee\u6807 2028 \u5e74 4 \u6708\u81f3 5 \u6708\uff0c\u4ef7\u683c\u7ef4\u6301 1599 \u7f8e\u5143\u3002\u6700\u7ec8\u89c4\u683c\u4ecd\u53ef\u80fd\u8c03\u6574\u3002"}, "name": "Librem 5 v2 \u8fd9\u6b21\u66f4\u65b0\u6539\u4e86\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u7b2c\u4e00\u6b3e\u7ba1\u8702\u7a9d\u7f51\u7edc\uff0c\u7b2c\u4e8c\u6b3e\u7ba1 WiFi \u4e0e\u84dd\u7259\uff0c\u7b2c\u4e09\u6b3e\u7ba1\u6444\u50cf\u5934\u4e0e\u9ea6\u514b\u98ce\u3002\u62e8\u4e0b\u540e\u5bf9\u5e94\u7535\u8def\u7269\u7406\u65ad\u5f00\uff0c\u4e0d\u662f\u5728\u7cfb\u7edf\u5185\u5173\u95ed\u6743\u9650\u3002\u4f17\u7b79\u9875\u8fd8\u5199\u660e\u8c03\u5236\u89e3\u8c03\u5668\u4e0e\u65e0\u7ebf\u6a21\u5757\u53ef\u66f4\u6362\u3002"}, "name": "\u4e09\u4e2a\u7269\u7406\u65ad\u7535\u5f00\u5173\u5206\u522b\u7ba1\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5982\u679c\u9700\u8981\u5728 2028 \u5e74\u524d\u7528\u4e0a\u53ef\u7269\u7406\u65ad\u5f00\u8fde\u63a5\u7684\u8bbe\u5907\uff0c\u5e94\u5148\u8003\u8651\u73b0\u6210\u65b9\u6848\u3002\u82e5\u80fd\u63a5\u53d7\u7b49\u5f85\uff0c\u4e0b\u5355\u524d\u628a\u56db\u4ef6\u4e8b\u5199\u8fdb\u9a8c\u6536\u7b14\u8bb0\uff1a\u5185\u6838\u7248\u672c\u3001\u5916\u8bbe\u6e05\u5355\u3001\u65e0\u7ebf\u56fa\u4ef6\u6765\u6e90\u4e0e\u6a21\u5757\u578b\u53f7\u30021599 \u7f8e\u5143\u4ece\u4ed8\u6b3e\u5230\u4ea4\u4ed8\u5360\u7528\u4e00\u5e74\u591a\uff0c\u8fd9\u7b14\u65f6\u95f4\u6210\u672c\u8981\u5355\u72ec\u8ba1\u7b97\u3002"}, "name": "\u73b0\u5728\u8be5\u4e0b\u5355\u8fd8\u662f\u7b49\u771f\u673a\uff1f"}]}]}
+    </script>
+    
+    
+    <title>Librem 5 v2：1599美元，2028年才交货 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/librem5-v2-k3-battery-switch-decision/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/librem5-v2-k3-battery-switch-decision/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/librem5-v2-k3-battery-switch-decision/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">Librem 5 v2：1599美元，2028年才交货</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">Librem 5 v2：1599美元，2028年才交货</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">开放硬件观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>一台笔记本的顶盖边缘并排三个拨动开关。这不是返工留下的痕迹，是 Purism 给 Librem 5 v2 留的最后一手里：蜂窝、无线、摄像头与麦克风，各自有一个能物理断开的开关。12 月 7 日，这家公司在众筹页上更新了配置：电池从 3500 毫安时提到 4500 毫安时，换用进迭 K3 芯片，交付窗口指向 2028 年 4 月至 5 月，价格仍是 1599 美元。三个开关没变，机器里面的东西变了。等不等，得先问自己到底要用它做什么。</p><h2>三个开关先摆在这里</h2><p>先说那三个开关，因为它是这台机器最不容易被复制的部分。第一款管蜂窝网络，第二款管 WiFi 与蓝牙，第三款管摄像头与麦克风。拨下去，对应的电路物理断开，不是在系统里关一个权限开关。众筹页还写明调制解调器与无线模块可以更换，这三个动作合起来指向同一种需求：使用者要能亲手切断连接，而不是相信软件会替自己切断。对记者、外派人员、在敏感场地做调试的工程师，这项能力决定机器能不能进门。但对只想买一台能跑日常应用的笔记本的人，三个开关不会让编译快一秒。先把这一栏的价值估准，后面几行数字才有意义。</p><h2>4500毫安时够不够？</h2><p>电池从 3500 毫安时升到 4500 毫安时，是这次更新里最直观的一行。多出来的 1000 毫安时写在纸上很整齐，落到手里要看两件事：电池供电时只启用八颗核心中的四颗，接上底座后八颗全开。也就是说，同样一块电池，拔线和插线的续航不是一个数。厂商没有给出两种模式下的实测时长，只给了容量与核心策略。容量是容器，核心数是消耗速度，两个数字分开写，谁也没法单独推算出结果。能推断的只有一件事：这台机器把移动使用当成受限模式，而不是把满血性能随身带走。若你的工作流必须在全天离电状态下完成重负载，这一行改动给不了答案。</p><h2>八颗核只用四颗</h2><p>电池供电时四颗核、接底座后八颗核，这个设计在开源硬件里不算常见。它把性能与续航的取舍从系统调度里搬到了硬件形态上：你插不插底座，机器自己决定跑几颗核。好处是边界清楚，坏处是同一台设备在两种状态下像两台机器。要验的不是宣传页上的八核，而是自己常用的那几个程序在离电四核状态下会不会掉帧、编译会不会拖长。把这两组时间记下来，比争论八颗还是四颗更有用。众筹页写明最终规格仍可能调整，这意味着今天拿到的核心策略也不一定是交付版本，复核要留到真机到手那天。</p><h2>换芯到底换了什么？</h2><p>换芯是这次更新里信息最少、影响最大的一行。Purism 决定把 Librem 5 v2 的核心换成进迭 K3，成本不加，但相关的技术细节分散在众筹页与后续报道里，没有一张完整的对照表。芯片换掉，牵动的是三条链：一是内核与固件适配，K3 在 RevyOS 等发行版的统一配置里已经列出，说明它进入了主流开源内核的视野，但进入配置不等于这台整机上的所有外设都跑通；二是图形与无线栈，模块可更换的设计让硬件有了退路，驱动却不会跟着换一块模块就自动齐备；三是长期供货，芯片换代的承诺要落到 2028 年交付那一批机器上，中间还有两年多的变数。把三条链写成六个具体问题，内核版本、外设清单、无线固件来源、模块型号、驱动维护方、供货承诺，再去读众筹页，会比读新闻稿清楚得多。截至2026年12月9日，能核对的是众筹页上的容量、核心策略、截止日期与交付窗口，换芯之后的整机实测还没有公开数据。</p><h2>1599美元的账怎么算</h2><p>价格维持 1599 美元，和上一版相同。换芯、加电池都不加价，听上去像让步，但付款的时间点要算进成本里。众筹截止 2027 年 2 月 15 日，交付目标 2028 年 4 月至 5 月，从付钱到拿到机器，中间隔着一年多。这段时间里，同等价格的常规笔记本会换代两轮，软件会吃掉更多内存，自己的工作流也可能变了。1599 美元不是这一刻的支出，是一笔要占用两年才兑现的预付款。算账时至少列三行：现在这笔钱的替代用途、两年内可能追加的配件与转运成本、以及真机到手后为适配新平台付出的时间。三行都填完，再看那三个开关值不值这个价。</p><h2>2028年4月才发货</h2><p>交付窗口指向 2028 年 4 月至 5 月，这是个很宽的区间。宽区间不等于延期的证据，它说明供应链里还有未定项；但它也不等于承诺，众筹页自己写着最终规格仍可能调整。对决策来说，重要的是把交付窗口当成变量而不是倒计时。可以接受的做法是把这台机器排除在任何有截止日期的任务之外，只把它放进愿意等、并且到手后愿意花时间调试的项目里。如果目的是马上要一台能断开所有无线连接的机器，现成的方案是给普通笔记本加物理开关模块、或者直接买支持飞行模式的商用机型再拆掉无线模块。等与不等的分界线，不在参数表上，在你的任务有没有今天就要完成的部分。</p><h2>可更换是不是真可换</h2><p>调制解调器与无线模块可更换，这句话的可验证性比听起来低。可更换要拆成四问：螺丝与排线是否标准、替换件能否单独买到、换过之后基带固件是否还能通过认证、换模之后系统是否仍认得这块卡。众筹页给出的是方向，不是这四问的答案。开源硬件的价值常常在可维修性上，但可维修性要靠备件清单和文档支撑，单靠一句承诺撑不起来。把这四问写进自己的验收笔记，到货时逐项打勾，比记住八个核心、4500 毫安时这些参数更实在。参数会随版本改，接口和文档的可拆卸性不会。</p><h2>拨动开关之后</h2><p>众筹页上的数字会变，K3 的适配进度会变，2028 年那两个月份也可能往后挪。三个开关不会变：它就在那里，拨下去，一条电路断开。这台机器真正卖给的是一种确定性：你可以亲手切断连接，而不必依赖任何人的软件承诺。要不要为这份确定性等一年多，答案不在参数表里，在你手里有没有一件必须今天就把无线关掉的事。有，就先解决那件事；没有，就把这三个开关当成一个值得等的理由，而不是一个必须等的理由。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Librem 5 v2 这次更新改了什么？</h3><p class="faq-a">Purism 在 12 月 7 日更新的众筹页写明：换用进迭 K3 芯片，电池由 3500 毫安时升至 4500 毫安时，电池供电时只启用八颗核心中的四颗，接底座后全开。众筹截止 2027 年 2 月 15 日，交付目标 2028 年 4 月至 5 月，价格维持 1599 美元。最终规格仍可能调整。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>三个物理断电开关分别管什么？</h3><p class="faq-a">第一款管蜂窝网络，第二款管 WiFi 与蓝牙，第三款管摄像头与麦克风。拨下后对应电路物理断开，不是在系统内关闭权限。众筹页还写明调制解调器与无线模块可更换。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>现在该下单还是等真机？</h3><p class="faq-a">如果需要在 2028 年前用上可物理断开连接的设备，应先考虑现成方案。若能接受等待，下单前把四件事写进验收笔记：内核版本、外设清单、无线固件来源与模块型号。1599 美元从付款到交付占用一年多，这笔时间成本要单独计算。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?path=/articles/librem5-v2-k3-battery-switch-decision/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
