@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="据量子位、新浪财经报道，破晓智能与哈工大（深圳）杨朔团队联合发布并全栈开源触觉灵巧操作模型 TouchWAM：8048 小时跨本体统一数据预训练，在 HandsOn、Bench2Dex、UniVTAC、DexJoCo 四项仿真基准登顶；双臂 22 自由度平台十项真机任务平均成功率 60.1%，领先最强基线…"><meta name="keywords" content="TouchWAM, 触觉灵巧操作, 全栈开源, 具身智能, 仿真基准, 真机成功率, 力控"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/touchwam-tactile-open-source-review/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/touchwam-tactile-open-source-review/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/touchwam-tactile-open-source-review/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/touchwam-tactile-open-source-review/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/touchwam-tactile-open-source-review/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="四项仿真登顶，真机只有六成？"><meta property="og:description" content="据量子位、新浪财经报道，破晓智能与哈工大（深圳）杨朔团队联合发布并全栈开源触觉灵巧操作模型 TouchWAM：8048 小时跨本体统一数据预训练，在 HandsOn、Bench2Dex、UniVTAC、DexJoCo 四项仿真基准登顶；双臂 22 自由度平台十项真机任务平均成功率 60.1%，领先最强基线 OpenWAM 14.3 个百分点。权重、训练数据、训练推理设施与触觉编码器一并开放。仿真榜首和真机六成之间，差的正是老师傅那点手感。"><meta property="og:url" content="https://www.zouic.com/articles/touchwam-tactile-open-source-review/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="四项仿真登顶，真机只有六成？"><meta name="twitter:description" content="据量子位、新浪财经报道，破晓智能与哈工大（深圳）杨朔团队联合发布并全栈开源触觉灵巧操作模型 TouchWAM：8048 小时跨本体统一数据预训练，在 HandsOn、Bench2Dex、UniVTAC、DexJoCo 四项仿真基准登顶；双臂 22 自由度平台十项真机任务平均成功率 60.1%，领先最强基线 OpenWAM 14.3 个百分点。权重、训练数据、训练推理设施与触觉编码器一并开放。仿真榜首和真机六成之间，差的正是老师傅那点手感。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u636e\u91cf\u5b50\u4f4d\u3001\u65b0\u6d6a\u8d22\u7ecf\u62a5\u9053\uff0c\u7834\u6653\u667a\u80fd\u4e0e\u54c8\u5de5\u5927\uff08\u6df1\u5733\uff09\u6768\u6714\u56e2\u961f\u8054\u5408\u53d1\u5e03\u5e76\u5168\u6808\u5f00\u6e90\u89e6\u89c9\u7075\u5de7\u64cd\u4f5c\u6a21\u578b TouchWAM\uff1a8048 \u5c0f\u65f6\u8de8\u672c\u4f53\u7edf\u4e00\u6570\u636e\u9884\u8bad\u7ec3\uff0c\u5728 HandsOn\u3001Bench2Dex\u3001UniVTAC\u3001DexJoCo \u56db\u9879\u4eff\u771f\u57fa\u51c6\u767b\u9876\uff1b\u53cc\u81c2 22 \u81ea\u7531\u5ea6\u5e73\u53f0\u5341\u9879\u771f\u673a\u4efb\u52a1\u5e73\u5747\u6210\u529f\u7387 60.1%\uff0c\u9886\u5148\u6700\u5f3a\u57fa\u7ebf OpenWAM 14.3 \u4e2a\u767e\u5206\u70b9\u3002\u6743\u91cd\u3001\u8bad\u7ec3\u6570\u636e\u3001\u8bad\u7ec3\u63a8\u7406\u8bbe\u65bd\u4e0e\u89e6\u89c9\u7f16\u7801\u5668\u4e00\u5e76\u5f00\u653e\u3002\u4eff\u771f\u699c\u9996\u548c\u771f\u673a\u516d\u6210\u4e4b\u95f4\uff0c\u5dee\u7684\u6b63\u662f\u8001\u5e08\u5085\u90a3\u70b9\u624b\u611f\u3002", "headline": "\u56db\u9879\u4eff\u771f\u767b\u9876\uff0c\u771f\u673a\u53ea\u6709\u516d\u6210\uff1f", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/touchwam-tactile-open-source-review/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/touchwam-tactile-open-source-review/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/touchwam-tactile-open-source-review/", "name": "\u56db\u9879\u4eff\u771f\u767b\u9876\uff0c\u771f\u673a\u53ea\u6709\u516d\u6210\uff1f", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u636e\u91cf\u5b50\u4f4d\u3001\u65b0\u6d6a\u8d22\u7ecf\u62a5\u9053\uff0c\u7834\u6653\u667a\u80fd\u4e0e\u54c8\u5de5\u5927\uff08\u6df1\u5733\uff09\u6768\u6714\u56e2\u961f\u5f00\u653e\u4e86\u6a21\u578b\u6743\u91cd\u3001\u8bad\u7ec3\u6570\u636e\u3001\u8bad\u7ec3\u63a8\u7406\u8bbe\u65bd\u4e0e\u89e6\u89c9\u7f16\u7801\u5668\u56db\u5c42\u3002\u6a21\u578b\u57fa\u4e8e 8048 \u5c0f\u65f6\u8de8\u672c\u4f53\u7edf\u4e00\u6570\u636e\u9884\u8bad\u7ec3\u3002\u5b9e\u9645\u53d6\u7528\u524d\u4ecd\u9700\u786e\u8ba4\u8bb8\u53ef\u8bc1\u6761\u6b3e\u3001\u5546\u7528\u8fb9\u754c\u4e0e\u6570\u636e\u6388\u6743\u8303\u56f4\u3002"}, "name": "TouchWAM \u5f00\u6e90\u4e86\u54ea\u4e9b\u90e8\u5206\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u7b49\u4e8e\u3002TouchWAM \u5728 HandsOn\u3001Bench2Dex\u3001UniVTAC\u3001DexJoCo \u56db\u9879\u4eff\u771f\u57fa\u51c6\u767b\u9876\uff0c\u4f46\u53cc\u81c2 22 \u81ea\u7531\u5ea6\u5e73\u53f0\u5341\u9879\u771f\u673a\u4efb\u52a1\u5e73\u5747\u6210\u529f\u7387\u4e3a 60.1%\u3002\u4eff\u771f\u73af\u5883\u53ef\u4ee5\u7cbe\u786e\u8bbe\u5b9a\u6469\u64e6\u4e0e\u5f62\u53d8\uff0c\u771f\u673a\u7684\u6765\u6599\u6ce2\u52a8\u548c\u63a5\u89e6\u72b6\u6001\u66f4\u590d\u6742\uff0c\u4e24\u628a\u5c3a\u5b50\u4e0d\u80fd\u4e92\u76f8\u66ff\u4ee3\u3002"}, "name": "\u56db\u9879\u4eff\u771f\u57fa\u51c6\u767b\u9876\u7b49\u4e8e\u771f\u673a\u53ef\u7528\u5417\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5b83\u6bd4\u6700\u5f3a\u57fa\u7ebf OpenWAM \u9ad8\u51fa 14.3 \u4e2a\u767e\u5206\u70b9\uff0c\u8bf4\u660e\u89e6\u89c9\u6570\u636e\u5e26\u6765\u4e86\u53ef\u6d4b\u63d0\u5347\u3002\u4f46\u5341\u9879\u5e73\u5747\u4f1a\u62b9\u5e73\u4efb\u52a1\u95f4\u5dee\u5f02\uff0c\u91c7\u8d2d\u524d\u5e94\u95ee\u6e05\u662f\u54ea\u5341\u9879\u3001\u6bcf\u9879\u6d4b\u8bd5\u6b21\u6570\u4e0e\u5931\u8d25\u5206\u5e03\u3002\u5728\u89c4\u5219\u7a33\u5b9a\u3001\u7269\u6599\u4e00\u81f4\u6027\u9ad8\u7684\u5de5\u4f4d\uff0c\u8868\u73b0\u53ef\u80fd\u66f4\u63a5\u8fd1\u4eff\u771f\uff1b\u6765\u6599\u6ce2\u52a8\u5927\u7684\u5de5\u4f4d\u5219\u5e94\u628a\u5b83\u5f53\u8d77\u70b9\u3002"}, "name": "60.1% \u8fd9\u4e2a\u6570\u5b57\u5e94\u8be5\u600e\u4e48\u7528\uff1f"}]}]}
+    </script>
+    
+    
+    <title>四项仿真登顶，真机只有六成？ - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/touchwam-tactile-open-source-review/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/touchwam-tactile-open-source-review/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/touchwam-tactile-open-source-review/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">四项仿真登顶，真机只有六成？</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">四项仿真登顶，真机只有六成？</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>一个机器人把瓶盖拧开，靠的不是“看见”，是“感觉到拧到多紧”。这点感觉，过去只写在老师傅的手上，带不走、教不会、更没法开源。据量子位、新浪财经报道，破晓智能与哈工大（深圳）杨朔团队把这件事做成了模型：TouchWAM，触觉灵巧操作模型，连同权重、训练数据、训练推理设施和触觉编码器一起全栈开放。四项仿真基准登顶，真机十项任务平均成功率 60.1%。这两个数字放一起看，才是这份开源包真正的价值：它把“手感”从玄学变成了可以逐项核对的账。</p><h2>8048 小时，跨本体</h2><p>先把底座说清楚。TouchWAM 基于 8048 小时跨本体统一数据预训练。“跨本体”三个字是关键：不同形态的机械臂、不同的夹爪和触觉传感器，采集到的数据被统一到一套格式里训练，而不是每个硬件各训各的。这跟老师傅带徒弟不一样。师傅的手感只长在一双手上，换一条产线、换一把工具，就得重新摸。跨本体数据的目标，是让同一套触觉经验搬到不同硬件上还能用。8048 小时这个量级也不小：按一天 24 小时不停采，相当于连续采集超过 11 个月。但数量本身不是壁垒，统一格式才是：没有统一，8048 小时就是一堆各说各话的录像。数据、设施、编码器一起开放，别人才能沿着同一套口径往下做，而不是从头再造一遍轮子。</p><h2>四项榜首意味着什么？</h2><p>报道列出的四项仿真基准是 HandsOn、Bench2Dex、UniVTAC、DexJoCo，TouchWAM 在四项上都登顶。仿真基准的好处是可复现：同一个任务、同一套评分，谁都能跑一遍对答案。它回答的问题是“这套触觉策略在已知规则里是不是最强的”。但仿真里的物体不会真的滑、摩擦力不会真的变、软的东西不会真的塌，这些恰好是触觉最该发挥作用的地方。所以四榜登顶只证明了第一件事：模型吃透了基准里的规则。它不证明第二件事：把这套策略装到真机上还能不能用。把两件事分开，才不会在看到“四项第一”时误以为装配车间的难题已经解决了。榜单是入场券，不是验收单。</p><h2>60.1% 这道坎</h2><p>真机数字来了：双臂 22 自由度平台，十项真机任务平均成功率 60.1%，领先最强基线 OpenWAM 14.3 个百分点。60.1% 要拆开读。一方面，它比基线高出 14.3 个百分点，说明触觉数据确实带来了可测量的提升，不是换个说法的自我表扬。另一方面，十项任务平均只有六成成功，意味着每十次里还有接近四次要重来。对演示视频来说，六成成功剪掉失败片段就够了；对产线来说，四次返工就是四次停机。这里没有贬低的意思：真机成功率能公开写出来，比只发仿真榜首诚实得多。数字自曝短板，往往比藏起短板更让人愿意往下读。真正的问题不是 60.1% 难看，是它的口径是什么：是十项任务的平均，还是最难那项的成绩？平均会抹平差异，采购前得问清楚。</p><h2>22 个自由度怎么花？</h2><p>双臂 22 自由度这个配置值得单独看。自由度越多，能做的动作越复杂，但要协调的关节也越多，控制难度不是线性增加。触觉模型在这里起的作用，是给这 22 个自由度补上“力”这一维视觉给不了的信息：夹爪捏到什么程度算稳，手腕转到哪个角度会打滑，两只手臂配合时谁先动谁后动。过去这些靠关节电流和力传感器读数硬算，调参靠试；现在换成从数据里学。但学到的东西能不能迁移到另一套 22 自由度的硬件上，报道没有给出跨硬件复现的数据。这一点不能替它补。看一份开源模型，先看它说清楚了什么，再看它没说什么，没说的那部分，才是你上手时要自己花时间验证的。</p><h2>全栈开放，开了哪四层？</h2><p>这份开源包分四层：模型权重、训练数据、训练推理设施、触觉编码器。四层里最容易被忽略的是后两层。权重让人能用，数据让人能复现和继续训，训练推理设施让人知道当初用什么算力、什么配置跑出来的，触觉编码器则决定了采集端的信号长什么样。少任何一层，别人想接着做都得先猜。比如只有权重没有编码器，你手上的传感器输出格式和训练时不一致，模型再强也读不懂你的信号。截至 2026-12-11，这四层均已按公开渠道放出，但许可证条款、商用边界与数据授权范围需要在实际取用前逐项确认。开源不是一句口号，是四个可以逐项点数的交付物。数清楚这四层，比记住四个榜名更有用。</p><h2>仿真和真机，差在哪一步？</h2><p>把四榜登顶和真机六成放在一起，差的那一步其实很具体：仿真里的接触是算出来的，真机上的接触是碰出来的。仿真可以精确设定摩擦系数、物体形变和受力，模型学会的是这套设定下的规律；真机上，同一个瓶盖的松紧会因批次、温度、磨损而变，模型得靠触觉实时判断。这正是触觉模型该补的课，也是它目前只做到六成的地方。对想用它的团队，结论不是“不能用”或“已经能用”，而是一条更实用的判断：在规则稳定、物料一致性高的工位，它的成功率可能接近仿真；在来料波动大的工位，60.1% 就是起点而不是终点。选型时把这句话写在评估表上，比抄一个总分强。</p><h2>谁来判断手感够不够？</h2><p>触觉数据有个天然难点：它不像图像那样人一眼能看出对错。一张图糊了，谁都看得出；一段力控曲线对不对，得靠任务结果反推。这也是为什么触觉模型的评测必须落到真机任务，而不是停在仿真榜。TouchWAM 把十项真机任务的平均成功率公开出来，等于给行业提供了一个可以追问的口径：哪十项、每项多少次、失败在哪一步。这些问题现在还没有全部答案，但至少有了提问的对象。相比之下，只写“达到领先水平”的发布稿，连追问的把手都不留。开源的价值不只在于免费，更在于让外人有权把数字拆开看。</p><h2>那只手还摊在桌上</h2><p>8048 小时数据教会模型的东西，最终要在一只真实的夹爪上兑现。四榜登顶是纸面上的手感，60.1% 是真机上的手感，14.3 个百分点是这两者之间的距离。这份开源包最值得拿走的，不是“又多了一个第一”，而是一份公开的刻度：它告诉后来者，触觉模型现在能走到哪一步，剩下的四成卡在哪里。那只手还摊在桌上，指尖的力道刚够拧开瓶盖，还没到能拧紧一颗螺丝的程度。差的那点手感，正是下一批数据要去补的地方。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>TouchWAM 开源了哪些部分？</h3><p class="faq-a">据量子位、新浪财经报道，破晓智能与哈工大（深圳）杨朔团队开放了模型权重、训练数据、训练推理设施与触觉编码器四层。模型基于 8048 小时跨本体统一数据预训练。实际取用前仍需确认许可证条款、商用边界与数据授权范围。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>四项仿真基准登顶等于真机可用吗？</h3><p class="faq-a">不等于。TouchWAM 在 HandsOn、Bench2Dex、UniVTAC、DexJoCo 四项仿真基准登顶，但双臂 22 自由度平台十项真机任务平均成功率为 60.1%。仿真环境可以精确设定摩擦与形变，真机的来料波动和接触状态更复杂，两把尺子不能互相替代。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>60.1% 这个数字应该怎么用？</h3><p class="faq-a">它比最强基线 OpenWAM 高出 14.3 个百分点，说明触觉数据带来了可测提升。但十项平均会抹平任务间差异，采购前应问清是哪十项、每项测试次数与失败分布。在规则稳定、物料一致性高的工位，表现可能更接近仿真；来料波动大的工位则应把它当起点。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?path=/articles/touchwam-tactile-open-source-review/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
