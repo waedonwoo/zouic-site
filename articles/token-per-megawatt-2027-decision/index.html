@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="腾讯科技刊文梳理算力供给：2025年 ASIC 拿到 CoWoS 产能的三成出头，2027年预计37%；2027年全行业 CoWoS 需求约194万片，台积电规划产能180万片，属于紧平衡。作者把观测指标从卡数换到每兆瓦 token 产出：英伟达从 Hopper 到 Blackwell 机柜，每小时租用成本约贵一…"><meta name="keywords" content="CoWoS, token efficiency, 算力供给, ASIC, HBM, 台积电资本开支, 国产算力"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/token-per-megawatt-2027-decision/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/token-per-megawatt-2027-decision/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/token-per-megawatt-2027-decision/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/token-per-megawatt-2027-decision/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/token-per-megawatt-2027-decision/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="别数卡了：2027年比每度电出多少token"><meta property="og:description" content="腾讯科技刊文梳理算力供给：2025年 ASIC 拿到 CoWoS 产能的三成出头，2027年预计37%；2027年全行业 CoWoS 需求约194万片，台积电规划产能180万片，属于紧平衡。作者把观测指标从卡数换到每兆瓦 token 产出：英伟达从 Hopper 到 Blackwell 机柜，每小时租用成本约贵一倍，每兆瓦产出的 token 最高多50倍。国产侧需求确定而供给受限，HBM 才是真正的天花板。"><meta property="og:url" content="https://www.zouic.com/articles/token-per-megawatt-2027-decision/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="别数卡了：2027年比每度电出多少token"><meta name="twitter:description" content="腾讯科技刊文梳理算力供给：2025年 ASIC 拿到 CoWoS 产能的三成出头，2027年预计37%；2027年全行业 CoWoS 需求约194万片，台积电规划产能180万片，属于紧平衡。作者把观测指标从卡数换到每兆瓦 token 产出：英伟达从 Hopper 到 Blackwell 机柜，每小时租用成本约贵一倍，每兆瓦产出的 token 最高多50倍。国产侧需求确定而供给受限，HBM 才是真正的天花板。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u817e\u8baf\u79d1\u6280\u520a\u6587\u68b3\u7406\u7b97\u529b\u4f9b\u7ed9\uff1a2025\u5e74 ASIC \u62ff\u5230 CoWoS \u4ea7\u80fd\u7684\u4e09\u6210\u51fa\u5934\uff0c2027\u5e74\u9884\u8ba137%\uff1b2027\u5e74\u5168\u884c\u4e1a CoWoS \u9700\u6c42\u7ea6194\u4e07\u7247\uff0c\u53f0\u79ef\u7535\u89c4\u5212\u4ea7\u80fd180\u4e07\u7247\uff0c\u5c5e\u4e8e\u7d27\u5e73\u8861\u3002\u4f5c\u8005\u628a\u89c2\u6d4b\u6307\u6807\u4ece\u5361\u6570\u6362\u5230\u6bcf\u5146\u74e6 token \u4ea7\u51fa\uff1a\u82f1\u4f1f\u8fbe\u4ece Hopper \u5230 Blackwell \u673a\u67dc\uff0c\u6bcf\u5c0f\u65f6\u79df\u7528\u6210\u672c\u7ea6\u8d35\u4e00\u500d\uff0c\u6bcf\u5146\u74e6\u4ea7\u51fa\u7684 token \u6700\u9ad8\u591a50\u500d\u3002\u56fd\u4ea7\u4fa7\u9700\u6c42\u786e\u5b9a\u800c\u4f9b\u7ed9\u53d7\u9650\uff0cHBM \u624d\u662f\u771f\u6b63\u7684\u5929\u82b1\u677f\u3002", "headline": "\u522b\u6570\u5361\u4e86\uff1a2027\u5e74\u6bd4\u6bcf\u5ea6\u7535\u51fa\u591a\u5c11token", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/token-per-megawatt-2027-decision/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/token-per-megawatt-2027-decision/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/token-per-megawatt-2027-decision/", "name": "\u522b\u6570\u5361\u4e86\uff1a2027\u5e74\u6bd4\u6bcf\u5ea6\u7535\u51fa\u591a\u5c11token", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e00\u9897\u82f1\u4f1f\u8fbe GPU \u548c\u4e00\u9897\u63a8\u7406\u4e13\u7528 ASIC \u7684\u9762\u79ef\u3001\u6027\u80fd\u5dee\u5f88\u591a\u500d\uff0c\u6570\u91cf\u80fd\u7edf\u8ba1\u4e0a\uff0c\u771f\u5b9e\u7b97\u529b\u505a\u4e0d\u5230\u4e00\u4e00\u5bf9\u5e94\u3002\u6309\u7b7e\u7ea6\u7535\u529b\u5bb9\u91cf\u7b97\u4e5f\u6709\u95ee\u9898\uff1a\u7b7e\u7ea6\u4e0d\u7b49\u4e8e\u6267\u884c\uff0c\u6267\u884c\u4e5f\u4e0d\u7b49\u4e8e\u6ee1\u8f7d\u3002\u4f5c\u8005\u66f4\u503e\u5411\u89c2\u5bdf\u53f0\u79ef\u7535 CoWoS \u4ea7\u80fd\u548c\u5404\u5bb6 fabless \u7684\u9884\u8ba2\u60c5\u51b5\u3002"}, "name": "\u4e3a\u4ec0\u4e48\u4e0d\u80fd\u6309\u5361\u6570\u7edf\u8ba1\u7b97\u529b\u4efd\u989d\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5f53\u7535\u529b\u6210\u4e3a\u7ea6\u675f\uff0c\u6709\u9650\u7535\u529b\u5bb9\u91cf\u4e0b\u8dd1\u66f4\u591a token \u76f4\u63a5\u51b3\u5b9a\u8d5a\u94b1\u80fd\u529b\u3002\u82f1\u4f1f\u8fbe\u516c\u5e03\u7684\u6570\u636e\u663e\u793a\uff0c\u4ece Hopper \u5230 Blackwell \u673a\u67dc\uff0c\u6bcf\u5c0f\u65f6\u79df\u7528\u6210\u672c\u7ea6\u8d35\u4e00\u500d\uff0c\u4f46\u6bcf\u5146\u74e6\u4ea7\u51fa token \u6700\u9ad8\u591a50\u500d\uff0c\u6bcf\u767e\u4e07 token \u6210\u672c\u6700\u4f4e\u964d\u5230\u539f\u6765\u7684\u4e09\u5341\u4e94\u5206\u4e4b\u4e00\u3002\u8fd9\u7ec4\u6570\u5b57\u6709\u573a\u666f\u9650\u5b9a\uff0c\u4f5c\u8005\u63d0\u9192\u8981\u6253\u6298\u770b\u3002"}, "name": "token efficiency \u4e3a\u4ec0\u4e48\u51b3\u5b9a\u6570\u636e\u4e2d\u5fc3\u7684\u6536\u5165\u4e0a\u9650\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u662f\u9700\u6c42\uff0c\u800c\u662f\u4f9b\u7ed9\u3002\u4f5c\u8005\u7684\u6a21\u578b\u662f7nm \u4ea7\u80fd\u7d27\u5f20\u4f46\u591f\u7528\uff0c\u6607\u817e2026\u5e74\u51fa\u8d27\u7ea6100\u4e07\u9897\u30012027\u5e74\u7ea6200\u4e07\u9897\uff1bHBM \u624d\u662f\u5929\u82b1\u677f\uff0c2027\u5e74\u56fd\u4ea7\u9ad8\u7aef HBM \u9884\u4f30\u53ea\u80fd\u6ee1\u8db3\u4e09\u5206\u4e4b\u4e00\u9700\u6c42\u3002\u53d7\u5236\u4e8e\u4f9b\u7ed9\u548c\u957f\u534f\u4ef7\u683c\uff0c\u660e\u5e74\u53ef\u80fd\u51fa\u73b0\u6536\u5165\u9ad8\u589e\u957f\u4e0e\u6bdb\u5229\u7387\u4e0b\u6ed1\u5e76\u5b58\u3002"}, "name": "\u56fd\u4ea7\u7b97\u529b 2027 \u5e74\u7684\u5173\u952e\u7ea6\u675f\u662f\u4ec0\u4e48\uff1f"}]}]}
+    </script>
+    
+    
+    <title>别数卡了：2027年比每度电出多少token - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/token-per-megawatt-2027-decision/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/token-per-megawatt-2027-decision/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/token-per-megawatt-2027-decision/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">别数卡了：2027年比每度电出多少token</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">别数卡了：2027年比每度电出多少token</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>最近一个多月，问我算力是不是要过剩的人，比过去两年加起来都多。这个问题背后是一组互相矛盾的数字：北美几家云厂商单季度资本开支加起来两千亿美元，同比翻了一倍还多，可谷歌财报当天股价跌了12%，因为自由现金流连续两个季度为负；OpenAI 的年化收入两个月停在500亿美元，英伟达又风波不断。先把观点摆出来：算力没有到头，2027年依然短缺，但缺的东西在变。过去两年大家比谁抢到的卡多，从明年开始，比的会是同样一度电、同样一块钱，谁能产出更多 token。</p><h2>先别急着数卡</h2><p>份额怎么算，本身就是一道题。按芯片数量算，一颗英伟达 GPU 和一颗推理专用 ASIC 的面积、性能差很多倍，数量能统计，真实算力做不到一一对应；按签约电力容量算，签约不等于执行，执行也不等于满载。作者更倾向看台积电的 CoWoS 产能和各家 fabless 的预订：2025年 ASIC 拿到 CoWoS 产能的30%出头，2026年约33%，2027年将到37%。博通上一个财季 AI 半导体收入167亿美元，同比涨了两倍多，其中70%以上是定制 ASIC，覆盖六家客户。GPU 到2027年仍拿着约63%的 CoWoS，还是大头；而且英伟达把单颗芯片从两颗 die 做到四颗 die，interposer 面积一代比一代大，颗数涨得不夸张，性能和金额的涨幅要大得多。</p><h2>一度电出多少token？</h2><p>瓶颈换了，尺子就得换。过去缺卡的时候，谁抢到卡谁赢，价格贵、功耗大都能忍；现在电力成了约束条件，在有限的电力容量下跑更多 token，直接决定数据中心的赚钱能力。按英伟达公布的数据，从上一代的 Hopper 到 Blackwell 机柜，每小时租用成本大约贵一倍，但每兆瓦产出的 token 最高多了50倍，每百万 token 的成本最低降到原来的三十五分之一。作者也提醒，这组数字挑的是对自己有利的模型和场景，还包含整机和软件优化，打个对折再对折，效率差距依然是成倍的；电价再怎么谈，也降不了一半。</p><h2>194万片对180万片</h2><p>先进制程和封装是第一道门槛。2026年12月4日台积电在美国亚利桑那的新厂动土，苏姿丰在演讲里说“我得先要一些晶圆产能，然后再走下台”；魏哲家则打趣，客户被告知没有多余晶圆了，问题出在设备商没给够机台。CoWoS 这道门槛更具体：按作者的模型，2027年全行业需求约194万片，台积电规划产能180万片，要超产才能覆盖，属于紧平衡；2028年账面缺口可达61万片，台积电打算用 CoPoS 补，即用方形面板替代圆形晶圆以减少边缘浪费。前提是 CoPoS 按时导入。</p><h2>谁最怕需求放缓？</h2><p>判断需求的冷暖，作者不看出行研报，而是锚定最不敢看错的那一家。台积电是整条 AI 产业链上资产最重的一环，一个先进节点投资上千亿美元，建厂两三年，爬坡再一两年，折旧全部自己扛，判断错一次代价极大。按台积电的说法，客户订单展望和下单行为没有变化，2026到2028三年的资本开支会显著高于前三年，现在同时建19座厂；明年1月给出的2027年指引，被作者看作比投行的任何预测都重要。高盛给2027年云厂资本开支增长54%、2028年只剩12%，大摩从60%降到14%，瑞银更低；作者的态度是投行跟着市场情绪走，不必先自己吓自己。</p><h2>两条曲线在靠近吗</h2><p>钱背后的需求也要拆口径。2026年亚马逊、谷歌、微软、Meta 四家的资本开支合计约7300亿美元，加上其他家超过8000亿，但这笔钱不全是买芯片，还覆盖土建、电力、散热；华尔街对2027年的预期在1万亿到1.3万亿美元之间。分歧点是收入跟不跟得上：OpenAI 年化收入到2026年11月底停在约500亿美元，与两个月前几乎持平，公司首席财务官重申第三季度营收100亿美元、同比增长140%至150%，全年约600亿；Anthropic 第三季度环比增长47%，上一季度是144%。截至 2026-12-14，谷歌云上季度收入翻倍，订单积压超过5600亿美元。作者把资本开支增速和 AI 收入增速列为高优观测指标：两条曲线靠近，现金流转正只是时间问题；越拉越大，就要防风险。</p><h2>每兆瓦那笔账</h2><p>同一套逻辑放到国内，算法又不一样。海外云厂缺电，国内电力相对充足，更值得盯的是每一片7nm 晶圆、每 GB 的 HBM 能换回多少可用算力。按作者的模型，7nm 产能紧张但够用，昇腾2026年出货约100万颗，2027年约200万颗；HBM 才是真正的天花板，海外供应趋紧，国产顶上来需要过程，2027年全年预估只能满足三分之一的需求，昇腾200万颗里一半以上会是不用 HBM 的版本。DeepSeek 开源的 DeepInfer 在昇腾平台上给出了一个可核对的样本：平均98K Tokens 输入长度下，P50首字时延277毫秒，单流输出138 Tokens/s，折合每卡每小时收入118元。这不是硬件层面追平英伟达，而是让现有环境下国模训得出来、应用跑得起来。</p><h2>HBM才是天花板</h2><p>供给约束会直接改写成财务预测。市场上对寒武纪2027年营收的乐观估计是400亿至500亿元，作者认为这个数没有把 HBM 约束算进去；考虑 HBM 供给后，他给出的预估是250亿至300亿元，若供给更严峻还要下调。作者的判断是，2027年国产算力收入必然高增长，但受制于供给和长协价格，会出现收入高增长、毛利率下滑并存的情况。换句话说，需求确定不等于利润确定，能拿到产能、能把利用率做上去的厂商才能把需求变成出货和利润。明年该盯的三件事是7nm 良率、国产 HBM 量产进度和芯片公司的毛利率。</p><h2>回到那道必答题</h2><p>开头那道题可以收口了：2027年算力还缺吗？是的，缺的是高效算力。台积电说没有多余晶圆，封装是紧平衡，AI 用存储是历史上最紧的一年；消费级存储价格的松动可能改写整个存储格局，但客户的资本开支还在加。更长期的2028年要看台积电明年1月的资本支出指引，年中再用交付和订单验证。高效算力紧缺，对应的就是低效算力退场：北美看芯片能不能及时上电，GPU 与 ASIC、新卡与旧卡的输赢按每度电的产出重排；国内看有限的7nm 和 HBM 能变成多少稳定交付。算力这个行业，短期总在某个环节卡住，长期看从来没有够用过。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>为什么不能按卡数统计算力份额？</h3><p class="faq-a">一颗英伟达 GPU 和一颗推理专用 ASIC 的面积、性能差很多倍，数量能统计上，真实算力做不到一一对应。按签约电力容量算也有问题：签约不等于执行，执行也不等于满载。作者更倾向观察台积电 CoWoS 产能和各家 fabless 的预订情况。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>token efficiency 为什么决定数据中心的收入上限？</h3><p class="faq-a">当电力成为约束，有限电力容量下跑更多 token 直接决定赚钱能力。英伟达公布的数据显示，从 Hopper 到 Blackwell 机柜，每小时租用成本约贵一倍，但每兆瓦产出 token 最高多50倍，每百万 token 成本最低降到原来的三十五分之一。这组数字有场景限定，作者提醒要打折看。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>国产算力 2027 年的关键约束是什么？</h3><p class="faq-a">不是需求，而是供给。作者的模型是7nm 产能紧张但够用，昇腾2026年出货约100万颗、2027年约200万颗；HBM 才是天花板，2027年国产高端 HBM 预估只能满足三分之一需求。受制于供给和长协价格，明年可能出现收入高增长与毛利率下滑并存。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?path=/articles/token-per-megawatt-2027-decision/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
