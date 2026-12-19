@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="M5Stack 发布 Stamp-C6，18×17.6 毫米的板子装下 ESP32-C6、8MB flash 和最多 18 个 GPIO，支持 Wi-Fi 6、蓝牙低功耗与 Zigbee/Thread。这篇按一枚邮票板子的引脚账来核：8MB 比同门 C5 多出的 4MB 用在哪，12 针 FPC 与两组排针到底能…"><meta name="keywords" content="M5Stack, Stamp-C6, ESP32-C6, 开发板, GPIO, Wi-Fi 6, 开源硬件"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/m5stack-stamp-c6-8mb-gpio-checklist/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/m5stack-stamp-c6-8mb-gpio-checklist/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="邮票大的板子，18只脚怎么数才够用"><meta property="og:description" content="M5Stack 发布 Stamp-C6，18×17.6 毫米的板子装下 ESP32-C6、8MB flash 和最多 18 个 GPIO，支持 Wi-Fi 6、蓝牙低功耗与 Zigbee/Thread。这篇按一枚邮票板子的引脚账来核：8MB 比同门 C5 多出的 4MB 用在哪，12 针 FPC 与两组排针到底能引出多少脚，电池供电和 Wi-Fi 6 的 2.4GHz 限制各卡在哪。"><meta property="og:url" content="https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="邮票大的板子，18只脚怎么数才够用"><meta name="twitter:description" content="M5Stack 发布 Stamp-C6，18×17.6 毫米的板子装下 ESP32-C6、8MB flash 和最多 18 个 GPIO，支持 Wi-Fi 6、蓝牙低功耗与 Zigbee/Thread。这篇按一枚邮票板子的引脚账来核：8MB 比同门 C5 多出的 4MB 用在哪，12 针 FPC 与两组排针到底能引出多少脚，电池供电和 Wi-Fi 6 的 2.4GHz 限制各卡在哪。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "M5Stack \u53d1\u5e03 Stamp-C6\uff0c18\u00d717.6 \u6beb\u7c73\u7684\u677f\u5b50\u88c5\u4e0b ESP32-C6\u30018MB flash \u548c\u6700\u591a 18 \u4e2a GPIO\uff0c\u652f\u6301 Wi-Fi 6\u3001\u84dd\u7259\u4f4e\u529f\u8017\u4e0e Zigbee/Thread\u3002\u8fd9\u7bc7\u6309\u4e00\u679a\u90ae\u7968\u677f\u5b50\u7684\u5f15\u811a\u8d26\u6765\u6838\uff1a8MB \u6bd4\u540c\u95e8 C5 \u591a\u51fa\u7684 4MB \u7528\u5728\u54ea\uff0c12 \u9488 FPC \u4e0e\u4e24\u7ec4\u6392\u9488\u5230\u5e95\u80fd\u5f15\u51fa\u591a\u5c11\u811a\uff0c\u7535\u6c60\u4f9b\u7535\u548c Wi-Fi 6 \u7684 2.4GHz \u9650\u5236\u5404\u5361\u5728\u54ea\u3002", "headline": "\u90ae\u7968\u5927\u7684\u677f\u5b50\uff0c18\u53ea\u811a\u600e\u4e48\u6570\u624d\u591f\u7528", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/m5stack-stamp-c6-8mb-gpio-checklist/", "name": "\u90ae\u7968\u5927\u7684\u677f\u5b50\uff0c18\u53ea\u811a\u600e\u4e48\u6570\u624d\u591f\u7528", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u89c4\u683c\u5199\u660e 8MB SPI flash\uff0c\u6700\u591a 18 \u4e2a GPIO\u300218 \u4e2a GPIO \u7531\u4e24\u4fa7\u5404 7 \u9488\u7684\u6392\u9488\u548c\u4e00\u4e2a 12 \u9488 FPC \u8fde\u63a5\u5668\u5408\u8ba1\u800c\u6765\uff0c\u7528 FPC \u624d\u80fd\u51d1\u5230\u4e0a\u9650\uff0c\u53ea\u710a\u6392\u9488\u5219\u5230\u4e0d\u4e86 18\u3002\u7247\u5185\u53e6\u6709 512KB SRAM\uff0cSoC \u4e3a ESP32-C6FH8\u3002"}, "name": "Stamp-C6 \u7684 flash \u548c GPIO \u5230\u5e95\u662f\u591a\u5c11\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u662f\u3002Stamp-C6 \u7684 Wi-Fi 6 \u53ea\u5728 2.4GHz \u9891\u6bb5\uff0c\u540c\u65f6\u652f\u6301\u84dd\u7259\u4f4e\u529f\u8017\u548c 802.15.4\uff08Zigbee/Thread\uff09\u3002\u540c\u95e8\u7684 Stamp-C5 \u624d\u662f\u53cc\u9891 Wi-Fi 6\uff0c\u4f46 flash \u4e3a 4MB\uff1b\u9700\u8981 5GHz \u7684\u9879\u76ee\u5e94\u9009 C5\uff0c\u9700\u8981 Thread/Zigbee \u548c\u66f4\u5927 flash \u7684\u9009 C6\u3002"}, "name": "\u5b83\u652f\u6301 Wi-Fi 6\uff0c\u662f\u4e0d\u662f\u53cc\u9891\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u786e\u8ba4 SoC \u578b\u53f7\u4e0e\u9891\u6bb5\u3001\u8bfb\u5206\u533a\u8868\u770b 8MB \u5982\u4f55\u5206\u914d\u7ed9\u56fa\u4ef6/\u8bc1\u4e66/OTA\u3001\u6838\u5bf9 GPIO \u5b9e\u9645\u53ef\u7528\u6570\uff08\u542b FPC\uff09\u3001USB-C \u662f\u5426\u88ab\u8bc6\u522b\u4e3a\u4e32\u53e3\u3001\u7535\u6c60\u4f9b\u7535\u7535\u538b\u662f\u5426\u5728\u82af\u7247\u5de5\u4f5c\u533a\u95f4\u3001\u4e09\u79cd\u65e0\u7ebf\u4e24\u4e24\u53ca\u540c\u65f6\u5f00\u542f\u65f6\u7684\u541e\u5410\u4e0e\u5ef6\u8fdf\u8870\u51cf\u3002\u516c\u5f00\u6750\u6599\u5c1a\u65e0\u7b2c\u4e09\u65b9\u957f\u671f\u7a33\u5b9a\u6027\u4e0e\u529f\u8017\u5b9e\u6d4b\u3002"}, "name": "\u5230\u624b\u6838\u9a8c\u6700\u8be5\u505a\u54ea\u51e0\u4ef6\u4e8b\uff1f"}]}]}
+    </script>
+    
+    
+    <title>邮票大的板子，18只脚怎么数才够用 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/m5stack-stamp-c6-8mb-gpio-checklist/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/m5stack-stamp-c6-8mb-gpio-checklist/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/m5stack-stamp-c6-8mb-gpio-checklist/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">邮票大的板子，18只脚怎么数才够用</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">邮票大的板子，18只脚怎么数才够用</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>一枚比邮票大不了多少的板子，摆在桌上要先数脚。12 月 18 日，M5Stack 的 Stamp-C6 被媒体报道：18×17.6 毫米，装下一颗 ESP32-C6，配 8MB flash，最多能引出 18 个 GPIO。数脚这件事看着简单，真到手才发现，两排 7 针的排针、一个 12 针的 FPC 接口、加上电池焊盘，各有各的用途，也各有各的坑。这篇不谈参数好不好，只按一张到手清单，把这块小板上真正要核的几笔账逐项摊开。</p><h2>先认清是哪一颗芯片</h2><p>拿到板子第一件事，是确认 SoC 型号。Stamp-C6 用的是乐鑫 ESP32-C6FH8，一颗 32 位 RISC-V 芯片，高性能核最高 160MHz，另有一颗 20MHz 的低功耗核，片内 512KB SRAM。它支持 2.4GHz 的 Wi-Fi 6、蓝牙低功耗，以及 802.15.4，也就是 Zigbee 和 Thread 用的那套无线。这里要先立一个边界：这块板子的 Wi-Fi 6 只在 2.4GHz 频段，不是双频。同门的 Stamp-C5 才是双频 Wi-Fi 6。想拿它做 5GHz 的项目，从选型这一步就该排除。把芯片和频段认准，后面所有引脚和内存的账才有意义。</p><h2>8MB 比 C5 多出来的 4MB 在哪？</h2><p>这份规格里最容易被略过的是内存。Stamp-C6 配 8MB SPI flash，Stamp-C5 是 4MB，差了一倍。光说 flash 翻倍没意义，要说清翻倍落在哪件具体的活上。对一块跑 Wi-Fi 6、Zigbee 和蓝牙的板子，flash 要同时装固件、协议栈、证书和 OTA 升级的备用分区。8MB 给这些任务留出的余量，直接决定你能不能在板上做双分区升级，而不必把功能砍掉一个。到手先读一遍分区表，确认固件区、证书区和 OTA 区各占多少，比盯着总容量有用得多。</p><h2>18 个 GPIO 是怎么凑出来的？</h2><p>18 这个数字要拆开看，不能当成一排整齐的针脚。板子两侧是两排 7 针的 GPIO 排针，中间有一个 12 针的 FPC 连接器，再加电池支持。把排针和 FPC 上能用的脚加起来，才凑到最多 18 个 GPIO。这里的坑是“最多”两个字：用了 FPC 连接器，就得接受它要接软排线；只焊接两排排针，能用的脚数就到不了 18。到手前先在纸上画一遍：哪些传感器走排针，哪些走 FPC，电池占掉哪两个脚。画完再决定要不要订 FPC 排线，能省下一次返工。</p><h2>USB-C 是供电还是下载？</h2><p>板子带 USB-C 口，但要分清它承担哪几件事。对这类小尺寸物联板，USB-C 通常同时负责供电和程序下载，有些还要做串口调试。Stamp-C6 的规格写明是 USB-C 板，报道没有细说数据速率和是否支持 USB 2.0 全速。到手先做一件小事：插上电脑，看设备管理器里识别成串口还是别的设备，再确认下载固件时要不要按住某个按键进下载模式。这一步花不了两分钟，却能避免“线插上了就是没反应”的误判。板子小，丝印密，按键位置要对着资料页找。</p><h2>电池支持要看哪两处？</h2><p>规格里写了电池支持，这四个字要落到两处硬件上。第一处是充电管理：板子有没有独立的充电芯片，能不能边充边用，充电电流是多少。第二处是供电路径：电池接上以后，板子靠什么切换，电压范围是否落在 ESP32-C6 的工作区间。到手核验时，先看背面有没有充电芯片的丝印，再量一下电池焊盘的电压。能引出电池脚是一回事，能不能稳定供电又是另一回事，前者是硬件有没有，后者是工程上跑不跑得起来。把这两处分开记，别让“支持电池”四个字盖过去了。</p><h2>三种无线能同时开吗？</h2><p>Wi-Fi 6、蓝牙低功耗、Zigbee/Thread 都写在规格里，但它们共用一颗芯片的 2.4GHz 射频。到手最该做的一个测试，是同时打开 Wi-Fi 和 Zigbee，看吞吐和延迟掉多少。很多物联项目失败在“参数表上都有，实际一开就抢”。这颗芯片支持多协议共存，但共存不等于互不干扰。先单跑每一种无线，记下基线；再两两组合，记下衰减；最后三种全开。三组数据摆在一起，才知道这块板子在你的场景里能当几种角色用。别把“支持”直接读成“能用”。</p><h2>和 StampS3、Stamp-C5 怎么选？</h2><p>选型的对照要落在具体差别上，而不是谁新谁旧。报道提到，M5Stack 在 Stamp-C6 之前刚出过 StampS3 Mini，年初还有双频的 Stamp-C5。三块板子里，C6 的特点是 8MB flash 加上 2.4GHz 的 Wi-Fi 6 和 802.15.4，C5 的特点是双频 Wi-Fi 6 但 flash 只有 4MB，S3 走的是另一颗芯片。到手核验时先问自己：项目要不要 Thread 或 Zigbee，要不要 5GHz，固件加 OTA 会不会超过 4MB。三个问题答完，选哪块基本就定了。把参数翻译成这三个是否，比列一张对比表更不容易看错行。</p><h2>核完这七项再下单</h2><p>把这份清单收个口：芯片是不是 C6FH8、Wi-Fi 是不是只有 2.4GHz、flash 是不是 8MB、GPIO 的实际可用数是不是 18、USB-C 有没有被识别成串口、电池脚的供电电压对不对、三种无线的共存衰减有多大。七项都核过，这块邮票板子才算真正到手。截至 2026-12-19，公开材料主要是厂商规格与媒体转述，没有第三方实测的功耗曲线和长期稳定性数据。规格写全不等于项目能跑，真正的检验是把它接进你的传感器、你的电池、你的无线环境，看它能不能连续工作一整周。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Stamp-C6 的 flash 和 GPIO 到底是多少？</h3><p class="faq-a">规格写明 8MB SPI flash，最多 18 个 GPIO。18 个 GPIO 由两侧各 7 针的排针和一个 12 针 FPC 连接器合计而来，用 FPC 才能凑到上限，只焊排针则到不了 18。片内另有 512KB SRAM，SoC 为 ESP32-C6FH8。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>它支持 Wi-Fi 6，是不是双频？</h3><p class="faq-a">不是。Stamp-C6 的 Wi-Fi 6 只在 2.4GHz 频段，同时支持蓝牙低功耗和 802.15.4（Zigbee/Thread）。同门的 Stamp-C5 才是双频 Wi-Fi 6，但 flash 为 4MB；需要 5GHz 的项目应选 C5，需要 Thread/Zigbee 和更大 flash 的选 C6。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>到手核验最该做哪几件事？</h3><p class="faq-a">确认 SoC 型号与频段、读分区表看 8MB 如何分配给固件/证书/OTA、核对 GPIO 实际可用数（含 FPC）、USB-C 是否被识别为串口、电池供电电压是否在芯片工作区间、三种无线两两及同时开启时的吞吐与延迟衰减。公开材料尚无第三方长期稳定性与功耗实测。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/m5stack-stamp-c6-8mb-gpio-checklist/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>

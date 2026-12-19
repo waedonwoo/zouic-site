@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="OpenAI 公布与芯片公司 Etched 的合作研究：用自家模型为 Kimi 与 DeepSeek 优化推理内核，28 小时把 Kimi-K3 的一项内核优化到理论上限的 97%，DeepSeek-V3.1 解码最高提升 116%。这篇按 AI 给自己写考卷来复盘：理论上限这把尺怎么定义、三档并发的数字各是多少…"><meta name="keywords" content="OpenAI, Etched, 推理内核, Roofline, Kimi, DeepSeek, 芯片优化"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/openai-ai-kernel-28h-review/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/openai-ai-kernel-28h-review/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/openai-ai-kernel-28h-review/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/openai-ai-kernel-28h-review/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/openai-ai-kernel-28h-review/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="28小时，AI给自己写了一张考卷"><meta property="og:description" content="OpenAI 公布与芯片公司 Etched 的合作研究：用自家模型为 Kimi 与 DeepSeek 优化推理内核，28 小时把 Kimi-K3 的一项内核优化到理论上限的 97%，DeepSeek-V3.1 解码最高提升 116%。这篇按 AI 给自己写考卷来复盘：理论上限这把尺怎么定义、三档并发的数字各是多少、余弦相似度与 KL 散度给结果划了什么边界。"><meta property="og:url" content="https://www.zouic.com/articles/openai-ai-kernel-28h-review/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="28小时，AI给自己写了一张考卷"><meta name="twitter:description" content="OpenAI 公布与芯片公司 Etched 的合作研究：用自家模型为 Kimi 与 DeepSeek 优化推理内核，28 小时把 Kimi-K3 的一项内核优化到理论上限的 97%，DeepSeek-V3.1 解码最高提升 116%。这篇按 AI 给自己写考卷来复盘：理论上限这把尺怎么定义、三档并发的数字各是多少、余弦相似度与 KL 散度给结果划了什么边界。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "OpenAI \u516c\u5e03\u4e0e\u82af\u7247\u516c\u53f8 Etched \u7684\u5408\u4f5c\u7814\u7a76\uff1a\u7528\u81ea\u5bb6\u6a21\u578b\u4e3a Kimi \u4e0e DeepSeek \u4f18\u5316\u63a8\u7406\u5185\u6838\uff0c28 \u5c0f\u65f6\u628a Kimi-K3 \u7684\u4e00\u9879\u5185\u6838\u4f18\u5316\u5230\u7406\u8bba\u4e0a\u9650\u7684 97%\uff0cDeepSeek-V3.1 \u89e3\u7801\u6700\u9ad8\u63d0\u5347 116%\u3002\u8fd9\u7bc7\u6309 AI \u7ed9\u81ea\u5df1\u5199\u8003\u5377\u6765\u590d\u76d8\uff1a\u7406\u8bba\u4e0a\u9650\u8fd9\u628a\u5c3a\u600e\u4e48\u5b9a\u4e49\u3001\u4e09\u6863\u5e76\u53d1\u7684\u6570\u5b57\u5404\u662f\u591a\u5c11\u3001\u4f59\u5f26\u76f8\u4f3c\u5ea6\u4e0e KL \u6563\u5ea6\u7ed9\u7ed3\u679c\u5212\u4e86\u4ec0\u4e48\u8fb9\u754c\u3002", "headline": "28\u5c0f\u65f6\uff0cAI\u7ed9\u81ea\u5df1\u5199\u4e86\u4e00\u5f20\u8003\u5377", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/openai-ai-kernel-28h-review/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/openai-ai-kernel-28h-review/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/openai-ai-kernel-28h-review/", "name": "28\u5c0f\u65f6\uff0cAI\u7ed9\u81ea\u5df1\u5199\u4e86\u4e00\u5f20\u8003\u5377", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5206\u6bcd\u662f\u7406\u8bba\u6027\u80fd\u4e0a\u9650\uff08Roofline\uff09\uff0c\u5373\u7efc\u5408\u8003\u8651\u82af\u7247\u8ba1\u7b97\u80fd\u529b\u548c\u5185\u5b58\u5e26\u5bbd\u7b49\u9650\u5236\u540e\uff0c\u7279\u5b9a\u8ba1\u7b97\u4efb\u52a1\u6240\u80fd\u8fbe\u5230\u7684\u9884\u4f30\u6700\u9ad8\u6027\u80fd\u300297% \u8868\u793a AI \u5199\u7684\u5185\u6838\u5728\u8fd9\u9897\u82af\u7247\u7684\u7269\u7406\u6761\u4ef6\u4e0b\u69a8\u51fa\u4e86\u7406\u8bba\u4e0a\u9650\u7684 97%\uff0c\u4e0d\u662f\u4e0e\u5176\u4ed6\u6a21\u578b\u6216\u82af\u7247\u5bf9\u6bd4\u7684\u7ed3\u679c\u3002"}, "name": "97% \u8fd9\u4e2a\u6570\u5b57\u7684\u5206\u6bcd\u662f\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e3a Kimi-K3 \u4ece\u96f6\u5f00\u53d1\u51fa Gated MLA \u8ba1\u7b97\u5185\u6838\uff0c28 \u5c0f\u65f6\u4f18\u5316\u5230\u7406\u8bba\u4e0a\u9650\u7684 97%\uff0c\u4e0e\u53c2\u8003\u7ed3\u679c\u4f59\u5f26\u76f8\u4f3c\u5ea6\u8d85\u8fc7 0.999\uff1b\u5728 Kimi-K3-2.8T \u4e0a\u7528 30 \u5c0f\u65f6\u628a\u5355\u9897\u82af\u7247\u9884\u586b\u5145\u541e\u5410\u63d0\u5347 14.2%\uff1b\u5728 DeepSeek-V3.1 \u4e0a\uff0c\u5e76\u53d1 1\u300116\u3001256 \u65f6\u89e3\u7801\u6027\u80fd\u5206\u522b\u63d0\u5347 27%\u300149%\u3001116%\uff0cKL \u6563\u5ea6\u5747\u4e0d\u9ad8\u4e8e 0.015\u3002"}, "name": "OpenAI \u7528 AI \u4f18\u5316\u4e86\u54ea\u4e9b\u6a21\u578b\u548c\u4efb\u52a1\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Etched \u7684\u82af\u7247\u67b6\u6784\u53ca\u7f16\u7a0b\u73af\u5883\u6b64\u524d\u672a\u5305\u542b\u5728 OpenAI \u6a21\u578b\u8bad\u7ec3\u6570\u636e\u4e2d\uff0c\u7814\u7a76\u7ed9\u7684\u662f\u67b6\u6784\u6587\u6863\uff1b\u4e00\u6b21\u5b9e\u9a8c\u6210\u529f\u4e0d\u7b49\u4e8e\u901a\u7528\u5de5\u5177\u6210\u719f\uff0c\u6362\u6210\u53e6\u4e00\u9897\u82af\u7247\u6216\u7f16\u7a0b\u73af\u5883\u672a\u5fc5\u80fd\u7167\u642c\u3002\u516c\u5f00\u6750\u6599\u4e3a OpenAI \u516c\u5e03\u7684\u7814\u7a76\u4e0e\u5a92\u4f53\u8f6c\u8ff0\uff0c\u5c1a\u65e0\u7b2c\u4e09\u65b9\u590d\u73b0\u6570\u636e\u3002"}, "name": "\u8fd9\u9879\u7814\u7a76\u6709\u4ec0\u4e48\u8fb9\u754c\uff1f"}]}]}
+    </script>
+    
+    
+    <title>28小时，AI给自己写了一张考卷 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/openai-ai-kernel-28h-review/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/openai-ai-kernel-28h-review/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/openai-ai-kernel-28h-review/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">28小时，AI给自己写了一张考卷</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">28小时，AI给自己写了一张考卷</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>这一次，写考卷的和答卷的是同一个。12 月 19 日，OpenAI 公布与 AI 芯片公司 Etched 合作的一项研究：借助自家模型，为 Kimi 和 DeepSeek 优化底层推理程序。最扎眼的数字是 28 小时，AI 从零为 Kimi-K3 写出一款门控多头潜在注意力计算内核，并把性能优化到理论上限的 97%。这里最反常的一点是，Etched 的芯片架构及编程环境此前并未包含在 OpenAI 相关模型的训练数据里。一张从没见过的考卷，AI 自己先答了。</p><h2>理论上限这把尺怎么量？</h2><p>先把 97% 的分母说清楚。报道给出的定义是：理论性能上限（Roofline），指综合考虑芯片计算能力和内存带宽等限制后，特定计算任务所能达到的预估最高性能。也就是说，97% 不是说跑赢了谁，而是说在这颗芯片的物理条件下，AI 写的内核把理论上能榨出的性能榨出了 97%。这把尺子量的是“离物理极限还有多远”，不是“比工程师快多少”。把分母摆出来再给分子，是这类数字唯一可靠的读法。否则 97% 很容易被读成一次绝对胜利，而它其实只是一次逼近。</p><h2>拆开这 28 小时</h2><p>研究人员的做法，是把 Etched 的编程模型及硬件架构文档交给 AI，让它从零开始为 Kimi-K3 开发一款门控多头潜在注意力（Gated MLA）计算内核。传统上，为一款全新芯片开发和优化计算内核，需要工程师深入了解目标硬件架构，投入大量时间写底层代码并调试。这里的变化不是“AI 更快”，而是换了一种输入：不吃多年经验，吃架构文档。28 小时之后，内核性能达到理论上限的 97%，计算结果与参考结果的余弦相似度超过 0.999。把 28 小时和“从零开始”“从未见过的架构”放在一起，才是这个数字真正的分量。</p><h2>116% 为什么分三档给？</h2><p>DeepSeek 的数字给了三个，不是一个。在拥有 6710 亿参数的 DeepSeek-V3.1 上，并发量分别为 1、16 和 256 时，解码性能分别提升 27%、49% 和 116%。只报 116% 会误导，因为那是 256 并发这一档的结果，对应“翻了一倍以上”。三档并排给，读者自己就能看出规律：并发越高，优化收益越大。这和预填充阶段不同，在 2.8 万亿参数的 Kimi-K3-2.8T 上，OpenAI 的模型用 30 小时把单颗芯片的预填充吞吐量提升 14.2%。一个提升 116%，一个提升 14.2%，差别不在模型强弱，在读题和写答案两类任务的天花板本来就不同。分档给数，是把口径直接写进叙事。</p><h2>余弦相似度 0.999 管什么？</h2><p>性能数字之外，研究还给了两个保真指标。Kimi-K3 内核的结果与参考结果余弦相似度超过 0.999；DeepSeek 三种并发场景下，衡量输出概率分布差异的 KL 散度均不高于 0.015。这两个数不是装饰，它们回答一个要紧的问题：快了以后，算的还是不是原来那件事。只优化速度、不管输出是否偏移，等于把考卷答快了却答错了。把保真度和速度绑在一起给，判断才站得住。这组数字也提醒读者，评估 AI 写的内核，不能只看 roofline 上的那条曲线，还要看曲线背后的输出有没有走样。</p><h2>预填充和解码为何分开算？</h2><p>这项研究特意把两类任务分开。预填充是 AI 在生成回答前读取和处理用户输入的过程，随着上下文越来越长，这一阶段直接影响长文档分析的响应速度；解码则是生成回答的阶段。前者吃算力，后者更容易卡在内存往外送数据的速度上。把两类任务混在一起报一个“提升百分比”，最能掩盖问题。分开给，读者才知道 14.2% 对应读题、116% 对应写答案。这里也藏着一条对硬件采购有用的判断：如果你的业务是长文档分析，该盯预填充吞吐；如果是高并发对话，该盯解码。同一份优化，对不同业务的含金量完全不同。</p><h2>工程师这一环被省掉了吗？</h2><p>容易过度解读的地方，是“AI 写内核”会不会让芯片工程师失业。研究里还有一个细节：OpenAI 除了从零写代码，还尝试用 AI 进一步优化已经过专业工程师及 AI 智能体调优的模型，在 30 小时里把预填充吞吐提升了 14.2%。这说明 AI 做的事，是从零生成和在已有基础上再压榨两种，后者是在人的成果上叠加。把“AI 能写内核”读成“人不用写了”，是把一次实验外推成一条产业结论。更稳妥的判断是：为一款新芯片写最初几款内核的门槛，可能因为这类工具而下降；但要不要为它在下一代芯片上永久占一块电路、那块电路值不值得，仍是工程师和采购方要拍板的事。</p><h2>这份研究给谁提了醒？</h2><p>把 28 小时、97% 和三档并发放在一起看，最该被提醒的是习惯了“适配要几个月”的团队。当写内核的时间从以月计变成以天计，一款新芯片从发布到有可用软件栈的等待期就有可能缩短。但这条推断有边界：研究用的是 Etched 的架构文档，换成另一颗芯片、另一套编程环境，未必能照搬。一次实验成功不等于通用工具成熟，下一阶段要看的是能否在更多架构上复现。截至 2026-12-19，公开材料是 OpenAI 公布的研究与媒体转述，没有第三方复现数据。</p><h2>考卷答完以后</h2><p>一张 AI 从没见过的架构考卷，AI 用 28 小时答到理论上限的 97%。这件事值得记住的，不是那个百分比，而是出题方式变了：过去给工程师多年经验，现在给 AI 一份架构文档。考卷还是那张考卷，答题的人换了写法。至于这张卷子能不能换一张还能得高分，研究没有回答，也不该替它回答。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>97% 这个数字的分母是什么？</h3><p class="faq-a">分母是理论性能上限（Roofline），即综合考虑芯片计算能力和内存带宽等限制后，特定计算任务所能达到的预估最高性能。97% 表示 AI 写的内核在这颗芯片的物理条件下榨出了理论上限的 97%，不是与其他模型或芯片对比的结果。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>OpenAI 用 AI 优化了哪些模型和任务？</h3><p class="faq-a">为 Kimi-K3 从零开发出 Gated MLA 计算内核，28 小时优化到理论上限的 97%，与参考结果余弦相似度超过 0.999；在 Kimi-K3-2.8T 上用 30 小时把单颗芯片预填充吞吐提升 14.2%；在 DeepSeek-V3.1 上，并发 1、16、256 时解码性能分别提升 27%、49%、116%，KL 散度均不高于 0.015。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>这项研究有什么边界？</h3><p class="faq-a">Etched 的芯片架构及编程环境此前未包含在 OpenAI 模型训练数据中，研究给的是架构文档；一次实验成功不等于通用工具成熟，换成另一颗芯片或编程环境未必能照搬。公开材料为 OpenAI 公布的研究与媒体转述，尚无第三方复现数据。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/openai-ai-kernel-28h-review/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
