@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="NMMINER verbaut im NM-CYD-C5 den ESP32-C5, einen 2,8-Zoll-Widerstands-Touchscreen und einen eingebauten ESP-Claw-Agenten, mit einer Herstellervergleichstabel…"><meta name="keywords" content="NMMINER, NM-CYD-C5, ESP32-C5, 5GHz Wi-Fi 6, ESP-Claw, Entwicklungsboard, Erstprüfung, PSRAM"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/de/articles/nmminer-cyd-c5-5ghz-first-check/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/nmminer-cyd-c5-5ghz-first-check/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/nmminer-cyd-c5-5ghz-first-check/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/nmminer-cyd-c5-5ghz-first-check/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/nmminer-cyd-c5-5ghz-first-check/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="5GHz um 650 Prozent schneller: Was zuerst messen?"><meta property="og:description" content="NMMINER verbaut im NM-CYD-C5 den ESP32-C5, einen 2,8-Zoll-Widerstands-Touchscreen und einen eingebauten ESP-Claw-Agenten, mit einer Herstellervergleichstabelle von etwa 20Mbps auf 2,4GHz gegen 150Mbps auf 5GHz,Plus von 650 Prozent. Diese Checkliste prüft nach: Ist die 650 Prozent ein Herstellerwert für überlastete Szenarien oder die Regel, wie teilen sich 16MB Flash und 8MB PSRAM die Rechnung, wo scheitern die beiden USB-C-Anschlüsse und die IPEX-Antenne, und braucht ESP-Claw bei der Einrichtung das Internet."><meta property="og:url" content="https://www.zouic.com/de/articles/nmminer-cyd-c5-5ghz-first-check/"><meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC – Plattform für Open-Source-Entwicklungsboards · GeekWeidong"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="5GHz um 650 Prozent schneller: Was zuerst messen?"><meta name="twitter:description" content="NMMINER verbaut im NM-CYD-C5 den ESP32-C5, einen 2,8-Zoll-Widerstands-Touchscreen und einen eingebauten ESP-Claw-Agenten, mit einer Herstellervergleichstabelle von etwa 20Mbps auf 2,4GHz gegen 150Mbps auf 5GHz,Plus von 650 Prozent. Diese Checkliste prüft nach: Ist die 650 Prozent ein Herstellerwert für überlastete Szenarien oder die Regel, wie teilen sich 16MB Flash und 8MB PSRAM die Rechnung, wo scheitern die beiden USB-C-Anschlüsse und die IPEX-Antenne, und braucht ESP-Claw bei der Einrichtung das Internet."><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "NMMINER verbaut im NM-CYD-C5 den ESP32-C5, einen 2,8-Zoll-Widerstands-Touchscreen und einen eingebauten ESP-Claw-Agenten, mit einer Herstellervergleichstabelle von etwa 20Mbps auf 2,4GHz gegen 150Mbps auf 5GHz,Plus von 650 Prozent. Diese Checkliste pr\u00fcft nach: Ist die 650 Prozent ein Herstellerwert f\u00fcr \u00fcberlastete Szenarien oder die Regel, wie teilen sich 16MB Flash und 8MB PSRAM die Rechnung, wo scheitern die beiden USB-C-Anschl\u00fcsse und die IPEX-Antenne, und braucht ESP-Claw bei der Einrichtung das Internet.", "headline": "5GHz um 650 Prozent schneller: Was zuerst messen?", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "de", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/nmminer-cyd-c5-5ghz-first-check/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/nmminer-cyd-c5-5ghz-first-check/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/nmminer-cyd-c5-5ghz-first-check/", "name": "5GHz um 650 Prozent schneller: Was zuerst messen?", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Zahl stammt aus der Vergleichstabelle auf der Herstellerseite: etwa 20Mbps und 20MHz Bandbreite ohne OFDMA beim 2,4GHz-ESP32 gegen 150Mbps und 20/40MHz mit OFDMA auf C5 5GHz, daraus rund 650 Prozent, dazu dreifacher Durchsatz in \u00fcberlasteten Szenarien und 60 Prozent weniger Latenz. Sie beschreibt eine Herstellerannahme f\u00fcr \u00fcberlastete Szenarien, keine Regelgeschwindigkeit in jeder Umgebung; messen Sie beide B\u00e4nder selbst."}, "name": "Ist die Steigerung um 650 Prozent gemessen?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Der 16MB-Flash enth\u00e4lt Firmware, Ressourcen, Zertifikate und eine reservierte OTA-Partition, der 8MB-PSRAM liefert den Bildpuffer und Zwischenergebnisse lokaler Modellinferenz. Ein einzelnes 240x320-RGB565-Bild auf dem 2,8-Zoll-Display ist etwa 150KB, Doppelpufferung braucht also \u00fcber 300KB. Lesen Sie zuerst die Partitionstabelle und pr\u00fcfen Sie den OTA-Bereich, dann starten Sie ein Beispiel mit PSRAM-Nutzung und sehen Sie den verbleibenden Speicher."}, "name": "Wof\u00fcr werden 16MB Flash und 8MB PSRAM genutzt?"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Teilweise. Die Produktseite beschreibt: Zuerst ein Netzwerk mit dem Namen esp-claw-XXXXXX suchen, dann per Browser auf der lokalen IP das Modell und IM-Dienste wie Telegram, Feishu, QQ und WeChat konfigurieren; ohne Wi-Fi wird ein Offline-Modus aktiv. Die Einrichtung braucht ein Netzwerk, die Offline-F\u00e4higkeit zur Laufzeit h\u00e4ngt davon ab, ob ein externes Modell angebunden ist."}, "name": "Kann ESP-Claw offline arbeiten?"}]}]}
+    </script>
+    
+    
+    <title>5GHz um 650 Prozent schneller: Was zuerst messen? - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">Zum Hauptinhalt springen</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="Hauptnavigation"><div class="container"><a class="navbar-brand" href="/de/" aria-label="ZouIC-Startseite"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Navigation umschalten"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/de/">Startseite</a></li><li class="nav-item"><a class="nav-link" href="/de/all-projects/">Open-Source-Projekte</a></li><li class="nav-item"><a class="nav-link" href="/de/boards/">Open-Source-Boards</a></li><li class="nav-item"><a class="nav-link" href="/de/board-guide/">Dokumentation</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/de/services/component-matching/">Geschäftskontakt</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            Mehr
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/de/products/"><i class="fas fa-box me-2"></i>Produkte</a></li><li><a class="dropdown-item" href="/de/services/"><i class="fas fa-cogs me-2"></i>Leistungen</a></li><li><a class="dropdown-item" href="/de/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>elektronische BauteileVermittlung</a></li><li><a class="dropdown-item" href="/de/news/"><i class="fas fa-newspaper me-2"></i>Neuigkeiten</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/tutorials/"><i class="fas fa-graduation-cap me-2"></i>Anleitungen</a></li><li><a class="dropdown-item" href="/de/documentation/"><i class="fas fa-book me-2"></i>Dokumentation</a></li><li><a class="dropdown-item" href="/de/resources/"><i class="fas fa-compass me-2"></i>Ressourcennavigation</a></li><li><a class="dropdown-item" href="/de/rank/"><i class="fas fa-trophy me-2"></i>GeekBoard</a></li><li><a class="dropdown-item" href="/de/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>Online-Werkzeuge</a></li><li><a class="dropdown-item" href="/de/tools/"><i class="fas fa-calculator me-2"></i>Hardware calculators</a></li><li><a class="dropdown-item" href="/de/cases/"><i class="fas fa-briefcase me-2"></i>Projektbeispiele</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/open-source/"><i class="fas fa-code-branch me-2"></i>Open-Source-Projekte</a></li><li><a class="dropdown-item" href="/de/articles/"><i class="fas fa-pen-fancy me-2"></i>Fachbeiträge</a></li><li><a class="dropdown-item" href="/de/contribute/"><i class="fas fa-handshake me-2"></i>Mitwirken</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/de/dashuju/"><i class="fas fa-chart-line me-2"></i>Datenübersicht</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/de/search/"><i class="fas fa-search me-1"></i>Suche</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="Boards, Projekte oder Schlagworte suchen …" aria-label="Suchen" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="Suchtyp:"><option value="">Alle Kategorien</option><option value="board">Open-Source-Boards</option><option value="project">Open-Source-Projekte</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="Suchen"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="Smart-Suche öffnen"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> Deutsch
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/nmminer-cyd-c5-5ghz-first-check/"><i class="fas fa-language me-2"></i> Chinesisch
+                            </a></li><li><a class="dropdown-item" href="/en/articles/nmminer-cyd-c5-5ghz-first-check/"><i class="fas fa-language me-2"></i> Englisch
+                            </a></li><li><a class="dropdown-item" href="/de/articles/nmminer-cyd-c5-5ghz-first-check/"><i class="fas fa-language me-2"></i> Deutsch
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/de/">Startseite</a></li><li class="breadcrumb-item"><a href="/de/articles/">Fachbeiträge</a></li><li class="breadcrumb-item active" aria-current="page">5GHz um 650 Prozent schneller: Was zuerst messen?</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">Frei zugänglich · Weitergabe erwünscht</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">5GHz um 650 Prozent schneller: Was zuerst messen?</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">Notizen zur Compute-Branche · GeekWaedon @GeekWaedon</p><p class="text-secondary text-sm mt-4">GeekWaedon @GeekWaedon · November 2026</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>In einer Vergleichstabelle steht bei einer 2,4GHz-Platine etwa 20Mbps und bei einer 5GHz-Platine 150Mbps, dahinter ein auffälliges „plus 650 Prozent“. Das ist der NM-CYD-C5 von NMMINER, eine Platine mit ESP32-C5, 2,8-Zoll-Widerstands-Touchscreen und eingebautem ESP-Claw-Agenten. Die Zahl ist ermutigend, stammt aber aus der Herstellertabelle unter Bedingungen von überlastetem 2,4GHz und 20/40MHz-Kanalbreite. Was Sie bei Ankunft wirklich tun sollten, ist in der eigenen Umgebung neu zu messen: Ist Ihr 5GHz ebenfalls frei, reicht Ihre OTA-Partition, sitzt die Antenne richtig. Ein Datenblatt bietet Möglichkeiten, eine Checkliste liefert ausführbare Schritte.</p><h2>Zuerst die Platine identifizieren</h2><p>Erste Aufgabe bei Ankunft ist die Bestätigung der Konfiguration. Der NM-CYD-C5 basiert auf dem ESP32-C5, einem 32-Bit-RISC-V mit bis zu 240MHz, dazu 2,4/5GHz Wi-Fi 6, Bluetooth 5.3 und 802.15.4, also Zigbee 3.0 und Thread 1.4. Der Speicher umfasst 16MB Flash plus 8MB PSRAM, das Display ist ein 2,8-Zoll-ST7789-Widerstands-Touchscreen mit 240x320 Pixeln; die Platine hat zwei USB-C-Anschlüsse, GPIO und einen microSD-Slot, einen spezifizierten Betriebsbereich von minus 20 bis 70 Grad Celsius sowie FCC- und CE-Kennzeichnungen. Prüfen Sie die physische Platine anhand dieser Liste, bevor Sie weitergehen. Ein falsches Modell macht jede spätere Rechnung wertlos.</p><h2>Woher kommen die 650 Prozent?</h2><p>Die Herstellertabelle rechnet explizit: Ein 2,4GHz-ESP32 erreicht rund 20Mbps bei 20MHz Bandbreite ohne OFDMA, der C5 ist auf 5GHz mit 150Mbps bei 20/40MHz und OFDMA angegeben, daraus ergibt sich rund 650 Prozent Steigerung; weitere Zeilen nennen dreifachen Durchsatz bei Überlastung, 60 Prozent geringere Latenz, bessere Effizienz bei vielen Geräten und 67 Prozent weniger Leistungsaufnahme. Jede Zeile trägt Bedingungen, nämlich überlastet und mehrere Geräte. In freier Umgebung muss 2,4GHz nicht bei 20Mbps stehen, und 5GHz erreicht nicht zwangsläufig 150Mbps. eine Spitzendifferenz als alltägliche Geschwindigkeit zu lesen ist der häufigste Fehler im Beschaffungsgespräch. Messen Sie zuerst das: gleiche Position, gleicher Router, beide Bänder verbinden und den Median aus drei Durchsatzläufen notieren.</p><h2>Wie teilen sich 16MB und 8MB die Rechnung?</h2><p>Speicher muss nach Verwendung getrennt werden. Der 16MB-Flash trägt Firmware, Ressourcen, Zertifikate und eine reservierte OTA-Partition; der 8MB-PSRAM versorgt den Bildpuffer und Zwischentensoren der Modellinferenz. Bei einem 2,8-Zoll-Display ist ein einzelnes 240x320-RGB565-Bild etwa 150KB, Doppelpufferung braucht also über 300KB; wenn Sie zusätzlich ein kleines Modell lokal betreiben, entscheidet der verbleibende PSRAM, wie große Gewichte geladen werden können. Lesen Sie bei Ankunft die Partitionstabelle und prüfen Sie, ob der OTA-Bereich vollständig ist, dann starten Sie ein Beispiel mit PSRAM-Nutzung und beobachten Sie den Rest. Die Herstelleraussage, die Platine eigne sich besser als eine 4MB-Platine für OTA und KI beziehungsweise ML, zählt erst, wenn Sie sie in Ihre eigene Partitionstabelle übersetzt haben.</p><h2>Was machen die beiden USB-C-Anschlüsse?</h2><p>Üblich ist bei solchen Platinen die Aufteilung in einen Anschluss für Strom und einen für Daten, manche Versionen trennen auch Download und serielle Fehlersuche. Öffentliche Unterlagen schreiben nur „2 x USB-C“ ohne die Fähigkeiten jedes Ports zu definieren, und genau das müssen Sie bei Ankunft prüfen. Stecken Sie die Platine in einen Computer und sehen Sie, wie sie im Gerätemanager erkannt wird, klären Sie, ob eine Taste für den Download-Modus gehalten werden muss, und prüfen Sie, ob beide Anschlüsse gleichzeitig Strom liefern und Daten übertragen können. Auf kleinen Platinen ist die Beschriftung dicht, ähnliche Anschlüsse sind nicht austauschbar; wählen Sie den falschen, kommt das erwartete „Kabel drin, nichts passiert“. Zwei Minuten praktischer Prüfung schlagen zehn Seiten Datenblatt.</p><h2>Sitzt die IPEX-Antenne richtig?</h2><p>Die Werte der externen Antenne sind präzise: etwa 83,3 Prozent Effizienz bei 2,4GHz und 73,8 Prozent bei 5GHz, Spitzenverstärkung 3,2 und 3,7dBi, rundstrahlend linear polarisiert. Diese Zahlen gelten nur bei vertikaler Anbringung, nicht bei seitlichem Ziehen. Prüfen Sie bei Ankunft zuerst, ob eine externe Antenne im Paket liegt, und schrauben Sie sie dann vertikal auf. Falsch montiert oder fehlend bricht zuerst die 5GHz-Geschwindigkeit ein, und aus Ihrer gemessenen 650 Prozent wird null. Die Antenne steht auf der ersten Seite der Checkliste, weil sie der günstigste und am leichtesten übersehene Punkt ist, nach einem Fehler aber am schwersten zu diagnostizieren.</p><h2>Braucht ESP-Claw das Internet?</h2><p>Die Platine kommt mit ESP-Claw. Der Ablauf: Einen Hotspot mit dem Namen esp-claw-XXXXXX suchen, Wi-Fi konfigurieren, dann im Browser über die lokale IP das große Modell und IM-Dienste wie Telegram, Feishu, QQ und WeChat einstellen; ohne Wi-Fi wird ein Offline-Modus aktiv. Diese Kette entscheidet, wohin Ihre Daten fließen: Die Einrichtung braucht ein Netzwerk, der Betrieb hängt davon ab, ob ein externes Modell angebunden ist. Schreiben Sie zwei Punkte auf die Checkliste: Ist die lokale IP erreichbar, und welche Funktionen bleiben im Offline-Modus. „Integrierter Agent“ mit „vollständig offline nutzbar“ gleichzusetzen bedeutet, den Schritt der Netzwerkeinrichtung zu überspringen.</p><h2>Diese Platine oder ein klassisches CYD?</h2><p>Der Hersteller liefert einen Vergleich: Das Standard-ESP32-2432S028 ist 2,4GHz, 802.11b/g/n, 4MB Flash, ohne PSRAM, ohne Zigbee und Thread; die C5-Version bringt 5GHz, Wi-Fi 6, 16MB Flash, 8MB PSRAM, Zigbee 3.0 und Thread 1.3. Der Unterschied liegt im Funk und im Speicher, nicht im Display. Wählen Sie die C5, wenn Sie Matter, zwei OTA-Partitionen oder einen Ausweg aus überlastetem 2,4GHz brauchen; ein einfaches Display-Terminal ist mit dem alten CYD günstiger. Den Bedarf in drei Ja-Nein-Fragen zu 5GHz, 802.15.4 und 8MB PSRAM zu übersetzen ist leichter, als auf den Preis zu starren.</p><h2>Sechs Prüfungen vor dem Einschalten</h2><p>Die Checkliste endet mit sechs Schritten. Erstens SoC, Display, Speicher und Zertifikatskennzeichnungen abgleichen. Zweitens den Median des Durchsatzes auf 2,4 und 5GHz am gleichen Ort messen und die 650 Prozent selbst nachrechnen. Drittens die Partitionstabelle lesen und OTA-Bereich sowie Pufferreserve prüfen. Viertens klären, was jeder USB-C-Anschluss tut und welche Taste den Download-Modus auslöst. Fünftens die IPEX-Antenne vertikal montieren. Sechstens ESP-Claw-Einrichtung und Offline-Modus durchgehen. Zum 20. Dezember 2026 bestehen öffentliche Unterlagen vor allem aus Herstellerseite und Vergleichstabelle, ohne Messkurven von Drittquellen zum Energieverbrauch oder Langzeitstabilität. Ein leuchtendes Display bedeutet nicht, dass die Platine taugt; die echte Prüfung ist eine Woche Dauerbetrieb in Ihrer eigenen Funkumgebung ohne Abbruch.</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">Häufige Fragen</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Ist die Steigerung um 650 Prozent gemessen?</h3><p class="faq-a">Nein. Die Zahl stammt aus der Vergleichstabelle auf der Herstellerseite: etwa 20Mbps und 20MHz Bandbreite ohne OFDMA beim 2,4GHz-ESP32 gegen 150Mbps und 20/40MHz mit OFDMA auf C5 5GHz, daraus rund 650 Prozent, dazu dreifacher Durchsatz in überlasteten Szenarien und 60 Prozent weniger Latenz. Sie beschreibt eine Herstellerannahme für überlastete Szenarien, keine Regelgeschwindigkeit in jeder Umgebung; messen Sie beide Bänder selbst.</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Wofür werden 16MB Flash und 8MB PSRAM genutzt?</h3><p class="faq-a">Der 16MB-Flash enthält Firmware, Ressourcen, Zertifikate und eine reservierte OTA-Partition, der 8MB-PSRAM liefert den Bildpuffer und Zwischenergebnisse lokaler Modellinferenz. Ein einzelnes 240x320-RGB565-Bild auf dem 2,8-Zoll-Display ist etwa 150KB, Doppelpufferung braucht also über 300KB. Lesen Sie zuerst die Partitionstabelle und prüfen Sie den OTA-Bereich, dann starten Sie ein Beispiel mit PSRAM-Nutzung und sehen Sie den verbleibenden Speicher.</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Kann ESP-Claw offline arbeiten?</h3><p class="faq-a">Teilweise. Die Produktseite beschreibt: Zuerst ein Netzwerk mit dem Namen esp-claw-XXXXXX suchen, dann per Browser auf der lokalen IP das Modell und IM-Dienste wie Telegram, Feishu, QQ und WeChat konfigurieren; ohne Wi-Fi wird ein Offline-Modus aktiv. Die Einrichtung braucht ein Netzwerk, die Offline-Fähigkeit zur Laufzeit hängt davon ab, ob ein externes Modell angebunden ist.</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/de/articles/" class="btn-zouic">Fachbeiträge</a><a href="/de/boards/" class="btn-zouic">Entwicklungsboards</a><a href="/de/compare/" class="btn-zouic btn-zouic-primary">Board-Vergleich</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">Wöchentliche Updates von @GeekWaedon</h3><p class="text-secondary text-sm mb-4 mb-lg-0">Board-Empfehlungen, Projektanalysen und Tipps aus der Hardware-Entwicklung – zuerst auf WeChat und im Knowledge Planet.</p></div><div class="col-lg-5"><a href="/de/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">So folgen Sie mir</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> Wöchentlich kuratierte Board-Empfehlungen</span><span class="newsletter-benefit"><i class="fas fa-check"></i> Exklusive Projektanalysen</span><span class="newsletter-benefit"><i class="fas fa-check"></i> Aktualisiert auf WeChat und im Knowledge Planet</span></div></div></div></div></div></section><section class="py-4" aria-label="Hergestellt von"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">Erstellt von GeekWaedon <span>@GeekWaedon</span></div><div class="author-card-bio">Hardware-Bastler und KI-Praktiker. Diese gesamte Website wurde mit KI-Werkzeugen selbst gebaut.</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>Meinem Knowledge Planet beitreten</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>WeChat: nach „GeekWaedon“ suchen</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/de/" class="footer-brand" aria-label="ZouIC-Startseite"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">Ausgewählte Open-Source-Hardwareprojekte von Plattformen weltweit · Ausschließlich als Referenz für Entwickler</p><p class="footer-business-contact">
+                        Geschäftskontakt &amp; Bauteilbeschaffung:
+                        <a href="mailto:waedon@zouic.com?subject=Gesch%C3%A4ftliche%20Anfrage"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            Hergestellt von · <strong>GeekWaedon</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> Hardware-Enthusiast</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> KI-Praktiker</span><a href="/de/services" class="footer-slash-tag footer-slash-tag--highlight" title="WeCom-Lösungsanbieter"><i class="fab fa-weixin"></i> WeCom-Lösungsanbieter
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Knowledge Planet · GeekWaedon" title="Knowledge Planet · GeekWaedon"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Toutiao · GeekWaedon" title="Toutiao · GeekWaedon"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="iQIYI · GeekWaedon" title="iQIYI · GeekWaedon"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Weibo · @GeekWaedon" title="Weibo · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Zhihu · GeekWaedon" title="Zhihu · GeekWaedon"><i class="fab fa-zhihu"></i></a><a href="/de/#follow" class="footer-social-link" aria-label="WeChat-Offizieller Account · GeekWaedon" title="WeChat-Offizieller Account · GeekWaedon"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Douyin · GeekWaedon" title="Douyin · GeekWaedon"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WeChat Channels · GeekWaedon" title="WeChat Channels · GeekWaedon"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Bilibili · GeekWaedon" title="Bilibili · GeekWaedon"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Tencent News · GeekWaedon" title="Tencent News · GeekWaedon"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Produkte</h5><ul><li><a href="/de/products/">Produkte</a></li><li><a href="/de/services/">Leistungen</a></li><li><a href="/de/services/website-building/">Website-Erstellung</a></li><li><a href="/de/services/component-matching/">elektronische BauteileVermittlung</a></li><li><a href="/de/news/">Neuigkeiten</a></li><li><a href="/de/boards/">Entwicklungsboards</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Ressourcen</h5><ul><li><a href="/de/board-guide/">Leitfaden zur Board-Auswahl</a></li><li><a href="/de/compare/">Board-Vergleich</a></li><li><a href="/de/tutorials/">Anleitungen</a></li><li><a href="/de/documentation/">Dokumentation</a></li><li><a href="/de/online-tools/">Online-Werkzeuge</a></li><li><a href="/de/tools/">Hardware calculators</a></li><li><a href="/de/cases/">Projektbeispiele</a></li><li><a href="/de/help/">Dokumentation</a></li><li><a href="/de/games/resistor/">Widerstands-Farbcode-Quiz</a></li><li><a href="/de/dashuju/">Datenübersicht</a></li><li><a href="/de/rank/">GeekBoard</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>Open Source</h5><ul><li><a href="/de/open-source/">Open-Source-Projekte</a></li><li><a href="/de/all-projects/">Alle Projekte</a></li><li><a href="/de/articles/">Fachbeiträge</a></li><li><a href="/de/contribute/">Mitwirken</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>Über</h5><ul><li><a href="/de/about/">Über uns</a></li><li><a href="/de/about/#contact">Kontakt</a></li><li><a href="/de/licenses/">Open-Source-Lizenzen</a></li><li><a href="/de/pricing/">Preise</a></li><li><a href="/de/privacy/">Datenschutz</a></li><li><a href="/de/terms/">Nutzungsbedingungen</a></li><li><a href="/de/refund/">Rückerstattung</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">Beliebte Kategorien</span><div class="footer-category-links"><a href="/de/category/">alle</a><a href="/de/category/fpga/">FPGA</a><a href="/de/category/general/">Allgemein</a><a href="/de/category/ai_hardware/">KI-Hardware</a><a href="/de/category/vision/">Computer Vision</a><a href="/de/category/esp32/">ESP32</a><a href="/de/category/robotics/">Robotik</a><a href="/de/source/github/">GitHub</a><a href="/de/source/hackster/">Hackster.io</a><a href="/de/resources/">Ressourcennavigation</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="GeekWaedon" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">Allein entwickelt von GeekWaedon (@GeekWaedon) · <span style="color:#a78bfa;">Mensch und KI, Seite an Seite</span></div><div class="text-xs text-secondary">Ein Ein-Personen-Projekt, betrieben von einem echten Menschen: Website-Aufbau, Datenabgleich, Artikel und Grafiken stammen von mir (mit Unterstützung einiger KI-Agenten). <a href="/de/about/" class="text-primary" style="text-decoration:none;">Die Person dahinter kennenlernen →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. Alle Rechte vorbehalten.</p><p>Die hier gebündelten Projekte dienen ausschließlich als Referenz für Entwickler: ZouIC verweist auf sie und hostet weder Code noch Dateien; Urheberrecht und Lizenz verbleiben bei den Autoren. Einzelheiten finden Sie auf der <a href="/de/licenses/">Open-Source-Lizenzen</a> Seite.</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="Nach oben"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="Intelligente Suche auf der Website"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="Boards, Projekte und Artikel suchen oder Frage eintippen…"
+                       aria-label="Intelligente Suche auf der Website"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> Auswählen</span><span><kbd>↵</kbd> Öffnen</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> Kopiert';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('Aus Favoriten entfernt');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('Zu Favoriten hinzugefügt');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/nmminer-cyd-c5-5ghz-first-check/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=de-DE'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="LILYGO 的 T-CAN485 C5 把 CAN、RS485、W5500 以太网和双频 Wi-Fi 6 塞进一块 ESP32-C5 板子，商店标价 27.04 美元却显示售罄。这篇按一张采购验收单来拆：商店页写的“隔离 CAN”在 Wiki 和 GitHub 上找不到，CAN 与 RS485 走…"><meta name="keywords" content="LILYGO, T-CAN485 C5, ESP32-C5, CAN, RS485, W5500, 开发板, 开源硬件, 到手核验"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/lilygo-t-can485-c5-isolated-can-decision/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/lilygo-t-can485-c5-isolated-can-decision/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="27美元的CAN板，三份文档却对不上"><meta property="og:description" content="LILYGO 的 T-CAN485 C5 把 CAN、RS485、W5500 以太网和双频 Wi-Fi 6 塞进一块 ESP32-C5 板子，商店标价 27.04 美元却显示售罄。这篇按一张采购验收单来拆：商店页写的“隔离 CAN”在 Wiki 和 GitHub 上找不到，CAN 与 RS485 走 RJ45、PoE 不在板上、7 到 24 伏供电要自己算，802.15.4 没有配套例程。三份官方文档互相打架时，先核哪几项才不会接错线。"><meta property="og:url" content="https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="27美元的CAN板，三份文档却对不上"><meta name="twitter:description" content="LILYGO 的 T-CAN485 C5 把 CAN、RS485、W5500 以太网和双频 Wi-Fi 6 塞进一块 ESP32-C5 板子，商店标价 27.04 美元却显示售罄。这篇按一张采购验收单来拆：商店页写的“隔离 CAN”在 Wiki 和 GitHub 上找不到，CAN 与 RS485 走 RJ45、PoE 不在板上、7 到 24 伏供电要自己算，802.15.4 没有配套例程。三份官方文档互相打架时，先核哪几项才不会接错线。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "LILYGO \u7684 T-CAN485 C5 \u628a CAN\u3001RS485\u3001W5500 \u4ee5\u592a\u7f51\u548c\u53cc\u9891 Wi-Fi 6 \u585e\u8fdb\u4e00\u5757 ESP32-C5 \u677f\u5b50\uff0c\u5546\u5e97\u6807\u4ef7 27.04 \u7f8e\u5143\u5374\u663e\u793a\u552e\u7f44\u3002\u8fd9\u7bc7\u6309\u4e00\u5f20\u91c7\u8d2d\u9a8c\u6536\u5355\u6765\u62c6\uff1a\u5546\u5e97\u9875\u5199\u7684\u201c\u9694\u79bb CAN\u201d\u5728 Wiki \u548c GitHub \u4e0a\u627e\u4e0d\u5230\uff0cCAN \u4e0e RS485 \u8d70 RJ45\u3001PoE \u4e0d\u5728\u677f\u4e0a\u30017 \u5230 24 \u4f0f\u4f9b\u7535\u8981\u81ea\u5df1\u7b97\uff0c802.15.4 \u6ca1\u6709\u914d\u5957\u4f8b\u7a0b\u3002\u4e09\u4efd\u5b98\u65b9\u6587\u6863\u4e92\u76f8\u6253\u67b6\u65f6\uff0c\u5148\u6838\u54ea\u51e0\u9879\u624d\u4e0d\u4f1a\u63a5\u9519\u7ebf\u3002", "headline": "27\u7f8e\u5143\u7684CAN\u677f\uff0c\u4e09\u4efd\u6587\u6863\u5374\u5bf9\u4e0d\u4e0a", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/lilygo-t-can485-c5-isolated-can-decision/", "name": "27\u7f8e\u5143\u7684CAN\u677f\uff0c\u4e09\u4efd\u6587\u6863\u5374\u5bf9\u4e0d\u4e0a", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u516c\u5f00\u8d44\u6599\u4e0d\u4e00\u81f4\u3002\u5546\u5e97\u9875\u5199\u201cisolated CAN transceiver\u201d\uff0cWiki \u4e0e GitHub README \u90fd\u6ca1\u6709\u8fd9\u53e5\u8bdd\uff0c\u53ea\u63d0\u5230\u4e00\u4e2a\u5149\u8026\u9694\u79bb\u7684\u6570\u5b57\u8f93\u5165\u3002\u53ef\u4ee5\u786e\u8ba4\u7684\u662f\u677f\u4e0a\u6709\u4e00\u4e2a 3.3 \u5230 24 \u4f0f\u7684\u5149\u8026\u9694\u79bb\u6570\u5b57\u8f93\u5165\uff08IO24\uff09\uff0cCAN \u6536\u53d1\u5668\u578b\u53f7\u4e3a SN65HVD251DR\u3002\u628a\u5b83\u63a5\u8fdb PLC \u67dc\u6216\u8f66\u8f86\u603b\u7ebf\u4e4b\u524d\uff0c\u5e94\u5411\u5356\u5bb6\u7d22\u8981\u539f\u7406\u56fe\u786e\u8ba4\uff0c\u4e0d\u8981\u4ee5\u5546\u5e97\u9875\u6587\u6848\u4f5c\u4e3a\u63a5\u7ebf\u4f9d\u636e\u3002"}, "name": "T-CAN485 C5 \u7684 CAN \u5230\u5e95\u662f\u4e0d\u662f\u9694\u79bb\u7684\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u677f\u5b50\u652f\u6301 USB 5 \u4f0f\u6216 DC 7 \u5230 24 \u4f0f\u5bbd\u538b\u8f93\u5165\uff0c\u53e6\u6709\u6a21\u62df\u8f93\u5165 0 \u5230 10 \u4f0f\uff08IO04\uff09\u548c\u5149\u8026\u9694\u79bb\u6570\u5b57\u8f93\u5165 3.3 \u5230 24 \u4f0f\uff08IO24\uff09\u3002\u4e09\u7ec4\u7535\u538b\u5bf9\u8c61\u4e0d\u540c\uff0c\u4e0d\u80fd\u6df7\u63a5\u3002\u5178\u578b\u5e94\u7528\u5efa\u8bae\u628a\u7a33\u538b\u5668\u7535\u6d41\u63a7\u5236\u5728 500 \u6beb\u5b89\u4ee5\u4e0b\u3002\u677f\u4e0a\u6ca1\u6709 PoE\uff0c\u9700\u8981\u53e6\u94fa\u4e00\u8def\u76f4\u6d41\u4f9b\u7535\u3002"}, "name": "\u8fd9\u5757\u677f\u5b50\u7684\u4f9b\u7535\u8981\u6ce8\u610f\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "W5500 \u7ecf SPI \u63d0\u4f9b 10/100Mbps \u6709\u7ebf\u7f51\u7edc\uff0c\u6ca1\u6709 PoE\u3002ESP32-C5 \u63d0\u4f9b 2.4/5GHz Wi-Fi 6\u3001\u84dd\u7259\u4f4e\u529f\u8017\u4e0e 802.15.4\uff08Zigbee/Thread\uff09\u3002\u7b2c\u4e09\u65b9\u6838\u5bf9\u6307\u51fa LILYGO \u7684\u4f8b\u7a0b\u6ca1\u6709\u8986\u76d6 802.15.4 \u4e00\u4fa7\uff0c\u82e5\u8981\u628a\u5b83\u5f53\u591a\u534f\u8bae\u7f51\u5173\uff0c\u534f\u8bae\u6808\u548c\u8c03\u8bd5\u9700\u81ea\u884c\u8865\u9f50\u3002"}, "name": "W5500 \u4ee5\u592a\u7f51\u548c\u65e0\u7ebf\u5404\u80fd\u505a\u4ec0\u4e48\uff1f"}]}]}
+    </script>
+    
+    
+    <title>27美元的CAN板，三份文档却对不上 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/lilygo-t-can485-c5-isolated-can-decision/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/lilygo-t-can485-c5-isolated-can-decision/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/lilygo-t-can485-c5-isolated-can-decision/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">27美元的CAN板，三份文档却对不上</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">27美元的CAN板，三份文档却对不上</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>一块标价 27.04 美元的板子，商品页写着“隔离 CAN”，Wiki 和 GitHub 却只字不提。这是 LILYGO 的 T-CAN485 C5，一块把 CAN、RS485、以太网和双频 Wi-Fi 6 塞进 ESP32-C5 的工业小板。它被 CNX Software 在 12 月 19 日报道，也被第三方硬件站点逐条对过三份文档，结果是同一块板子在三个地方有三种说法。采购前真正要解决的不是这块板子强不强，而是当官方资料自己都互相矛盾时，你能不能把要接的那根线接对。</p><h2>先看清是哪一颗 C5</h2><p>拿到资料先定芯片。T-CAN485 C5 用 ESP32-C5-WROOM-1U-N16R8 模组，一颗 32 位 RISC-V 核最高 240MHz，加一颗 40MHz 低功耗核，片内 384KB SRAM，板上 16MB flash 和 8MB PSRAM。名字里的“1U”很关键：这个版本用 IPEX 外接天线座，不是板载 PCB 天线，到手没有天线就开不了无线。C5 相比老款的价值在于同一颗芯片上有 2.4 和 5GHz 的 Wi-Fi 6、蓝牙低功耗以及 802.15.4。把模组后缀和天线形式先认准，后面所有接口和供电的账才有意义，否则照着板载天线的资料接线，第一块板就白焊了。</p><h2>三份文档到底差在哪？</h2><p>这块板子的麻烦不在参数，在口径。商店页把 CAN 收发器写成“隔离 CAN”，Wiki 和 GitHub 的 README 都没有这句，只提到一个光耦隔离的数字输入。CNX Software 的正文又出现“16MB flash、8MB flash”的笔误，而 Wiki 和模组后缀 N16R8 都指向 8MB PSRAM。第三方核对还发现硬件版本写着 2026 年 6 月 12 日初版，商品页却标着售罄，价格 27.04 美元也是单日标价。三处信息对应三种责任：商店页管卖、Wiki 管接线、仓库管源码。谁把商店页的一句话当成接线依据，谁就要为现场短路负责。</p><h2>CAN 与 RS485 各走什么接口？</h2><p>先把两条总线分开。CAN 用的是 SN65HVD251DR 收发器，挂在 ESP32-C5 的 TWAI 控制器上，最高 1Mb/s，Wiki 的引脚表把 TX 放在 GPIO8、RX 放在 GPIO9；CNX 另说它从 RJ45 口引出。RS485 用 MAX13487E，走 UART，半双工，同样从 RJ45 出。两个协议挤在一个网口形态的接口上，意味着你得先确认线序，再确认哪一对针脚属于哪条总线。这不是参数表能替你做的事。把 RJ45 当成“一个网口”而不是“两种总线的物理出口”，是这类工业板最常见的接错方式。</p><h2>以太网没有 PoE 意味着什么</h2><p>板上的有线网络来自 WIZnet W5500，经 SPI 挂到主控，速率 10/100Mbps。它没有 PoE，供电要另走端子。对做 HMI、POS 或边缘网关的团队，这一条直接改写布线预算：有 PoE 的现场，一根网线同时解决数据和供电；没有 PoE，就要在机柜里另铺一路 7 到 24 伏直流。省下来的板价，可能转头就付给了新增的电源和线槽。把“有以太网”读成“能PoE供电”，是从参数表到施工图最容易多花一笔钱的地方。</p><h2>把 7 到 24 伏接进板子</h2><p>供电是这张验收单上最该动手的一项。Wiki 的引脚图给出直流 7 到 24 伏宽压输入，USB 侧是 5 伏；第三方文档还提到一个模拟输入 0 到 10 伏在 IO04，一个光耦隔离数字输入 3.3 到 24 伏在 IO24。三组电压不是一回事：宽压输入管整块板子，模拟输入管传感器量程，隔离数字输入管现场开关量。接之前先量端子上的实际电压，再确认稳压器在典型负载下不超过 500 毫安。截至 2026-12-20，公开的文档对隔离的说法不一致，真正能确认的只有 Wiki 上那个光耦隔离输入，而不是商店页写的整条 CAN 总线。</p><h2>802.15.4 为什么没有例程？</h2><p>C5 的卖点之一是片上 802.15.4，能跑 Zigbee 和 Thread，但第三方核对发现 LILYGO 给的例程没有覆盖这一侧。这决定这块板子能不能当多协议网关：CAN 接现场设备、以太网上传、Wi-Fi 6 连云，这三条有例程可循；想再加一条 Thread 或 Zigbee，就要自己补协议栈和调试。买板子时看的是“芯片支持什么”，到手干活时用的是“厂商例程覆盖了什么”。这两者之间空出来的那一段，就是你要付的工时。</p><h2>27 美元买到的确定性有多少？</h2><p>把这笔账算到底。27.04 美元是单日商店标价，且商品页显示售罄，它买的是一块硬件，不是一份一致的文档。板上确实有 CAN、RS485、W5500 以太网、双频 Wi-Fi 6、microSD 和一个隔离数字输入，这些都是可核对的器件清单；但“隔离 CAN”只出现在商店页，CAN 的 RJ45 线序在两处说法不同，802.15.4 没有例程。谁承担这中间的差额？不是卖家，是接线的工程师。价格便宜 20 美元，可能换来多两天查文档和一次返工。</p><h2>下单前先做这四件事</h2><p>清单收口：第一，向卖家确认这一个 SKU 的 CAN 是否真带隔离，要求指出 Wiki 或原理图上对应的器件，别只看商店页的形容词；第二，按 Wiki 的引脚表画一遍 RJ45 线序，把 CAN 与 RS485 的针脚分开标；第三，量一遍宽压输入与两个 IO 的电压范围，确认现场电源落在区间内；第四，确认 IPEX 天线在包内，并问清 802.15.4 有没有可用例程。四件事都不用通电就能做，做完再决定订不订。那块板子还挂在商店页上，标注着售罄，三份文档仍旧各说各话；你能带走的只有一张自己核过的接线图。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>T-CAN485 C5 的 CAN 到底是不是隔离的？</h3><p class="faq-a">公开资料不一致。商店页写“isolated CAN transceiver”，Wiki 与 GitHub README 都没有这句话，只提到一个光耦隔离的数字输入。可以确认的是板上有一个 3.3 到 24 伏的光耦隔离数字输入（IO24），CAN 收发器型号为 SN65HVD251DR。把它接进 PLC 柜或车辆总线之前，应向卖家索要原理图确认，不要以商店页文案作为接线依据。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>这块板子的供电要注意什么？</h3><p class="faq-a">板子支持 USB 5 伏或 DC 7 到 24 伏宽压输入，另有模拟输入 0 到 10 伏（IO04）和光耦隔离数字输入 3.3 到 24 伏（IO24）。三组电压对象不同，不能混接。典型应用建议把稳压器电流控制在 500 毫安以下。板上没有 PoE，需要另铺一路直流供电。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>W5500 以太网和无线各能做什么？</h3><p class="faq-a">W5500 经 SPI 提供 10/100Mbps 有线网络，没有 PoE。ESP32-C5 提供 2.4/5GHz Wi-Fi 6、蓝牙低功耗与 802.15.4（Zigbee/Thread）。第三方核对指出 LILYGO 的例程没有覆盖 802.15.4 一侧，若要把它当多协议网关，协议栈和调试需自行补齐。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/lilygo-t-can485-c5-isolated-can-decision/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="虎嗅援引 SemiAnalysis 测算：每月 200 美元的 Google AI Ultra 折算 API 价约 10416 美元，是订阅价的 52 倍；同样 200 美元，谷歌给约 720 亿 token，Claude 与 GPT 分别给 290 亿和 130 亿。这篇按一张账单的三种读法来核：52 倍是怎么…"><meta name="keywords" content="Gemini Helium, SemiAnalysis, 订阅额度, token 单价, 幻觉率, Artificial Analysis, 换挡, 实操清单"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/gemini-helium-subscription-math-checklist/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/gemini-helium-subscription-math-checklist/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="同样200美元，三家给的token差多少"><meta property="og:description" content="虎嗅援引 SemiAnalysis 测算：每月 200 美元的 Google AI Ultra 折算 API 价约 10416 美元，是订阅价的 52 倍；同样 200 美元，谷歌给约 720 亿 token，Claude 与 GPT 分别给 290 亿和 130 亿。这篇按一张账单的三种读法来核：52 倍是怎么折算的，跑分 55 分和实测翻车如何并存，幻觉率从 8% 升到 18% 甚至 59% 说明什么，换默认模型前该先留哪本旧账。"><meta property="og:url" content="https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="同样200美元，三家给的token差多少"><meta name="twitter:description" content="虎嗅援引 SemiAnalysis 测算：每月 200 美元的 Google AI Ultra 折算 API 价约 10416 美元，是订阅价的 52 倍；同样 200 美元，谷歌给约 720 亿 token，Claude 与 GPT 分别给 290 亿和 130 亿。这篇按一张账单的三种读法来核：52 倍是怎么折算的，跑分 55 分和实测翻车如何并存，幻觉率从 8% 升到 18% 甚至 59% 说明什么，换默认模型前该先留哪本旧账。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u864e\u55c5\u63f4\u5f15 SemiAnalysis \u6d4b\u7b97\uff1a\u6bcf\u6708 200 \u7f8e\u5143\u7684 Google AI Ultra \u6298\u7b97 API \u4ef7\u7ea6 10416 \u7f8e\u5143\uff0c\u662f\u8ba2\u9605\u4ef7\u7684 52 \u500d\uff1b\u540c\u6837 200 \u7f8e\u5143\uff0c\u8c37\u6b4c\u7ed9\u7ea6 720 \u4ebf token\uff0cClaude \u4e0e GPT \u5206\u522b\u7ed9 290 \u4ebf\u548c 130 \u4ebf\u3002\u8fd9\u7bc7\u6309\u4e00\u5f20\u8d26\u5355\u7684\u4e09\u79cd\u8bfb\u6cd5\u6765\u6838\uff1a52 \u500d\u662f\u600e\u4e48\u6298\u7b97\u7684\uff0c\u8dd1\u5206 55 \u5206\u548c\u5b9e\u6d4b\u7ffb\u8f66\u5982\u4f55\u5e76\u5b58\uff0c\u5e7b\u89c9\u7387\u4ece 8% \u5347\u5230 18% \u751a\u81f3 59% \u8bf4\u660e\u4ec0\u4e48\uff0c\u6362\u9ed8\u8ba4\u6a21\u578b\u524d\u8be5\u5148\u7559\u54ea\u672c\u65e7\u8d26\u3002", "headline": "\u540c\u6837200\u7f8e\u5143\uff0c\u4e09\u5bb6\u7ed9\u7684token\u5dee\u591a\u5c11", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/gemini-helium-subscription-math-checklist/", "name": "\u540c\u6837200\u7f8e\u5143\uff0c\u4e09\u5bb6\u7ed9\u7684token\u5dee\u591a\u5c11", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "SemiAnalysis \u4f30\u7b97\uff1a\u6bcf\u6708 200 \u7f8e\u5143\u7684 Google AI Ultra \u6240\u63d0\u4f9b\u7684 Gemini Helium \u4f7f\u7528\u989d\u5ea6\uff0c\u6298\u5408 API \u8c03\u7528\u4ef7\u7ea6 10416 \u7f8e\u5143\uff0c\u7ea6\u4e3a\u8ba2\u9605\u4ef7\u7684 52 \u500d\u3002\u4f5c\u4e3a\u5bf9\u7167\uff0cChatGPT Pro \u4e0e Claude Ultra \u6298\u7b97\u540e\u7ea6\u4e3a 10474 \u548c 11726 \u7f8e\u5143\u3002\u4f46\u540c\u6837 200 \u7f8e\u5143\uff0c\u8c37\u6b4c\u7ed9\u7ea6 720 \u4ebf token\uff0c\u53e6\u4e24\u5bb6\u7ea6 290 \u4ebf\u548c 130 \u4ebf\uff0c\u6298\u7b97\u4ef7\u4e0e\u53ef\u7528\u989d\u5ea6\u662f\u4e24\u56de\u4e8b\u3002"}, "name": "52 \u500d\u662f\u600e\u4e48\u6362\u7b97\u51fa\u6765\u7684\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Artificial Analysis \u7684 55 \u5206\u662f\u6700\u9ad8\u601d\u8003\u7b49\u7ea7\u4e0b\u7684\u6210\u7ee9\uff1b\u864e\u55c5\u7684\u4e24\u9053\u5b9e\u6d4b\u91cc\uff0cHelium \u751f\u6210\u5f88\u5feb\uff0c\u4f46 Three.js \u8718\u86db\u7f51\u573a\u666f\u6f0f\u6389\u4e86\u62e8\u52a8\u8f6c\u5934\u7684\u4ea4\u4e92\u7ec6\u8282\uff0c\u6298\u7eb8\u706b\u8f66\u573a\u666f\u7f8e\u672f\u4e2d\u89c4\u4e2d\u77e9\u3002\u699c\u5355\u4e3b\u8981\u6d4b\u901f\u5ea6\u4e0e\u7efc\u5408\u667a\u80fd\uff0c\u89c6\u89c9\u5ba1\u7f8e\u548c\u590d\u6742\u4ea4\u4e92\u662f\u53e6\u4e00\u7ef4\u5ea6\uff0c\u4e0d\u80fd\u62ff\u603b\u5206\u66ff\u4ee3\u3002"}, "name": "\u8dd1\u5206\u8ffd\u5e73\u65d7\u8230\uff0c\u4e3a\u4ec0\u4e48\u5b9e\u6d4b\u4f1a\u7ffb\u8f66\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Hydrogen \u77e5\u8bc6\u95ee\u7b54\u5e7b\u89c9\u7387\u4e3a 8%\uff0cHelium \u6700\u9ad8\u601d\u8003\u7b49\u7ea7\u5347\u81f3 18%\uff0cminimal \u6863\u8fbe\u5230 59%\u3002\u5b83\u8bf4\u660e\u628a\u601d\u8003\u7b49\u7ea7\u538b\u4f4e\u6362\u901f\u5ea6\uff0c\u4f1a\u4ee5\u66f4\u9891\u7e41\u7684\u4e8b\u5b9e\u7f16\u9020\u4e3a\u4ee3\u4ef7\u3002\u6362\u9ed8\u8ba4\u6a21\u578b\u524d\u5e94\u4e3a\u6bcf\u7c7b\u4efb\u52a1\u8bb0\u5f55\u6210\u672c\u3001\u5ef6\u8fdf\u3001\u5e7b\u89c9\u7387\u57fa\u7ebf\uff0c\u5e76\u7528\u540c\u4e00\u6279\u63d0\u793a\u8bcd\u65b0\u65e7\u5404\u8dd1\u4e00\u904d\u3002"}, "name": "\u5e7b\u89c9\u7387\u7684\u53d8\u5316\u8bf4\u660e\u4ec0\u4e48\uff1f"}]}]}
+    </script>
+    
+    
+    <title>同样200美元，三家给的token差多少 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/gemini-helium-subscription-math-checklist/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/gemini-helium-subscription-math-checklist/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/gemini-helium-subscription-math-checklist/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">同样200美元，三家给的token差多少</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">同样200美元，三家给的token差多少</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>同一张 200 美元的月账单，在三家那里读出三个数：谷歌给约 720 亿 token，Claude 给 290 亿，GPT 给 130 亿。SemiAnalysis 还算了另一笔：Google AI Ultra 的 Helium 使用额度折合 API 价约 10416 美元，相当于订阅价的 52 倍。两个数都是真的，但都不等于你实际能用完的量。虎嗅在报道里同时记下跑分追平旗舰、实测却翻车、幻觉率上升三件事。这篇不评模型好坏，只按一张订阅账单，把换默认模型之前该留的账逐项列清。</p><h2>先把 52 倍这笔账读对</h2><p>52 倍的算法是这样的：每月 200 美元的订阅，提供的 Gemini Helium 使用额度按 API 调用价折算约 10416 美元，两者相除得到 52 倍。作为对照，ChatGPT Pro 的 GPT 与 Claude Ultra 折算后约为 10474 和 11726 美元。折算值相近，实际能拿到的 token 却差很多：得益于 Helium 更低的 token 单价，同样 200 美元，谷歌给约 720 亿，另两家分别约 290 亿和 130 亿。这里的教训是：折算价告诉你“名义上值多少”，token 额度才告诉你“能干多少活”。只看前者换默认模型，容易把一张好看的价签当成产能。</p><h2>跑分 55 分是怎么来的？</h2><p> Artificial Analysis 的 Intelligence Index v5.1 上，Helium 在最高思考等级拿到 55 分，比 Hydrogen 高 5 分，超过 GPT-6.2 Sol 的 54 分，与 Claude Opus 5.5 持平，但平均任务成本只有后者约三分之一。默认思考等级下，Helium 也能达到 Hydrogen 最高等级的智能水平，平均任务成本降低约 37%。谷歌内部编程测试给出 medium 档成本降 20% 到 30%、xhigh 档部分任务单轮速度最高翻倍。这几行数字各有测试方和档位，不能混成一句“全面领先”。榜单分是高思考等级下的成绩，你的默认档未必跑在同一档。</p><h2>跑分高，实际体验如何？</h2><p>虎嗅自己做了两道实测。一道是 Three.js 蜘蛛网场景，要求模拟蛛丝振动、露珠光学效果和蜘蛛感知，并支持四种天气与光照；Helium 生成很快，但指令遵循一般，连“拨动蛛网时蜘蛛转头”这个交互细节都没实现，同题的 DeepSeek-V4.1-Flash 做到了。另一道是折纸风格的微缩火车世界，要求沿途建筑像立体书一样展开并在抵达海滨时完成昼夜转换，成品美术中规中矩。两道题都指向同一件事：速度与审美、复杂交互不是一项能力。榜单测的是前者，你的项目可能要的是后者。</p><h2>幻觉率那三行怎么看？</h2><p>同一篇报道给出一组容易被忽略的数字：Artificial Analysis 的知识问答评测里，Hydrogen 的幻觉率仅 8%，Helium 在最高思考等级升到 18%，在 minimal 档甚至达到 59%。三行数字背后是一个取舍：把思考等级压到最低换速度，模型就开始更频繁地编。虎嗅用一句“AA 指数的含破铜烂铁量还在上升”来点评，意思是综合分追平旗舰，并不代表每个维度都追平。换默认模型前，把这三行抄进你的评估表，比看总分有用。</p><h2>省下来的次数到底在哪？</h2><p>谷歌内部测试给了几个具体行业数字：相较 Hydrogen，Helium 执行未经用户要求的操作减少一半以上，重复读取文件次数减少 54%，开发者撤销代码修改的频率下降 40%。Terminal-Bench 4.1 从 55% 升到 62%，长上下文检索 GraphWalks 从 58.5% 升到 86.8%。这几项省的是 Agent 场景里的无效动作：少读一次文件、少改一次错代码，比单次延迟降低更值钱。把“快两倍”翻译成“少做一半无用功”，你才知道该拿哪个指标去验自家的任务。</p><h2>换挡前先留哪本旧账</h2><p>实测建议按四步走。第一，把你现在的任务按简单与复杂分两堆，简单那堆才是 minimal 和 low 档的候选；第二，把每类任务的当前成本、延迟和幻觉率记成基线，别等换完再补；第三，用同一批提示词在新旧模型各跑一遍，重点看撤销次数和重复读取；第四，把 720 亿 token 这类额度换算成你自己的任务数，而不是停在名义数字上。四步都不需要新工具，只需要一个肯记旧账的表格。没有基线，所有“更快更省”都只是感觉。</p><h2>两种定位别混成一句</h2><p>虎嗅给了一个克制的判断：相比在榜单上追赶旗舰，Helium 在响应速度、执行效率和任务成本上的进步更符合它自身的产品定位。这句话把两种目标分开了。追旗舰是往上摸智能上限，适合复杂规划；做高频轻量执行是把够用的智商压到极致，适合并行子智能体。谷歌自己也是这么设计的：更强的 Gemini Neon 负责理解需求、制定计划并调度多个 Helium 子智能体，并行做改代码、检索、排查和审查。让轻量模型干重活，或者让旗舰模型刷简单任务，都是把定位用反了。</p><h2>旧账留好后，再看价签</h2><p>这张清单最后落到一个动作上。面对一个“跑分追平旗舰、成本只有三分之一”的新默认模型，先别换，先记三行数：现在每类任务的成本、延迟和幻觉率；再选一批代表任务，新旧各跑一遍；最后把订阅额度折算成自己的任务数，确认 52 倍那张价签在你的用量下还剩多少。截至 2026-12-20，公开的榜单分与实测结果都来自同一篇报道的测试与厂商口径，幻觉率随思考等级上升这一点尤其值得盯。价签可以变化，旧账一旦没留，就再也说不清省没省。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>52 倍是怎么换算出来的？</h3><p class="faq-a">SemiAnalysis 估算：每月 200 美元的 Google AI Ultra 所提供的 Gemini Helium 使用额度，折合 API 调用价约 10416 美元，约为订阅价的 52 倍。作为对照，ChatGPT Pro 与 Claude Ultra 折算后约为 10474 和 11726 美元。但同样 200 美元，谷歌给约 720 亿 token，另两家约 290 亿和 130 亿，折算价与可用额度是两回事。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>跑分追平旗舰，为什么实测会翻车？</h3><p class="faq-a">Artificial Analysis 的 55 分是最高思考等级下的成绩；虎嗅的两道实测里，Helium 生成很快，但 Three.js 蜘蛛网场景漏掉了拨动转头的交互细节，折纸火车场景美术中规中矩。榜单主要测速度与综合智能，视觉审美和复杂交互是另一维度，不能拿总分替代。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>幻觉率的变化说明什么？</h3><p class="faq-a">Hydrogen 知识问答幻觉率为 8%，Helium 最高思考等级升至 18%，minimal 档达到 59%。它说明把思考等级压低换速度，会以更频繁的事实编造为代价。换默认模型前应为每类任务记录成本、延迟、幻觉率基线，并用同一批提示词新旧各跑一遍。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/gemini-helium-subscription-math-checklist/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
