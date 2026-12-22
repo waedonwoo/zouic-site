@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="火山引擎 FORCE 大会上，字节披露高性能算力几乎全部给了大语言模型，视频模型 Seedance 跑在五年前为搜索推荐设计的淘汰芯片上，集成互联后单颗成本 30 美元，视频只占推理 Token 的 1.4%。同期字节大模型 ARR 从 2025 年底 40 亿元涨到 11 月底冲破 500 亿元。这篇按一个菜市…"><meta name="keywords" content="Seedance, 旧芯片, 推理成本, ARR, 火山引擎, 算力荒, 视频模型, 出海收入"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/thirty-dollar-chip-video-arr-review/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/thirty-dollar-chip-video-arr-review/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="30美元的旧芯片，撑起500亿元的生意"><meta property="og:description" content="火山引擎 FORCE 大会上，字节披露高性能算力几乎全部给了大语言模型，视频模型 Seedance 跑在五年前为搜索推荐设计的淘汰芯片上，集成互联后单颗成本 30 美元，视频只占推理 Token 的 1.4%。同期字节大模型 ARR 从 2025 年底 40 亿元涨到 11 月底冲破 500 亿元。这篇按一个菜市场来拆：同样的缺卡行情，阿里开门卖、字节关门自用，两种开门方式各自押的是什么。"><meta property="og:url" content="https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="30美元的旧芯片，撑起500亿元的生意"><meta name="twitter:description" content="火山引擎 FORCE 大会上，字节披露高性能算力几乎全部给了大语言模型，视频模型 Seedance 跑在五年前为搜索推荐设计的淘汰芯片上，集成互联后单颗成本 30 美元，视频只占推理 Token 的 1.4%。同期字节大模型 ARR 从 2025 年底 40 亿元涨到 11 月底冲破 500 亿元。这篇按一个菜市场来拆：同样的缺卡行情，阿里开门卖、字节关门自用，两种开门方式各自押的是什么。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u706b\u5c71\u5f15\u64ce FORCE \u5927\u4f1a\u4e0a\uff0c\u5b57\u8282\u62ab\u9732\u9ad8\u6027\u80fd\u7b97\u529b\u51e0\u4e4e\u5168\u90e8\u7ed9\u4e86\u5927\u8bed\u8a00\u6a21\u578b\uff0c\u89c6\u9891\u6a21\u578b Seedance \u8dd1\u5728\u4e94\u5e74\u524d\u4e3a\u641c\u7d22\u63a8\u8350\u8bbe\u8ba1\u7684\u6dd8\u6c70\u82af\u7247\u4e0a\uff0c\u96c6\u6210\u4e92\u8054\u540e\u5355\u9897\u6210\u672c 30 \u7f8e\u5143\uff0c\u89c6\u9891\u53ea\u5360\u63a8\u7406 Token \u7684 1.4%\u3002\u540c\u671f\u5b57\u8282\u5927\u6a21\u578b ARR \u4ece 2025 \u5e74\u5e95 40 \u4ebf\u5143\u6da8\u5230 11 \u6708\u5e95\u51b2\u7834 500 \u4ebf\u5143\u3002\u8fd9\u7bc7\u6309\u4e00\u4e2a\u83dc\u5e02\u573a\u6765\u62c6\uff1a\u540c\u6837\u7684\u7f3a\u5361\u884c\u60c5\uff0c\u963f\u91cc\u5f00\u95e8\u5356\u3001\u5b57\u8282\u5173\u95e8\u81ea\u7528\uff0c\u4e24\u79cd\u5f00\u95e8\u65b9\u5f0f\u5404\u81ea\u62bc\u7684\u662f\u4ec0\u4e48\u3002", "headline": "30\u7f8e\u5143\u7684\u65e7\u82af\u7247\uff0c\u6491\u8d77500\u4ebf\u5143\u7684\u751f\u610f", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/thirty-dollar-chip-video-arr-review/", "name": "30\u7f8e\u5143\u7684\u65e7\u82af\u7247\uff0c\u6491\u8d77500\u4ebf\u5143\u7684\u751f\u610f", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "30 \u7f8e\u5143\u6307 Seedance \u8dd1\u5728\u4e94\u5e74\u524d\u4e3a\u641c\u7d22\u63a8\u8350\u8bbe\u8ba1\u3001\u540e\u6765\u6dd8\u6c70\u4e0b\u6765\u7684\u65e7\u82af\u7247\u4e0a\uff0c\u96c6\u6210\u4e92\u8054\u4e4b\u540e\u5355\u9897\u6210\u672c\u53ea\u6709 30 \u7f8e\u5143\uff1b1.4% \u6307\u89c6\u9891\u751f\u6210\u53ea\u5360\u5b57\u8282\u63a8\u7406 Token \u7684\u6bd4\u4f8b\u3002\u4e24\u9879\u5747\u6765\u81ea\u706b\u5c71\u5f15\u64ce FORCE \u5927\u4f1a\u62ab\u9732\u3002\u9700\u8981\u6ce8\u610f 1.4% \u7b97\u7684\u662f\u63a8\u7406 Token\uff0c\u4e0e\u53e6\u884c\u62ab\u9732\u7684\u89c6\u9891\u8bad\u7ec3\u52a0\u63a8\u7406\u7ea6\u5360\u603b\u7b97\u529b 10% \u4e0d\u662f\u540c\u4e00\u53e3\u5f84\uff0c\u4e0d\u80fd\u76f4\u63a5\u5bf9\u7b49\u3002"}, "name": "30 \u7f8e\u5143\u548c 1.4% \u5206\u522b\u6307\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u963f\u91cc\u6562\u628a\u7b97\u529b\u5bf9\u5916\u79df\uff0c\u5e95\u6c14\u5728\u4e8e\u5e73\u5934\u54e5\u5168\u7cfb\u5217 AI \u82af\u7247\u51fa\u8d27\u91cf\u8d85\u8fc7 50 \u4e07\u9897\uff0c\u5361\u662f\u81ea\u5bb6\u9020\u7684\uff0c\u4f59\u91cf\u53ef\u4ee5\u53d8\u6210\u79df\u91d1\uff1b\u5b57\u8282\u82af\u7247\u4e3b\u8981\u9760\u5916\u90e8\u91c7\u8d2d\u4e0e\u56fd\u4ea7\u9002\u914d\uff0c\u7b97\u529b\u672c\u5c31\u504f\u7d27\uff0c\u8c2d\u5f85\u8868\u793a\u706b\u5c71\u7684 GPU \u4e3b\u8981\u6295\u5728 MaaS \u548c\u6a21\u578b\u8bad\u7ec3\u4e0a\uff0c\u57fa\u672c\u4e0a\u4e0d\u518d\u65b0\u589e GPU IaaS \u4e1a\u52a1\u3002\u9762\u5bf9\u540c\u4e00\u573a\u7b97\u529b\u8352\uff0c\u4e24\u5bb6\u7684\u5e95\u724c\u4e0d\u540c\uff0c\u5f00\u95e8\u65b9\u5f0f\u4e5f\u4e0d\u540c\u3002"}, "name": "\u4e3a\u4ec0\u4e48\u963f\u91cc\u5356\u5361\u3001\u5b57\u8282\u4e0d\u5356\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5b57\u8282\u5927\u6a21\u578b\u4e1a\u52a1\u5e74\u5316\u6536\u5165\u4ece 2025 \u5e74\u5e95\u7ea6 40 \u4ebf\u5143\u3001\u4eca\u5e74 7 \u6708\u7ea6 268 \u4ebf\u5143\uff0c\u6da8\u5230 11 \u6708\u5e95\u51b2\u7834 500 \u4ebf\u5143\u3002\u8c2d\u5f85\u62ab\u9732 Seedance \u4e00\u534a\u4ee5\u4e0a\u6536\u5165\u6765\u81ea\u6d77\u5916\u4e14\u589e\u901f\u66f4\u5feb\uff0c\u56fd\u5185\u77ed\u5267\u5360\u6bd4\u53cd\u800c\u8f83\u5c0f\uff1b\u6d77\u5916\u5165\u53e3\u5305\u62ec\u526a\u6620\u6d77\u5916\u7248 CapCut \u548c Higgsfield \u7b49\u7b2c\u4e09\u65b9\u521b\u4f5c\u5e73\u53f0\u3002"}, "name": "500 \u4ebf\u5143 ARR \u4e3b\u8981\u6765\u81ea\u54ea\u91cc\uff1f"}]}]}
+    </script>
+    
+    
+    <title>30美元的旧芯片，撑起500亿元的生意 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/thirty-dollar-chip-video-arr-review/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/thirty-dollar-chip-video-arr-review/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/thirty-dollar-chip-video-arr-review/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">30美元的旧芯片，撑起500亿元的生意</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">30美元的旧芯片，撑起500亿元的生意</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>2026 年 12 月 16 日的火山引擎 FORCE 大会主论坛上，接任字节 CEO 第六年的梁汝波第一次亲自站上台。一周前他刚拆掉运行多年的 BU 制，把大模型团队 Seed 收到自己手里。台上报出的第一组数字反常识：字节的高性能算力几乎全部给了大语言模型的规模扩展，声势最大的视频模型 Seedance 不靠昂贵的 HBM，跑在五年前为搜索推荐设计、后来淘汰下来的旧芯片上，集成互联之后单颗成本 30 美元，视频生成只占字节推理 Token 的 1.4%。像走进一个菜市场，有人把最新鲜的菜留给自己，把处理过的边角料摆上摊，反而卖出了更高的价。</p><h2>同一场荒，两种开门方式？</h2><p>把两家云厂放在同一个画面里，差别立刻显出来。2026 年末的中国市场极度缺卡，算力原本是云厂商躺着也能租出去的硬通货，阿里云正在大把接这门生意，截至 9 月底的财季，其 AI 云与算力服务收入 609.73 亿元，光算力设备方案单季就收走约 100 亿元，同比增长 55%。另一头，谭待在会上说，眼下算力确实偏紧，火山的 GPU 主要投在 MaaS 和模型训练上，基本上不再新增 GPU IaaS 业务。面对同一场算力荒，阿里敞开门把卡当商品卖，字节却把门关上了。这不是谁对谁错，是两家拿到了不同的牌。</p><h2>旧芯片为什么还能赚钱</h2><p>答案在于字节没有自家芯片工厂这层底牌。阿里敢把算力对外租，底气在于平头哥全系列 AI 芯片出货量已经超过 50 万颗，按吴泳铭给出的时间表，2027 年以后阿里新增的 AI 芯片将大部分来自平头哥；卡是自家造的，余量自然可以变成租金。字节的芯片主要靠外部采购与国产适配，谭待给出的方案很现实：较早适配国产算力、训练和推理混用异构卡、靠压缩 KV Cache 挤出利用率，再把每一份算力精准分配。最好的新卡锁给大语言模型，五年前折旧殆尽的旧推荐芯片，则被改造成跑视频生成的廉价印钞机。旧芯片不是被重新发明，是被换到了一个愿意为它付钱的位置上。</p><h2>1.4%要配另一句口径</h2><p>外界一度把 1.4% 当成对视频吃垮字节算力传言的澄清，其实它和 10 月字节发言人提过的视频训练加推理约占总算力 10% 口径不同，一个算推理 Token，一个算总算力，没法直接对等。这两句话摆在一起，正好说明数字离开口径就没法比。截至 2026-12-22，公开披露里能核的是：视频生成占推理 Token 的 1.4%，单颗旧芯片集成互联后成本 30 美元，Seedance 不需要昂贵的 HBM。至于把这三项拼成一张整机成本表，公开信息没有给出完整口径。把能核的写进结论，把拼不出来的留白，比凑一个好看的总数更负责任。</p><h2>四个月涨了近九成</h2><p>真正让这组数字有分量的，是收入曲线的斜率。2025 年底，字节大模型业务的年化收入还只有 40 亿元；今年 7 月 30 日首次对外披露时，按月均消耗折算已跳到约 268 亿元；到 11 月底，ARR 数字直接冲破 500 亿元，短短四个月涨了近九成。谭待在大会上漏出一块关键拼图：Seedance 一半以上的收入已经来自海外，且海外增速更快，国内短剧的占比反而较小。外界以为 Seedance 靠抖音和红果短剧养活，实际它跑成的是一门以美元结算的全球出口生意。旧芯片、低占比、高增长，三件事在这里接上了线。</p><h2>海外摊位是谁的？</h2><p>这门生意的钱从哪来，得看菜摊。字节自有入口里，剪映海外版 CapCut 是最大的蓄水池；据媒体报道，Seedance 2.0 接入后覆盖全球 100 多个国家，年中海外调用占比从三分之一拉到一半，近半年海外收入增长近五倍。另一增量来自海外第三方创作平台，旧金山的 Higgsfield 自己不训练底层模型，专做多模型调度和创作工作流，团队只有约 150 人，七成收入来自广告代理商，Seedance 长期排在这家平台菜摊的最前面；其年化收入从 2025 年底的约 2 亿美元涨到今年 9 月的 10 亿美元，火山大会上给出的最新数字已经飙到 15 亿美元，用户规模达 4000 万。第三方平台把模型变成标品，创作者点一下鼠标就能换掉你。</p><h2>降价这一招接不接</h2><p>摊位不在自己手里，价格战就躲不掉。12 月 8 日，阿里集结团队推出视频新模型 HappyWan，首站直上海外平台 Segmind，720P 报价压到每秒 0.6 元，直接打到四折，上线一周多，阿里视频模型单日收入暴增 250%。字节拒绝接降价这招。12 月 16 日，火山紧急推出 Seedance 2.6，旗舰版支持原生 4K，单次时长从 30 秒拉长到 45 秒、参考素材从 50 项扩到 70 项，恰好补齐 HappyWan 主打的参数卖点；海外 BytePlus 挂出的 2.6 报价甚至比 2.5 还微涨了一点。谭待说视频生成没有价格战，便宜但效果差的模型反而让创作者亏钱。这话对讲究成片质量的个人创作者成立，对按镜头自动路由、按成本比价的平台则是另一回事。</p><h2>拆掉跑赢十年的结构</h2><p>看懂旧芯片怎么赚钱，才看得懂梁汝波掀桌子的原因。据第三方机构数据，截至今年 7 月，字节系 App 已吃掉中国移动互联网整体用户时长的四成；但翻开大模型底层能力的成绩单，画风逆转：IDC 的 2026 年上半年中国 MaaS 市场报告里，按总收入算火山引擎拿走 45.1% 排第一，约 47.9 亿元，是阿里云的 1.8 倍；可单拎出大语言模型，火山的份额只有 10.2%，约 5.1 亿元，被阿里云的 46.6% 远远甩开，甚至略低于独立模型公司智谱。梁汝波已在年中全员会上坦承，大语言模型和海外领先模型的差距被拉大了，公司要接受短期落后。BU 制在移动互联网时代战无不胜，做基础大模型却成了部门墙。</p><h2>没有一个人答得上来</h2><p>年底的牌桌上，三家大厂的资本开支都在往上叠：阿里超过 1200 亿元，腾讯前三季度 1661 亿元，接近过去三年总和，字节今年超过 2000 亿元，刚刚又在巴西落地一座总投资约 2800 亿元的超级数据中心，园区面积预计超过梵蒂冈城。字节把几乎全部高端算力重新押回大语言模型，堵的就是这本巨额账单里最致命的漏洞。这些动辄千亿级的投入究竟哪一年能算出真正的利润，2026 年末的牌桌上，没有一个人答得上来。只是事已至此，也没有哪一家敢先把手从筹码堆上移开。菜市场快收摊了，摊主还在往摊位上添货。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>30 美元和 1.4% 分别指什么？</h3><p class="faq-a">30 美元指 Seedance 跑在五年前为搜索推荐设计、后来淘汰下来的旧芯片上，集成互联之后单颗成本只有 30 美元；1.4% 指视频生成只占字节推理 Token 的比例。两项均来自火山引擎 FORCE 大会披露。需要注意 1.4% 算的是推理 Token，与另行披露的视频训练加推理约占总算力 10% 不是同一口径，不能直接对等。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>为什么阿里卖卡、字节不卖？</h3><p class="faq-a">阿里敢把算力对外租，底气在于平头哥全系列 AI 芯片出货量超过 50 万颗，卡是自家造的，余量可以变成租金；字节芯片主要靠外部采购与国产适配，算力本就偏紧，谭待表示火山的 GPU 主要投在 MaaS 和模型训练上，基本上不再新增 GPU IaaS 业务。面对同一场算力荒，两家的底牌不同，开门方式也不同。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>500 亿元 ARR 主要来自哪里？</h3><p class="faq-a">字节大模型业务年化收入从 2025 年底约 40 亿元、今年 7 月约 268 亿元，涨到 11 月底冲破 500 亿元。谭待披露 Seedance 一半以上收入来自海外且增速更快，国内短剧占比反而较小；海外入口包括剪映海外版 CapCut 和 Higgsfield 等第三方创作平台。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/thirty-dollar-chip-video-arr-review/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
