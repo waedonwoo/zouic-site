@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="瑞萨电子与成立刚满一年的东京创企 Atom 签下谅解备忘录，一边按 Atom 的需求探讨 AI 推理、电机控制、传感器与电源管理芯片，一边打算把 Atom 的人形机器人搬进自己的半导体工厂做物料搬运和设备巡检。这篇用一次“换座位”拆开两份清单：Atom 先坐客户席提需求，再坐进场席接受洁净室验收；而备忘录里尚未落…"><meta name="keywords" content="瑞萨电子, Atom, 人形机器人芯片, 谅解备忘录, 物理 AI, 电机控制, 洁净室"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/renesas-atom-mou-five-chip-seats-decision/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/renesas-atom-mou-five-chip-seats-decision/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="两家公司换座位，机器人芯片谁先上桌"><meta property="og:description" content="瑞萨电子与成立刚满一年的东京创企 Atom 签下谅解备忘录，一边按 Atom 的需求探讨 AI 推理、电机控制、传感器与电源管理芯片，一边打算把 Atom 的人形机器人搬进自己的半导体工厂做物料搬运和设备巡检。这篇用一次“换座位”拆开两份清单：Atom 先坐客户席提需求，再坐进场席接受洁净室验收；而备忘录里尚未落笔的量产时间与采购数量，才是真正空着的座位。"><meta property="og:url" content="https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="两家公司换座位，机器人芯片谁先上桌"><meta name="twitter:description" content="瑞萨电子与成立刚满一年的东京创企 Atom 签下谅解备忘录，一边按 Atom 的需求探讨 AI 推理、电机控制、传感器与电源管理芯片，一边打算把 Atom 的人形机器人搬进自己的半导体工厂做物料搬运和设备巡检。这篇用一次“换座位”拆开两份清单：Atom 先坐客户席提需求，再坐进场席接受洁净室验收；而备忘录里尚未落笔的量产时间与采购数量，才是真正空着的座位。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u745e\u8428\u7535\u5b50\u4e0e\u6210\u7acb\u521a\u6ee1\u4e00\u5e74\u7684\u4e1c\u4eac\u521b\u4f01 Atom \u7b7e\u4e0b\u8c05\u89e3\u5907\u5fd8\u5f55\uff0c\u4e00\u8fb9\u6309 Atom \u7684\u9700\u6c42\u63a2\u8ba8 AI \u63a8\u7406\u3001\u7535\u673a\u63a7\u5236\u3001\u4f20\u611f\u5668\u4e0e\u7535\u6e90\u7ba1\u7406\u82af\u7247\uff0c\u4e00\u8fb9\u6253\u7b97\u628a Atom \u7684\u4eba\u5f62\u673a\u5668\u4eba\u642c\u8fdb\u81ea\u5df1\u7684\u534a\u5bfc\u4f53\u5de5\u5382\u505a\u7269\u6599\u642c\u8fd0\u548c\u8bbe\u5907\u5de1\u68c0\u3002\u8fd9\u7bc7\u7528\u4e00\u6b21\u201c\u6362\u5ea7\u4f4d\u201d\u62c6\u5f00\u4e24\u4efd\u6e05\u5355\uff1aAtom \u5148\u5750\u5ba2\u6237\u5e2d\u63d0\u9700\u6c42\uff0c\u518d\u5750\u8fdb\u573a\u5e2d\u63a5\u53d7\u6d01\u51c0\u5ba4\u9a8c\u6536\uff1b\u800c\u5907\u5fd8\u5f55\u91cc\u5c1a\u672a\u843d\u7b14\u7684\u91cf\u4ea7\u65f6\u95f4\u4e0e\u91c7\u8d2d\u6570\u91cf\uff0c\u624d\u662f\u771f\u6b63\u7a7a\u7740\u7684\u5ea7\u4f4d\u3002", "headline": "\u4e24\u5bb6\u516c\u53f8\u6362\u5ea7\u4f4d\uff0c\u673a\u5668\u4eba\u82af\u7247\u8c01\u5148\u4e0a\u684c", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/renesas-atom-mou-five-chip-seats-decision/", "name": "\u4e24\u5bb6\u516c\u53f8\u6362\u5ea7\u4f4d\uff0c\u673a\u5668\u4eba\u82af\u7247\u8c01\u5148\u4e0a\u684c", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u53cc\u65b9\u56f4\u7ed5\u4e09\u9879\u8bae\u9898\u8fbe\u6210\u4e00\u81f4\uff1a\u63a2\u8ba8\u5f00\u53d1\u7528\u4e8e AI \u63a8\u7406\u673a\u4f53\u63a7\u5236\u3001\u7535\u673a\u63a7\u5236\u3001\u4f20\u611f\u5668\u4fe1\u53f7\u5904\u7406\u3001\u901a\u4fe1\u53ca\u7535\u6e90\u7ba1\u7406\u7684\u534a\u5bfc\u4f53\u4ea7\u54c1\uff0c\u5e76\u8bc4\u4f30\u745e\u8428\u73b0\u6709\u4ea7\u54c1\u7684\u91c7\u7528\u4e0e\u4f18\u5316\uff1b\u8ba8\u8bba\u5c06\u745e\u8428\u534a\u5bfc\u4f53\u642d\u8f7d\u5230 Atom \u4eba\u5f62\u673a\u5668\u4eba\u4e0a\uff0c\u7ed3\u5408 AI \u6a21\u578b\u4e0e\u63a7\u5236\u8f6f\u4ef6\u505a\u6027\u80fd\u3001\u5ef6\u8fdf\u3001\u529f\u8017\u3001\u53d1\u70ed\u3001\u5b89\u5168\u6027\u53ca\u8fde\u7eed\u8fd0\u884c\u9a8c\u8bc1\uff1b\u63a2\u7d22\u5728\u745e\u8428\u534a\u5bfc\u4f53\u5236\u9020\u57fa\u5730\u90e8\u7f72 Atom \u673a\u5668\u4eba\uff0c\u521d\u6b65\u4efb\u52a1\u5305\u62ec\u7269\u6599\u642c\u8fd0\u548c\u8bbe\u5907\u5de1\u68c0\u3002\u6587\u4ef6\u5c5e\u57fa\u672c\u5408\u610f\u4e66\uff0c\u672a\u7ea6\u5b9a\u91c7\u8d2d\u6570\u91cf\u4e0e\u4ef7\u683c\u3002"}, "name": "\u745e\u8428\u4e0e Atom \u7684\u5907\u5fd8\u5f55\u5177\u4f53\u5199\u4e86\u54ea\u4e9b\u5408\u4f5c\u5185\u5bb9\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u610f\u5473\u7740\u3002Atom \u6210\u7acb\u4e8e 2025 \u5e74 11 \u6708\uff0c\u89c4\u5212 2027 \u8d22\u5e74\u751f\u4ea7\u5e76\u9500\u552e 200 \u53f0\u4eba\u5f62\u673a\u5668\u4eba\u30012030 \u8d22\u5e74 1 \u4e07\u53f0\u30012040 \u8d22\u5e74 100 \u4e07\u53f0\uff0c\u8fd9\u4e9b\u6570\u5b57\u51fa\u81ea\u516c\u53f8\u81ea\u8eab\u89c4\u5212\uff0c\u5c1a\u5f85\u4ea7\u54c1\u5f00\u53d1\u4e0e\u5e02\u573a\u68c0\u9a8c\u3002\u4e24\u5bb6\u516c\u53f8\u4e5f\u5c1a\u672a\u786e\u5b9a\u82af\u7247\u5f00\u59cb\u751f\u4ea7\u548c\u53d1\u8d27\u7684\u65f6\u95f4\uff0c\u5907\u5fd8\u5f55\u4e0d\u6784\u6210\u6279\u91cf\u4f9b\u8d27\u7ea6\u5b9a\u3002"}, "name": "Atom \u7684 200 \u53f0\u30011 \u4e07\u53f0\u76ee\u6807\u610f\u5473\u7740\u5df2\u6709\u8ba2\u5355\u5417\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u521d\u6b65\u8bbe\u60f3\u7684\u4efb\u52a1\u662f\u7269\u6599\u642c\u8fd0\u548c\u8bbe\u5907\u5de1\u68c0\uff0c\u9700\u8981\u5728\u6d01\u51c0\u5ba4\u73af\u5883\u4e0b\u8bc4\u4f30\u6d01\u51c0\u5ea6\u3001\u9759\u7535\u9632\u62a4\u3001\u4e0e\u73b0\u573a\u5de5\u4f5c\u4eba\u5458\u5b89\u5168\u5171\u5b58\u7b49\u8981\u6c42\uff0c\u5e76\u91cd\u65b0\u5212\u5206\u4e0e\u65e2\u6709\u673a\u68b0\u81c2\u3001\u4f20\u9001\u88c5\u7f6e\u7684\u5206\u5de5\u3002\u745e\u8428\u8868\u793a\u5c06\u6839\u636e\u5177\u4f53\u6d4b\u8bd5\u7ed3\u679c\u3001\u5b89\u5168\u6027\u548c\u7ecf\u6d4e\u6027\u5206\u9636\u6bb5\u5224\u65ad\u662f\u5426\u6b63\u5f0f\u5e94\u7528\uff0c\u5907\u5fd8\u5f55\u672a\u5217\u51fa\u5177\u4f53\u5de5\u5e8f\u3001\u6295\u5165\u53f0\u6570\u3001\u4f7f\u7528\u57fa\u5730\u6216\u8fdb\u5382\u65f6\u95f4\u3002"}, "name": "\u4eba\u5f62\u673a\u5668\u4eba\u8fdb\u5165\u534a\u5bfc\u4f53\u5236\u9020\u57fa\u5730\u8981\u8fc7\u54ea\u4e9b\u6761\u4ef6\uff1f"}]}]}
+    </script>
+    
+    
+    <title>两家公司换座位，机器人芯片谁先上桌 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/renesas-atom-mou-five-chip-seats-decision/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/renesas-atom-mou-five-chip-seats-decision/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/renesas-atom-mou-five-chip-seats-decision/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">两家公司换座位，机器人芯片谁先上桌</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">两家公司换座位，机器人芯片谁先上桌</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>说明会设在 Atom 位于东京都江东区的办公室，开发中的人形机器人自己走了几步，停在两家公司负责人之间。瑞萨电子社长兼 CEO 柴田英利与 Atom 代表董事青木俊介并肩站定，公开了那份写着基本合意书的文件。一句话概括这次换座位：Atom 先坐到客户席上，说出机器人缺什么样的芯片；转过身，它又要坐到进场席上，把自己送进瑞萨的半导体工厂试搬料、试点检。两份清单写在同一个备忘录里，签字那天却谁也没坐稳。</p><h2>先在东京坐下来</h2><p>12 月 24 日，瑞萨与 Atom 宣布签署谅解备忘录，围绕面向人形机器人的半导体开发、实机搭载，以及在瑞萨制造基地试用机器人三项议题达成一致。按公开声明，Atom 成立于 2025 年 11 月，开发双臂双足人形机器人与物理 AI 基础模型，提供技术需求和测试反馈；瑞萨则承担器件层面的方案配合，并探讨把现有产品和新产品一起装进机器人验证。两家总部都在东京都江东区，办公地点隔得不远，合作却不是邻居间顺手搭把手。瑞萨的两大业务原本是汽车芯片与工业、基础设施、物联网，工业与物联网已是营收和利润的最大来源，机器人正是这块业务往物理世界延伸的新位置。把一家刚满一年的初创公司和一家老牌芯片厂摆在同一张桌前，谁出需求、谁出器件、谁出试验场地，备忘录已经分好了座次。</p><h2>五类芯片各坐哪个位置？</h2><p>声明列出的芯片方向一共五类：基于 AI 推理的机体控制、电机控制、传感器信号处理、通信、电源管理。这五类不是并列的五个零件，而是顺着机器人一次动作排下来的信号链。推理结果给出要做的动作，电机控制带着关节把动作落下去，传感器把姿态、接触和环境回传，通信把机内器件和外系统连起来，电源管理向各部件分配电能。瑞萨官网的人形机器人应用页显示，它已提供多轴电机控制 MPU 与 MCU、MOSFET 与 GaN 器件、视觉 AI 及传感器融合 MPU、PMIC 电源管理等系统级方案。这次的新意不在从零画一颗芯片，而在把这些已有品类按一台双足机器人的功耗、延迟和连续运行要求重新排座：哪一颗先上机、哪一颗要改、哪一颗先沿用现成型号，都得由实机反馈来定。备忘录没有列出现成产品的选用清单，也没有约定专用芯片的开发时点。</p><h2>Atom 带来什么？</h2><p>坐到客户席上的 Atom，手里拿的不是一张采购单，而是一台还在样机阶段的机器人和一套自研的物理 AI 基础模型。公开资料显示，公司把本体结构、关节驱动、传感器布置与环境识别、运动决策、动作控制放在内部团队一起调，实机采集数据、模型学习和机体改进由同一条链路贯通，目标场景是制造业与物流。融资方面，截至 2026 年 11 月，公司种子轮筹资 30 亿日元并取得 45 亿日元融资额度，投资方包括日本本土机构；12 月 14 日还与大日本印刷签过一份开发与产业应用方向的备忘录。这样一家公司能给瑞萨的，是“关节在真实负载下怎么抖”“触觉信号什么时刻最要紧”“哪一段电源波动会让控制失步”这类只有跑过真机才说得出的规格。芯片厂最缺的往往不是算力，是这种能反过来定参数的使用反馈。截至 2026-12-25，可核对的是双方签署备忘录与上述已公开的公司资料，尚未见任何批量供货约定。</p><h2>200 台到 1 万台怎么读</h2><p>Atom 自己给出的产销规划很陡：2027 财年每年生产并销售 200 台人形机器人，2030 财年增至 1 万台，2040 财年有望达到 100 万台。这组数字出自路透社对公司规划的转述，属于公司自己的目标，还没经过大规模量产检验，更不是已经落到瑞萨身上的芯片订单。把 200 台和 1 万台摆在一起看，真正有意义的不是倍数，而是两个完全不同的供应链形态：200 台可以靠工程师逐台调、逐个改，1 万台则要求器件一致性、长期供货和质量体系都锁死。瑞萨这次同时谈“按 Atom 需求开发”与“现有产品优化改进”，恰好对应这两段路。对想读懂这份合作的人来说，规划数字只是背景板，值得记下的是它标明了哪一年开始要面对量产这道坎，而双方目前连生产和发货时间都还没定。</p><h2>换到工厂那一侧</h2><p>备忘录的另一半，是 Atom 从客户席换到进场席：瑞萨将探索在自己的半导体制造基地部署 Atom 的人形机器人，初步考虑的工作包括物料搬运和设备巡检，应对日本制造业长期面对的劳动力缺口。这项安排把两家公司从甲乙方变成了同场验证的搭档。机器人要进的不是普通仓库，而是洁净室环境：洁净度要求、静电防护、与现场人员安全共存，再加上晶圆制造与封测区里原本就在运行的机械臂和传送装置，都得重新划分人机与机机分工。瑞萨方面表示将根据实际测试结果分阶段评估是否正式在生产中使用，也就是说，试用、验收、采购是三件分开的事。一边给芯片提需求，一边把自己送进客户的产线接受检验，这次换座位最实在的地方，恰恰是双方都得交作业。</p><h2>洁净室多了一道什么关？</h2><p>从样机演示走到晶圆厂工位，中间隔着的不是一份演示视频，而是一串能写进验收表的条件。半导体车间对颗粒、静电和动作一致性极敏感，人形机器人每多一个关节、每多一次人体邻近操作，都要回答“会不会带来新的污染源”“与既有自动化设备抢不抢通道”“异常时由谁紧急接管”。备忘录里没有列入机器人承担的具体工序、投入台数和使用基地，也没有进厂时间表，这部分仍属前期设想。瑞萨投资者关系负责人佐藤智彦在发布会上说的是另一层意思：“我们正处于一个关键时刻，市场正在发生剧烈变化，全球参与者都在进行押注。我们希望通过与 Atom 合作，及时取得成果。”这句话定的是态度，不是交付节点。真要坐进洁净室，还得靠一轮轮现场记录把条件填平。</p><h2>备忘录空着哪几行</h2><p>把这份文件按“已写”和“空着”两栏摊开，判断会稳得多。已写的是方向：五类半导体、实机搭载与系统集成、性能与功耗验证、工厂试点，以及 Atom 提供需求、瑞萨提供器件的分工。空着的是商务条款：采购数量、供货价格、专用芯片开发时点、量产与发货时间、进厂工序与台数，全都没有落笔。这不是瑞萨或 Atom 格外含糊，谅解备忘录本身就不产生批量订单，它记录的是双方愿意往哪张桌子坐。许多机器人合作消息之所以读起来热闹又落不了地，问题往往就出在把“基本合意”读成了“定点供货”。看清空着的那几行，比数清写了几类芯片更能决定该给它多少期待。</p><h2>先看谁先站起来</h2><p>回到江东区那间办公室，机器人停在两人之间，谁也没有急着把它推上产线。这份合作真正的看点，是两家公司把彼此放到了对方最难的位置上：Atom 要证明一台双足机器人能在洁净室里守规矩，瑞萨要证明老牌器件厂能跟着一家初创的实机反馈改产品。哪一边先交出可复核的验证记录，哪一边就先站起来。在那之前，五类芯片只是研讨方向，200 台与 1 万台只是规划刻度，桌上摆着的还只是一份写着共同意愿的纸。座位已经排好，轮到谁先落座开工，得看接下来那份带台数和日期的试验报告。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>瑞萨与 Atom 的备忘录具体写了哪些合作内容？</h3><p class="faq-a">双方围绕三项议题达成一致：探讨开发用于 AI 推理机体控制、电机控制、传感器信号处理、通信及电源管理的半导体产品，并评估瑞萨现有产品的采用与优化；讨论将瑞萨半导体搭载到 Atom 人形机器人上，结合 AI 模型与控制软件做性能、延迟、功耗、发热、安全性及连续运行验证；探索在瑞萨半导体制造基地部署 Atom 机器人，初步任务包括物料搬运和设备巡检。文件属基本合意书，未约定采购数量与价格。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Atom 的 200 台、1 万台目标意味着已有订单吗？</h3><p class="faq-a">不意味着。Atom 成立于 2025 年 11 月，规划 2027 财年生产并销售 200 台人形机器人、2030 财年 1 万台、2040 财年 100 万台，这些数字出自公司自身规划，尚待产品开发与市场检验。两家公司也尚未确定芯片开始生产和发货的时间，备忘录不构成批量供货约定。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>人形机器人进入半导体制造基地要过哪些条件？</h3><p class="faq-a">初步设想的任务是物料搬运和设备巡检，需要在洁净室环境下评估洁净度、静电防护、与现场工作人员安全共存等要求，并重新划分与既有机械臂、传送装置的分工。瑞萨表示将根据具体测试结果、安全性和经济性分阶段判断是否正式应用，备忘录未列出具体工序、投入台数、使用基地或进厂时间。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/renesas-atom-mou-five-chip-seats-decision/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>

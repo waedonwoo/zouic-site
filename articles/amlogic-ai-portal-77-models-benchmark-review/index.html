@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="晶晨上线 Amlogic AI 开发者门户，把 77 个模型示例、24 份文档、11 个开源仓库和一份可按平台筛选、导出 CSV 的性能数据库收进同一处。A311Y3 参考板上，mobilenet_v2 跑到 1014.2 FPS，Qwen3-4B 在指定配置下为 9.0 tokens/s，五个 Agent 参考…"><meta name="keywords" content="晶晨, Amlogic AI 开发者门户, A311Y3, 模型示例, 性能数据库, 量化格式, Apache-2.0"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/amlogic-ai-portal-77-models-benchmark-review/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/amlogic-ai-portal-77-models-benchmark-review/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="77 个模型摆进抽屉，测试条件写在第几页"><meta property="og:description" content="晶晨上线 Amlogic AI 开发者门户，把 77 个模型示例、24 份文档、11 个开源仓库和一份可按平台筛选、导出 CSV 的性能数据库收进同一处。A311Y3 参考板上，mobilenet_v2 跑到 1014.2 FPS，Qwen3-4B 在指定配置下为 9.0 tokens/s，五个 Agent 参考场景却仍标着待开放。这篇按“拉开哪只抽屉、数字是谁测的、哪一行还空着”的顺序，拆开一份可以直接照着选型的公开清单。"><meta property="og:url" content="https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="77 个模型摆进抽屉，测试条件写在第几页"><meta name="twitter:description" content="晶晨上线 Amlogic AI 开发者门户，把 77 个模型示例、24 份文档、11 个开源仓库和一份可按平台筛选、导出 CSV 的性能数据库收进同一处。A311Y3 参考板上，mobilenet_v2 跑到 1014.2 FPS，Qwen3-4B 在指定配置下为 9.0 tokens/s，五个 Agent 参考场景却仍标着待开放。这篇按“拉开哪只抽屉、数字是谁测的、哪一行还空着”的顺序，拆开一份可以直接照着选型的公开清单。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u6676\u6668\u4e0a\u7ebf Amlogic AI \u5f00\u53d1\u8005\u95e8\u6237\uff0c\u628a 77 \u4e2a\u6a21\u578b\u793a\u4f8b\u300124 \u4efd\u6587\u6863\u300111 \u4e2a\u5f00\u6e90\u4ed3\u5e93\u548c\u4e00\u4efd\u53ef\u6309\u5e73\u53f0\u7b5b\u9009\u3001\u5bfc\u51fa CSV \u7684\u6027\u80fd\u6570\u636e\u5e93\u6536\u8fdb\u540c\u4e00\u5904\u3002A311Y3 \u53c2\u8003\u677f\u4e0a\uff0cmobilenet_v2 \u8dd1\u5230 1014.2 FPS\uff0cQwen3-4B \u5728\u6307\u5b9a\u914d\u7f6e\u4e0b\u4e3a 9.0 tokens/s\uff0c\u4e94\u4e2a Agent \u53c2\u8003\u573a\u666f\u5374\u4ecd\u6807\u7740\u5f85\u5f00\u653e\u3002\u8fd9\u7bc7\u6309\u201c\u62c9\u5f00\u54ea\u53ea\u62bd\u5c49\u3001\u6570\u5b57\u662f\u8c01\u6d4b\u7684\u3001\u54ea\u4e00\u884c\u8fd8\u7a7a\u7740\u201d\u7684\u987a\u5e8f\uff0c\u62c6\u5f00\u4e00\u4efd\u53ef\u4ee5\u76f4\u63a5\u7167\u7740\u9009\u578b\u7684\u516c\u5f00\u6e05\u5355\u3002", "headline": "77 \u4e2a\u6a21\u578b\u6446\u8fdb\u62bd\u5c49\uff0c\u6d4b\u8bd5\u6761\u4ef6\u5199\u5728\u7b2c\u51e0\u9875", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/amlogic-ai-portal-77-models-benchmark-review/", "name": "77 \u4e2a\u6a21\u578b\u6446\u8fdb\u62bd\u5c49\uff0c\u6d4b\u8bd5\u6761\u4ef6\u5199\u5728\u7b2c\u51e0\u9875", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u95e8\u6237\u8bbe\u516d\u4e2a\u5165\u53e3\uff1aSDK / Toolkit \u63d0\u4f9b Python \u4e0e C/C++ \u4e24\u6761\u5f00\u53d1\u8def\u5f84\u53ca\u516d\u4ef6\u5de5\u5177\uff1bModel Demos \u6709 77 \u4e2a\u6a21\u578b\u793a\u4f8b\uff1bPerformance \u662f\u6309\u5e73\u53f0\u7b5b\u9009\u3001\u53ef\u5bfc\u51fa CSV \u7684\u5b9e\u6d4b\u6570\u636e\u5e93\uff1bADLA Hub \u5728 Hugging Face \u4e0e ModelScope \u63d0\u4f9b\u9884\u5904\u7406\u6a21\u578b\u5305\uff1bDoc Center \u6709 24 \u4efd\u6587\u6863\uff1bAgent Examples \u63d0\u4f9b\u96c6\u6210\u6587\u6863\u548c\u53c2\u8003\u573a\u666f\u3002GitHub \u4e0a\u7684 Amlogic-NN \u7ec4\u7ec7\u5f00\u653e 11 \u4e2a\u4ed3\u5e93\uff0c\u4e3b\u8981\u5de5\u5177\u4ee5 Apache-2.0 \u534f\u8bae\u5f00\u6e90\u3002"}, "name": "Amlogic AI \u5f00\u53d1\u8005\u95e8\u6237\u5305\u542b\u54ea\u4e9b\u5185\u5bb9\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "Performance \u9875\u5305\u542b CNN \u541e\u5410\u91cf\u3001LLM / VLM \u8fd0\u884c\u65f6\u3001CNN \u7cbe\u5ea6\u3001LLM \u56f0\u60d1\u5ea6\u548c MMLU \u7cbe\u5ea6\u4e94\u4e2a\u5b50\u9875\uff0c\u6570\u636e\u5feb\u7167\u65f6\u95f4\u4e3a 2026 \u5e74 10 \u6708 12 \u65e5\u3002\u4ee5 A311Y3 SoC\u3001Armbian \u53c2\u8003\u677f\u3001W4A16 \u4e3a\u4f8b\uff0cmobilenet_v2 \u4e3a 1014.2 FPS\uff0cQwen3-4B \u6309 Seq64\u3001Context320\u3001Output256 \u914d\u7f6e\u4e3a 9.0 tokens/s\u3002\u6570\u5b57\u987b\u8fde\u540c\u5e73\u53f0\u3001\u91cf\u5316\u683c\u5f0f\u548c\u6d4b\u8bd5\u914d\u7f6e\u4e00\u8d77\u8bfb\uff0c\u9002\u5408\u505a\u521d\u7b5b\uff0c\u4e0d\u7b49\u4e8e\u6574\u673a\u91cf\u4ea7\u8868\u73b0\u3002"}, "name": "\u6027\u80fd\u6570\u636e\u5e93\u91cc\u7684\u6570\u5b57\u5e94\u8be5\u600e\u4e48\u7528\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5c1a\u672a\u4ea4\u4ed8\u3002\u95e8\u6237\u5df2\u53d1\u5e03 Agent Client Integration \u6587\u6863\uff0c\u8bf4\u660e Agent Server \u5982\u4f55\u63a5\u5165 PicoClaw\u3001DeepSeek Harness \u548c LangChain\uff0c\u5e95\u5c42\u8d70 OpenAI \u517c\u5bb9\u63a5\u53e3\u4e0e\u5de5\u5177\u6267\u884c\u5faa\u73af\uff1bAI NAS\u3001AI \u8d2d\u7269\u3001\u4f1a\u8bae\u7eaa\u8981\u3001\u5bb6\u5ead\u8bed\u97f3\u52a9\u624b\u548c OCR \u7ffb\u8bd1\u8fd9\u4e94\u4e2a\u53c2\u8003\u573a\u666f\u5747\u6807\u6ce8\u4e3a\u89c4\u5212\u4e2d\u793a\u4f8b\uff0c\u5e76\u975e\u5df2\u4e0a\u7ebf\u529f\u80fd\u3002"}, "name": "\u4e94\u4e2a Agent \u53c2\u8003\u573a\u666f\u5df2\u7ecf\u4ea4\u4ed8\u4e86\u5417\uff1f"}]}]}
+    </script>
+    
+    
+    <title>77 个模型摆进抽屉，测试条件写在第几页 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/amlogic-ai-portal-77-models-benchmark-review/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/amlogic-ai-portal-77-models-benchmark-review/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/amlogic-ai-portal-77-models-benchmark-review/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">77 个模型摆进抽屉，测试条件写在第几页</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">77 个模型摆进抽屉，测试条件写在第几页</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>过去要在一颗端侧芯片上确认一个模型能跑多快，得在文档、网盘和技术支持之间来回翻。晶晨把这件事收进一只新抽屉：Amlogic AI 开发者门户上线，首页写着一句“Build on the edge. Start here.”，六个入口分别对应模型示例、工具链、性能实测、模型仓库、文档中心和 Agent 集成。拉开模型那只抽屉，77 个条目按任务排好，每个都标了量化格式与平台；再拉开性能那只抽屉，数字连测试配置和快照日期一起摆着。抽屉已经归置整齐，真正要挑的是哪几行能直接拿去做选型。</p><h2>先拉开模型那只抽屉</h2><p>门户首页列了六个入口：SDK / Toolkit 提供从模型转换到原生推理的 Python 与 C/C++ 两条接口；Model Demos 放着 77 个模型示例；Performance 收录 CNN、LLM、VLM 的吞吐量、延迟、内存和精度实测；ADLA Hub 是预处理好的模型仓库，在 Hugging Face 与 ModelScope 各有一个镜像；Doc Center 有 24 份文档，Agent Examples 则是集成文档与参考场景。六个入口不是六份宣传页，而是按开发者从拿到芯片到做出产品的顺序排的抽屉格。常用模型基本都在里头：检测有 YOLOv5 到 v11、YOLOX、YOLO-World、PP-YOLOE 与 YOLOE，分割有 DeepLabV3、PP-LiteSeg、MobileSAM，语音与多模态有 Whisper、CLIP，OCR 有 PaddleOCR v4/v5。每格都写了转换、部署和推理步骤，照着做就能跑，省掉的是四处找资料的起步工夫。</p><h2>77 个模型怎么数？</h2><p>门户给出 77 个已适配模型条目、24 份文档资源、两条 SDK 集成路径和一套兼容 OpenAI API 的 Agent Server 接口。Model Demos 页的筛选栏共显示 78 个资源，其中 77 个是模型，另有 1 份平台构建指南。这个“77 与 78”的差别值得留一眼：把指南也算进模型总数，后面照着目录找示例时会多翻一页。分类覆盖图像分类、音频、目标检测、姿态手势、语义分割、车牌识别、OCR、图文模型、LLM 和 VLM，基本对应端侧视觉与语音的常见活计。对选型者而言，条目齐不齐只是第一格，紧跟着要问的是同一款模型在目标板上的量化格式与实测帧率，这两项在示例页里一并标出，才让“77 个”变成能用的数字。</p><h2>一条 Python，一条 C/C++</h2><p>工具链那只抽屉里摆着六件工具，分的是原型与量产两个时段。Amlogic NN Toolkit 管模型转换、量化、编译、推理的全链路；NN Edge Toolkit Lite 让你在开发板上用 Python 跑 CNN 快速验证；LLM Edge Toolkit Lite 提供流式输出、多轮对话、采样参数和 chat template；Amlogic Agent Server 兼容 OpenAI API，支持流式、工具调用、ASR、KV-cache 复用，还带了端云路由的实验特性；NN Runtime C/C++ 与 LLM Runtime C/C++ 分别提供 libnnsdk.so、nnsdk2.h 和 libllmsdk.so、llmsdk.h，覆盖 Android 与 Linux。原型阶段用 Python 几天能把想法跑通，量产阶段再切到 C/C++ 把性能和内存做扎实。两条路都留着，等于承认“先跑起来”和“跑得稳”不是同一套接口，不必在第一天就为量产牺牲试错速度。</p><h2>1014.2 FPS 是在哪块板上</h2><p>性能数据库这只抽屉最该慢读，它包含五个子页：CNN 吞吐量、LLM / VLM 运行时、CNN 精度、LLM 困惑度和 MMLU 精度，能按平台筛选并导出 CSV，数据快照时间是 2026 年 10 月 12 日。以 A311Y3 SoC 为例，测试条件是 Armbian 参考板、W4A16：CNN 方面，mobilenet_v2 跑到 1014.2 FPS，resnet50 为 266.9 FPS，yolov8n 为 191.1 FPS，yolov8s 为 83.1 FPS，BlazePose 关键点模型 328.4 FPS，Whisper tiny decoder 51.6 FPS，CLIP ViT-Base 73.0 FPS。同一行里的各项读数不拿来横比芯片强弱，而是回答“这块板子跑这一款模型，在这个精度下大概什么速度”。截至 2026-12-25，门户公开的是这份同条件数据库与 10 月 12 日的快照，外部团队在自家整机上的复现结果尚未集中出现，拿它做初筛合适，直接当量产承诺就过了。</p><h2>9.0 tokens/s 够不够用？</h2><p>同一块 A311Y3 参考板按 Seq64、Context320、Output256 配置跑大模型，数字一下子收窄：Gemma3-270M 为 86.4 tokens/s，MiniCPM4-0.5B 为 72.9 tokens/s，Qwen2-0.5B 为 63.6 tokens/s，DeepSeek-R1-1.5B 为 22.7 tokens/s，Qwen-VL2-2B 为 22.9 tokens/s，Qwen3-4B 为 9.0 tokens/s，Llama2-7B 为 5.4 tokens/s，MiniCPM-V 2.6-8B 为 2.1 tokens/s。把 1014.2 FPS 和 9.0 tokens/s 放进同一段，端侧选型的真实分界就浮出来了：视觉分类与检测已进入每秒几十到上千帧的区间，几亿到几十亿参数的语言模型却还卡在每秒几个到几十个词元的体感上。精度页给了另一把尺子：ResNet50 在 W8A16 下 Top1 为 75.9%，W8A8 为 72.4%；MMLU 五样本五百样本中 Qwen3-4B-Thinking 为 0.814、Qwen3-4B-Instruct 为 0.730。速度、精度、量化格式三格一起看，才不会拿一个漂亮帧率替整块板子下结论。</p><h2>五个场景还锁着</h2><p>Agent 那只抽屉只拉开了一半。目前已发布的是 Agent Client Integration 文档，说明 Agent Server 如何接入 PicoClaw、DeepSeek Harness 和 LangChain，底层走 OpenAI 兼容接口与工具执行循环。门户另外列了五个参考场景：AI NAS 的媒体搜索、人脸搜索与内容摘要，AI 购物，会议纪要，家庭语音助手，以及 OCR 翻译。关键在于这五个场景目前都标注为规划中示例，并非已交付功能。把文档已上线和场景待开放分两行写清楚，比笼统说“支持 Agent”有用得多。接口通了，只说明能从外部把请求接进来；一个场景要成立，还得过延迟、误触发、离线可用和隐私边界这些具体验收。抽屉里那五张卡片还空着，选型时先别把它们算成现成能力。</p><h2>十一只开源仓库管什么</h2><p>Amlogic-NN 在 GitHub 上开放了 11 个仓库，主要工具以 Apache-2.0 协议开源。除了模型工具包、模型示例场与 Agent Server，还有对接 Google AI Edge 的 NNAPI、LiteRT 和 MediaPipe 的适配仓库，适配 NNStreamer、ExecuTorch、ONNX Runtime 和 MNN 的第三方运行时仓库，一个微软 ONNX Runtime 的适配分支，以及让没有 NPU 的 SoC 也能走 CPU / GPU 后端跑通的 multibackend 仓库。开源这层摆出来，回答的是“已有工程栈要不要推倒重来”。多数团队手上的模型与推理框架已经定型，能接进来比换新框架更重要。十一只仓库和门户的六个入口对得上：前半截把资料找齐，后半截把工具摊开，剩下的是自己把业务跑一遍。</p><h2>先从一只抽屉试起</h2><p>六个入口连同 11 个仓库摊在一起，这次上线最实在的变化不是多了几个模型，而是把选型要用的四类证据放到了同一张桌上：有哪些示例、工具链怎么接、测试条件写明是多少、哪些场景还没交付。真要动手，不必一口气把 77 个条目全跑一遍，挑手上最典型的一段视觉或语音任务，按文档在目标平台上跑出第一个结果，再拿自己的输入对照性能页那一行数字，看差在量化、外设还是调度。抽屉都摊开了，标着待开放的那五张卡片还空着位置。等哪天卡片被真实场景填满，这份公开清单才算从“能查”走到“能用”。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Amlogic AI 开发者门户包含哪些内容？</h3><p class="faq-a">门户设六个入口：SDK / Toolkit 提供 Python 与 C/C++ 两条开发路径及六件工具；Model Demos 有 77 个模型示例；Performance 是按平台筛选、可导出 CSV 的实测数据库；ADLA Hub 在 Hugging Face 与 ModelScope 提供预处理模型包；Doc Center 有 24 份文档；Agent Examples 提供集成文档和参考场景。GitHub 上的 Amlogic-NN 组织开放 11 个仓库，主要工具以 Apache-2.0 协议开源。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>性能数据库里的数字应该怎么用？</h3><p class="faq-a">Performance 页包含 CNN 吞吐量、LLM / VLM 运行时、CNN 精度、LLM 困惑度和 MMLU 精度五个子页，数据快照时间为 2026 年 10 月 12 日。以 A311Y3 SoC、Armbian 参考板、W4A16 为例，mobilenet_v2 为 1014.2 FPS，Qwen3-4B 按 Seq64、Context320、Output256 配置为 9.0 tokens/s。数字须连同平台、量化格式和测试配置一起读，适合做初筛，不等于整机量产表现。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>五个 Agent 参考场景已经交付了吗？</h3><p class="faq-a">尚未交付。门户已发布 Agent Client Integration 文档，说明 Agent Server 如何接入 PicoClaw、DeepSeek Harness 和 LangChain，底层走 OpenAI 兼容接口与工具执行循环；AI NAS、AI 购物、会议纪要、家庭语音助手和 OCR 翻译这五个参考场景均标注为规划中示例，并非已上线功能。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/amlogic-ai-portal-77-models-benchmark-review/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
