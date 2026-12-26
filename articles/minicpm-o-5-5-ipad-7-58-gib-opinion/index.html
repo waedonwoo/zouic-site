@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="面壁智能在 TECHDAY 2026 发布原生全双工全模态智能体模型 MiniCPM-o 5.5，35B-A3B 架构，并展示在搭载 M4 芯片的 iPad 上跑通本地实时交互原型。LES 2.0 把内存占用从 42.4 GiB 压到 7.58 GiB，降幅约 82%，整帧判定 P95 延迟从 2.28 秒降到…"><meta name="keywords" content="面壁智能, MiniCPM-o 5.5, 全双工, LES 2.0, iPad, M4, 工具调用"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="35B塞进iPad，工具调用还差一道缝"><meta property="og:description" content="面壁智能在 TECHDAY 2026 发布原生全双工全模态智能体模型 MiniCPM-o 5.5，35B-A3B 架构，并展示在搭载 M4 芯片的 iPad 上跑通本地实时交互原型。LES 2.0 把内存占用从 42.4 GiB 压到 7.58 GiB，降幅约 82%，整帧判定 P95 延迟从 2.28 秒降到 0.88 秒。联席首席科学家姚远同时坦承，iPad 上跑通的还只是实时感知与对话交互，尚未包括工具调用。这篇把端侧能力的进展与那道没补上的缝放在一起看。"><meta property="og:url" content="https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="35B塞进iPad，工具调用还差一道缝"><meta name="twitter:description" content="面壁智能在 TECHDAY 2026 发布原生全双工全模态智能体模型 MiniCPM-o 5.5，35B-A3B 架构，并展示在搭载 M4 芯片的 iPad 上跑通本地实时交互原型。LES 2.0 把内存占用从 42.4 GiB 压到 7.58 GiB，降幅约 82%，整帧判定 P95 延迟从 2.28 秒降到 0.88 秒。联席首席科学家姚远同时坦承，iPad 上跑通的还只是实时感知与对话交互，尚未包括工具调用。这篇把端侧能力的进展与那道没补上的缝放在一起看。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u9762\u58c1\u667a\u80fd\u5728 TECHDAY 2026 \u53d1\u5e03\u539f\u751f\u5168\u53cc\u5de5\u5168\u6a21\u6001\u667a\u80fd\u4f53\u6a21\u578b MiniCPM-o 5.5\uff0c35B-A3B \u67b6\u6784\uff0c\u5e76\u5c55\u793a\u5728\u642d\u8f7d M4 \u82af\u7247\u7684 iPad \u4e0a\u8dd1\u901a\u672c\u5730\u5b9e\u65f6\u4ea4\u4e92\u539f\u578b\u3002LES 2.0 \u628a\u5185\u5b58\u5360\u7528\u4ece 42.4 GiB \u538b\u5230 7.58 GiB\uff0c\u964d\u5e45\u7ea6 82%\uff0c\u6574\u5e27\u5224\u5b9a P95 \u5ef6\u8fdf\u4ece 2.28 \u79d2\u964d\u5230 0.88 \u79d2\u3002\u8054\u5e2d\u9996\u5e2d\u79d1\u5b66\u5bb6\u59da\u8fdc\u540c\u65f6\u5766\u627f\uff0ciPad \u4e0a\u8dd1\u901a\u7684\u8fd8\u53ea\u662f\u5b9e\u65f6\u611f\u77e5\u4e0e\u5bf9\u8bdd\u4ea4\u4e92\uff0c\u5c1a\u672a\u5305\u62ec\u5de5\u5177\u8c03\u7528\u3002\u8fd9\u7bc7\u628a\u7aef\u4fa7\u80fd\u529b\u7684\u8fdb\u5c55\u4e0e\u90a3\u9053\u6ca1\u8865\u4e0a\u7684\u7f1d\u653e\u5728\u4e00\u8d77\u770b\u3002", "headline": "35B\u585e\u8fdbiPad\uff0c\u5de5\u5177\u8c03\u7528\u8fd8\u5dee\u4e00\u9053\u7f1d", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/", "name": "35B\u585e\u8fdbiPad\uff0c\u5de5\u5177\u8c03\u7528\u8fd8\u5dee\u4e00\u9053\u7f1d", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u9762\u58c1\u667a\u80fd\u5c55\u793a\u4e86 MiniCPM-o 5.5 \u5728\u642d\u8f7d M4 \u82af\u7247\u7684 iPad \u4e0a\u7684\u672c\u5730\u5168\u53cc\u5de5\u5168\u6a21\u6001\u5b9e\u65f6\u4ea4\u4e92\u539f\u578b\uff0c\u6a21\u578b\u4e3a 35B-A3B \u6df7\u5408\u4e13\u5bb6\u67b6\u6784\u3002\u8054\u5e2d\u9996\u5e2d\u79d1\u5b66\u5bb6\u59da\u8fdc\u660e\u786e\u8868\u793a\uff0c\u76ee\u524d\u5728 iPad \u4e0a\u8dd1\u901a\u7684\u53ea\u662f\u5b9e\u65f6\u611f\u77e5\u4e0e\u5bf9\u8bdd\u4ea4\u4e92\uff0c\u8fd8\u6ca1\u6709\u5305\u62ec\u5de5\u5177\u8c03\u7528\u90e8\u5206\uff1b\u6a21\u578b\u6743\u91cd\u3001\u63a8\u7406\u4ee3\u7801\u548c\u90e8\u7f72\u6307\u5357\u5728 OpenBMB \u9879\u76ee\u8bf4\u660e\u4e2d\u6807\u6ce8\u4e3a\u201c\u5373\u5c06\u53d1\u5e03\u201d\u3002"}, "name": "MiniCPM-o 5.5 \u5728 iPad \u4e0a\u8dd1\u901a\u7684\u5230\u5e95\u662f\u54ea\u90e8\u5206\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u5b98\u65b9\u8d44\u6599\u663e\u793a\uff0cLES 2.0 \u5c06 MoE \u4e13\u5bb6\u9884\u8bfb\u4ece\u89e3\u7801\u9636\u6bb5\u6269\u5c55\u81f3\u9884\u586b\u5145\u9636\u6bb5\uff0c\u5e76\u7ed3\u5408\u526a\u679d\u4e0e\u6df7\u5408\u91cf\u5316\u3002\u7ecf\u7aef\u4fa7\u4f18\u5316\u540e\uff0c\u5185\u5b58\u5360\u7528\u4ece 42.4 GiB \u964d\u81f3 7.58 GiB\uff0c\u51cf\u5c11\u7ea6 82%\uff0c\u6574\u5e27\u5224\u5b9a\u7684 P95 \u5ef6\u8fdf\u4ece 2.28 \u79d2\u964d\u81f3 0.88 \u79d2\u3002\u4e0a\u8ff0\u6570\u636e\u6765\u81ea\u5382\u5546\u516c\u5f00\u6d4b\u8bd5\uff0c\u6743\u91cd\u53d1\u5e03\u524d\u5c1a\u65e0\u6cd5\u7531\u5916\u90e8\u56e2\u961f\u72ec\u7acb\u590d\u6d4b\u3002"}, "name": "LES 2.0 \u628a\u5185\u5b58\u5360\u7528\u538b\u4e0b\u6765\u9760\u7684\u662f\u4ec0\u4e48\uff1f"}]}]}
+    </script>
+    
+    
+    <title>35B塞进iPad，工具调用还差一道缝 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">35B塞进iPad，工具调用还差一道缝</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">35B塞进iPad，工具调用还差一道缝</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>一台搭载 M4 芯片的 iPad，没有把视频和语音传给云端，本地跑起了一个 35B 参数的全模态模型。屏幕前的人边做动作边说话，随时打断，模型随时接话。这是面壁智能在 2026 年 12 月 23 日技术开放日上展示的 MiniCPM-o 5.5 端侧原型，12 月 26 日被极客公园 The Overnight 列为当日关注项。更硬的工程数字来自官方公开材料：经端侧优化后，内存占用从 42.4 GiB 降至 7.58 GiB，减少约 82%；整帧判定的 P95 延迟从 2.28 秒降至 0.88 秒。可联席首席科学家姚远当场补了一句边界：目前在 iPad 上跑通的只是实时感知与对话交互，还没有包括工具调用部分。一整块模型塞进了平板，端到端干活的那一道缝还留着。</p><h2>42.4 到 7.58 意味着什么？</h2><p>把 35B 总参数、每生成一个 token 仅激活约 3B 的 MoE 模型搬进平板，靠的不是单一技巧。官方资料写明，LES 2.0 将 MoE 专家预读从解码阶段扩展至预填充阶段，再叠加剪枝与混合量化；内存占用从 42.4 GiB 降到 7.58 GiB，降幅约 82%，整帧判定的 P95 延迟从 2.28 秒降到 0.88 秒。这组数字把“端侧全双工”从概念拉回可核对的资源表：42.4 GiB 远超出平板可用内存，7.58 GiB 则进入一台 M4 设备可以谈实时交互的区间。延迟从 2.28 秒压到 0.88 秒，改变的是对话手感，人说话与模型回应之间不再像隔着一次回合等待。</p><h2>全双工补的是哪道缝？</h2><p>姚远把传统模型的症结拆成模态与时间两处：人跟模型打交道主要靠文本，人充当翻译官的角色，这种翻译一定是高度有损的以及极其费力的；另一个瓶颈更隐蔽，传统模型没有物理时间概念，进入深度思考时它已经认为这个世界的时间已经停止。MiniCPM-o 5.5 采用 35B-A3B 混合专家架构，把实时视听交互、思考与工具调用整合进全双工循环，通过时分复用把连续的视觉、音频输入与语音输出组织在同一条时间线上，由模型自主判断何时开口、何时倾听、何时主动介入。它补的是回合制交互与真实物理时间之间那道缝，而不是把所有任务都塞进端侧。</p><h2>分数之外还有什么？</h2><p>据腾讯云开发者社区 12 月 26 日汇总，MiniCPM-o 5.5 在全双工视听评测 Omni-StreamingEval 与全双工语音评测 FDB v1.5 上分别取得 75.1 分与 88.3 分，官方称刷新开源 SOTA；OpenBMB 的项目说明也写明，在扩展音频与全模态能力的同时，图文理解与语言推理相比 MiniCPM-V 4.7 不退化。这些成绩说明全双工与音频理解这一支线确实往前走了一步，但同一份说明里还有一句更该留意：MiniCPM-o 5.5 模型权重、推理代码和部署指南即将发布。截至 2026-12-26，公开可核验的是 API 与演示原型，权重尚未到位，外部团队还不能按自己的数据复测那 82% 与 0.88 秒。</p><h2>工具调用为什么留在门外？</h2><p>架构上，OmniAgent-Flow 把思考与工具调用放进高频感知循环：优先保障实时交互，再利用剩余算力预算做推理与任务处理，耗时较长的任务可以跨越多个时间片段执行；简单指令由前台端侧模型直接接管上下文并调用工具，复杂编码这类长程重活再交给后台云端模型接力。这套设计在纸面上是通的，但 iPad 上的原型只跑通了实时感知与对话交互，尚未包括工具调用。原因不难理解：实时视听要持续占用内存与算力，工具调用又需要稳定的执行环境与权限边界，两者挤在同一台平板上，远比在云端顺次执行更难。那道缝不是概念缺了一块，是资源与权限在工程上还没同时到位。</p><h2>误触发还没解决</h2><p>还有一个更贴身的细节。据 TechPulse 报道，眼下并存着原生全双工、轮次式和级联三条技术路线，至今没有全优解；用户随口发出的简短应和，在真实环境中依然偶尔会误触发模型打断。全双工的价值在于随时可插话，代价也就是随时可能被误当成插话。姚远提到，研发团队利用大量真实自然对话数据训练，让模型逐步判断说话者是否在与自己交流、是否应当回应。这类边界问题靠压内存解决不了，只能靠更多真实场景的交互记录一点点磨。把 0.88 秒的延迟读成“已经能当随身助理”，会跳过这一层。</p><h2>端侧与云端怎么分工？</h2><p>更现实的用法，是把 MiniCPM-o 5.5 放回端云协同里看。前台平板负责一直在线的听、看、说，接住即时打断与简单指令；需要写代码、跑长程任务时，交由后台云端模型接力，CPM-o Desktop 桌面智能体框架还可接入 Codex、Claude Code 等 Agent Harness，统一管理并发、状态与结果回传。DuFlex 框架则允许开发者指定模型关注摄像头或屏幕里的哪些变化、何时调用工具，以及结果用语音播报还是高亮卡片呈现。分工清楚之后，iPad 上那道工具调用的缝反而没那么急：不是所有活都该在 7.58 GiB 里干完。</p><h2>压缩节拍能兑现吗？</h2><p>面壁给出的后续节拍相当激进：团队计划 12 个月内完成百倍压缩，把旗舰能力塞进 40B 参数以内以适配桌面和车载场景，24 个月内完成千倍压缩，落进 4B 参数以内以覆盖手机和穿戴设备。这类时间表属于公司规划，不是已交付产品；MiniCPM-o 5.5 本身的权重也还在“即将发布”状态。拿它和 42.4 GiB 到 7.58 GiB 这条已经公开的压缩曲线并排看，能看出工程方向，不宜直接当成下一年的性能承诺。端侧模型的进度要看每一版权重落地之后的实测。</p><h2>缝两边都要算清楚</h2><p>这次发布真正值得记住的，是两件事被放在同一场发布会上：一边是 82% 内存压缩与 0.88 秒延迟，证明全双工全模态正在离开云端机房；一边是“iPad 上还没包括工具调用”与偶发误触发，提醒端侧离替人干活还有距离。把 35B 塞进一块平板是工程成绩，把工具调用安全接进来是另一道工程题。缝没补上之前，这台 iPad 更像一个随时能搭话的窗口，而不是一只已经能替你办事的手。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>MiniCPM-o 5.5 在 iPad 上跑通的到底是哪部分？</h3><p class="faq-a">面壁智能展示了 MiniCPM-o 5.5 在搭载 M4 芯片的 iPad 上的本地全双工全模态实时交互原型，模型为 35B-A3B 混合专家架构。联席首席科学家姚远明确表示，目前在 iPad 上跑通的只是实时感知与对话交互，还没有包括工具调用部分；模型权重、推理代码和部署指南在 OpenBMB 项目说明中标注为“即将发布”。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>LES 2.0 把内存占用压下来靠的是什么？</h3><p class="faq-a">官方资料显示，LES 2.0 将 MoE 专家预读从解码阶段扩展至预填充阶段，并结合剪枝与混合量化。经端侧优化后，内存占用从 42.4 GiB 降至 7.58 GiB，减少约 82%，整帧判定的 P95 延迟从 2.28 秒降至 0.88 秒。上述数据来自厂商公开测试，权重发布前尚无法由外部团队独立复测。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/minicpm-o-5-5-ipad-7-58-gib-opinion/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
