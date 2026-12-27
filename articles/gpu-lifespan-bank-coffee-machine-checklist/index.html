@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="全天候科技 12 月 22 日的报道里，算力租赁企业买一批服务器要一次性投入数千万元甚至上亿元，回本却要数年；设备贷款期限可长达五年，部分 AI 芯片换代周期已缩短至一年。A800 八卡服务器月租金从 6 万元降到 2.8 万元，H800 从 10 万元降到 6.6 万元；一批账面净值 6090.61 万元的算力…"><meta name="keywords" content="算力租赁, GPU 折旧, 银行信贷, A800, H800, 抵押物, 词元贷"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/gpu-lifespan-bank-coffee-machine-checklist/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/gpu-lifespan-bank-coffee-machine-checklist/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="给 GPU 算寿命，银行先算清这杯咖啡"><meta property="og:description" content="全天候科技 12 月 22 日的报道里，算力租赁企业买一批服务器要一次性投入数千万元甚至上亿元，回本却要数年；设备贷款期限可长达五年，部分 AI 芯片换代周期已缩短至一年。A800 八卡服务器月租金从 6 万元降到 2.8 万元，H800 从 10 万元降到 6.6 万元；一批账面净值 6090.61 万元的算力设备，二手变现只值 2857.06 万元，约为账面的 47%。这篇把 GPU 当成一台买回来就开始折旧的咖啡机，列出银行与设备方都要核的五项。"><meta property="og:url" content="https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="给 GPU 算寿命，银行先算清这杯咖啡"><meta name="twitter:description" content="全天候科技 12 月 22 日的报道里，算力租赁企业买一批服务器要一次性投入数千万元甚至上亿元，回本却要数年；设备贷款期限可长达五年，部分 AI 芯片换代周期已缩短至一年。A800 八卡服务器月租金从 6 万元降到 2.8 万元，H800 从 10 万元降到 6.6 万元；一批账面净值 6090.61 万元的算力设备，二手变现只值 2857.06 万元，约为账面的 47%。这篇把 GPU 当成一台买回来就开始折旧的咖啡机，列出银行与设备方都要核的五项。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u5168\u5929\u5019\u79d1\u6280 12 \u6708 22 \u65e5\u7684\u62a5\u9053\u91cc\uff0c\u7b97\u529b\u79df\u8d41\u4f01\u4e1a\u4e70\u4e00\u6279\u670d\u52a1\u5668\u8981\u4e00\u6b21\u6027\u6295\u5165\u6570\u5343\u4e07\u5143\u751a\u81f3\u4e0a\u4ebf\u5143\uff0c\u56de\u672c\u5374\u8981\u6570\u5e74\uff1b\u8bbe\u5907\u8d37\u6b3e\u671f\u9650\u53ef\u957f\u8fbe\u4e94\u5e74\uff0c\u90e8\u5206 AI \u82af\u7247\u6362\u4ee3\u5468\u671f\u5df2\u7f29\u77ed\u81f3\u4e00\u5e74\u3002A800 \u516b\u5361\u670d\u52a1\u5668\u6708\u79df\u91d1\u4ece 6 \u4e07\u5143\u964d\u5230 2.8 \u4e07\u5143\uff0cH800 \u4ece 10 \u4e07\u5143\u964d\u5230 6.6 \u4e07\u5143\uff1b\u4e00\u6279\u8d26\u9762\u51c0\u503c 6090.61 \u4e07\u5143\u7684\u7b97\u529b\u8bbe\u5907\uff0c\u4e8c\u624b\u53d8\u73b0\u53ea\u503c 2857.06 \u4e07\u5143\uff0c\u7ea6\u4e3a\u8d26\u9762\u7684 47%\u3002\u8fd9\u7bc7\u628a GPU \u5f53\u6210\u4e00\u53f0\u4e70\u56de\u6765\u5c31\u5f00\u59cb\u6298\u65e7\u7684\u5496\u5561\u673a\uff0c\u5217\u51fa\u94f6\u884c\u4e0e\u8bbe\u5907\u65b9\u90fd\u8981\u6838\u7684\u4e94\u9879\u3002", "headline": "\u7ed9 GPU \u7b97\u5bff\u547d\uff0c\u94f6\u884c\u5148\u7b97\u6e05\u8fd9\u676f\u5496\u5561", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/gpu-lifespan-bank-coffee-machine-checklist/", "name": "\u7ed9 GPU \u7b97\u5bff\u547d\uff0c\u94f6\u884c\u5148\u7b97\u6e05\u8fd9\u676f\u5496\u5561", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u6309\u5168\u5929\u5019\u79d1\u6280 12 \u6708 22 \u65e5\u7684\u62a5\u9053\uff0c\u7b2c\u4e00\u8fd8\u6b3e\u6765\u6e90\u662f\u79df\u91d1\uff0c\u5373\u79df\u91d1\u6263\u6389\u7535\u8d39\u3001\u8fd0\u7ef4\u4e0e\u673a\u623f\u6210\u672c\u4e4b\u540e\u7684\u73b0\u91d1\u6d41\uff1b\u7b2c\u4e8c\u8fd8\u6b3e\u6765\u6e90\u662f\u62b5\u62bc\u7269\u53d8\u73b0\u3002\u4e24\u4e2a\u6765\u6e90\u5b58\u5728\u98ce\u9669\u540c\u6e90\u6027\uff1a\u79df\u91d1\u4e0b\u8dcc\u65f6\u4e8c\u624b\u8bbe\u5907\u4ef7\u683c\u4e5f\u5728\u8dcc\uff0c\u539f\u672c\u7528\u6765\u5f25\u8865\u507f\u503a\u80fd\u529b\u4e0d\u8db3\u7684\u62b5\u62bc\u7269\u53ef\u80fd\u5728\u94f6\u884c\u6700\u9700\u8981\u5b83\u7684\u65f6\u5019\u8d2c\u503c\u3002\u8bbe\u5907\u8d37\u6b3e\u671f\u9650\u53ef\u957f\u8fbe\u4e94\u5e74\uff0c\u800c\u90e8\u5206 AI \u82af\u7247\u7684\u6362\u4ee3\u5468\u671f\u5df2\u7f29\u77ed\u81f3\u4e00\u5e74\u3002"}, "name": "\u94f6\u884c\u7ed9\u7b97\u529b\u79df\u8d41\u4f01\u4e1a\u653e\u8d37\uff0c\u8fd8\u6b3e\u6765\u6e90\u662f\u4ec0\u4e48\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u62a5\u9053\u7ed9\u51fa\u7684\u79df\u91d1\u4f8b\u5b50\u662f A800 \u516b\u5361\u670d\u52a1\u5668\u6708\u79df\u91d1\u4ece 6 \u4e07\u5143\u964d\u81f3 2.8 \u4e07\u5143\u3001H800 \u4ece 10 \u4e07\u5143\u964d\u81f3 6.6 \u4e07\u5143\uff1b\u4e00\u4e2a\u6848\u4f8b\u4e2d 204 \u53f0\u670d\u52a1\u5668\u4ec5 77 \u53f0\u79df\u51fa\u3001\u5229\u7528\u7387 37.75%\uff1b\u4e00\u6279\u8d26\u9762\u51c0\u503c 6090.61 \u4e07\u5143\u7684\u8bbe\u5907\uff0c\u4e8c\u624b\u5e02\u573a\u6263\u8d39\u540e\u53ea\u503c 2857.06 \u4e07\u5143\uff0c\u7ea6\u4e3a\u8d26\u9762\u51c0\u503c\u7684 47%\u3002"}, "name": "GPU \u62b5\u62bc\u7269\u4e3a\u4ec0\u4e48\u4f1a\u8d2c\u503c\u8fd9\u4e48\u5feb\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u8bbe\u5907\u65b9\u8981\u6838\uff1a\u8d37\u6b3e\u671f\u9650\u4e0e\u82af\u7247\u6362\u4ee3\u5468\u671f\u662f\u5426\u5339\u914d\u3001\u8ba2\u5355\u671f\u9650\u4e0e\u8d44\u91d1\u56de\u7b3c\u66f2\u7ebf\u662f\u5426\u5339\u914d\u3001\u7535\u8d39\u4e0e\u8fd0\u7ef4\u6210\u672c\u662f\u5426\u5355\u5217\u3001\u8fd8\u6b3e\u8282\u594f\u662f\u5426\u524d\u91cd\u540e\u8f7b\u3002\u94f6\u884c\u8981\u6838\uff1a\u5f53\u524d\u5229\u7528\u7387\u3001\u5ba2\u6237\u96c6\u4e2d\u5ea6\u3001\u79df\u91d1\u6263\u6210\u672c\u540e\u7684\u51c0\u73b0\u91d1\u6d41\u3001\u6309\u4e8c\u624b\u5e02\u573a\u62a5\u4ef7\u800c\u975e\u8d26\u9762\u51c0\u503c\u786e\u5b9a\u62b5\u62bc\u7387\uff0c\u5e76\u628a\u6210\u672c\u8868\u7eb3\u5165\u6309\u5b63\u66f4\u65b0\u7684\u8d37\u540e\u68c0\u67e5\u3002"}, "name": "\u8bbe\u5907\u65b9\u4e0e\u94f6\u884c\u5404\u81ea\u8be5\u6838\u54ea\u51e0\u9879\uff1f"}]}]}
+    </script>
+    
+    
+    <title>给 GPU 算寿命，银行先算清这杯咖啡 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/gpu-lifespan-bank-coffee-machine-checklist/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/gpu-lifespan-bank-coffee-machine-checklist/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/gpu-lifespan-bank-coffee-machine-checklist/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">给 GPU 算寿命，银行先算清这杯咖啡</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">给 GPU 算寿命，银行先算清这杯咖啡</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>一台八卡 GPU 服务器买回来那天起，折旧就开始了。全天候科技 12 月 22 日的报道里，算力租赁企业购置一批服务器要一次性花费数千万元甚至上亿元，靠出租算力收回投资往往需要数年；设备贷款期限可长达五年，部分 AI 芯片的换代周期却已缩短至一年。报道提到的一个案例里，204 台服务器只有 77 台租出，利用率 37.75%。GPU 和街边店里的咖啡机是一类资产：买来就开始掉价，每天能冲出多少杯才决定它几年回本。银行要算的，正是这台咖啡机还能冲几年。</p><h2>第一杯咖啡最贵</h2><p>设备投入与租金回笼之间的时间差，给商业银行带来了一门新生意。算力租赁企业把服务器抵押出去换贷款，银行看两道保障：第一还款来源是租金，扣掉电费、运维和机房成本之后剩下的那部分；第二还款来源是抵押物变现，也就是把服务器卖掉能收回多少。咖啡机的道理相同，最贵的一杯是开业第一天卖出去的，因为它要摊掉整台机器最初的价钱；越往后，每杯分摊的折旧越少，可单价也跟着往下掉。银行真正关心的不是一杯卖多少钱，而是这台机器在贷款到期前能卖出多少杯、每一杯还能留下多少。</p><h2>租金跌到哪一步了？</h2><p>租金的下行已经有公开的读数。报道给出的例子是，A800 八卡服务器月租金从 6 万元降至 2.8 万元，跌幅超过五成；H800 从 10 万元降至 6.6 万元，哪怕全年满租，出租方一年也要少收 40.8 万元。租金的跌法很像咖啡豆降价之后整条街跟着降价：新机器性能更强、单价更低，老机器的报价只能往下走。对银行来说，授信时按签约时的租金测算现金流，一旦市场价跌掉一半，原来算得过来的回本期就被拉长一倍。所以第一项要核的不是租金是多少，而是租金扣掉成本之后还能剩多少、以及这个数字和签约时相比变了多少。</p><h2>抵押物为什么同源</h2><p>报道里反复出现的一个词是风险同源性：银行原本指望的租金回款和抵押物变现两道还款保障，可能同时受到冲击。租金跌的时候，二手市场的挂牌价也在跌。一批算力设备的账面净值为 6090.61 万元，二手市场扣费之后只值 2857.06 万元，约为账面的 47%。用来弥补偿债能力不足的抵押物，可能在银行最需要它的时候贬值。这个 47% 比任何风险提示都直白：抵押率如果按账面净值来定，等于把一半的缺口留给了运气。更稳妥的算法是按二手市场即时报价打折，再把处置周期算进去，因为服务器不像咖啡机还能搬去另一条街继续卖，它的买家只有同样懂行的同行。</p><h2>五年贷款对一年芯片？</h2><p>贷款期限与芯片换代周期的错配，是这门生意最硬的约束。设备贷款可以长达五年，而部分 AI 芯片的换代周期已缩短至一年，这意味着五年里企业可能经历三到四轮新卡发布，每一轮都会把在租设备的报价往下压。长约也不等于承诺期，报道里提到，企业与客户签下的长约中，客户可以在中途以更低价格换到新设备。为了让资金转起来，市场上已经出现按用量计费的产品，例如北京已有 10 家企业获得词元贷、金额约 11 亿元。这类产品把还款与 Token 的实际消耗挂钩，缓解了起步期的现金流，但并没有改变设备会旧、租金会跌这两件事。银行要算的，是贷款到期那天手上还剩什么；企业要算的，是五年里要换几次机器。</p><h2>先看利用率这一栏</h2><p>利用率是整张表里最先要核的一项。204 台服务器只有 77 台租出、利用率 37.75%，意味着近三分之二的设备在贷款期内不产生任何租金，却照样折旧、照样占机房。青云科技披露的数据显示，其每季度收 255.6 万元、付 386.47 万元，八个季度缺口近 1047 万元，收付两端的方向一开始就是反的。授信时看三栏：当前利用率、订单期限与贷款期限是否匹配、客户是否集中在少数几家。利用率低于五成、订单期限短于贷款期限、前两大客户占掉八成收入，这三条里中两条，现金流模型就该重算。</p><h2>二手价谁说了算</h2><p>二手价由懂行的人定，不由账面净值定。报道里那 2857.06 万元是扣费之后的变现价，和 6090.61 万元的账面净值差了约 53%。银行若按净值放贷，实际抵押率会被市场自动修正；若按二手价放贷，则要在合同里写清处置渠道与最短处置时间。设备方也有必要主动做一件事：每隔半年请第三方对在租设备做一次二手报价，把报价与账面净值的差额提前告诉银行，而不是等到需要处置时才第一次面对这个数字。咖啡机旧了还能折价卖给小店，GPU 旧了只能卖给同行，买家的多少决定了价格的底线。</p><h2>还款节奏怎么排</h2><p>还款节奏要顺着租金回笼曲线来排，而不是顺着贷款年限来排。租金在设备服役的头一年最高，之后逐季下行，合理的还款计划应该是前重后轻，让银行赶在设备大幅贬值前收回大部分本金，企业则保留一段缓冲期对应租金下滑。报道里那句概括说得很准：银行希望赶在设备大幅贬值前收回本金，企业却需要时间回笼资金。两类主体的愿望相反，合同要在这中间找平衡。给设备方的建议是把电费、运维和机房成本单列成一张月度表，因为租金扣成本之后的净现金流才是还款的真实来源；给银行的建议是把这张表写进贷后检查，按季度更新，而不是只在放款时看一眼。</p><h2>五年后还剩什么</h2><p>这篇报道给出的产业背景是，国内智能算力规模已从 493 EFLOPS 增至 1590 EFLOPS，算力产业带动的直接投资以万亿元计，钱和机器都在快速涌进来。规模扩张的另一面，是每一台具体设备的寿命账要有人算清楚。截至 2026-12-27，报道没有交代那批利用率 37.75% 的设备后来如何处置，也没有给出二手变现之后的回收率。五年之后贷款到期，那台咖啡机还在不在店里、还能不能冲出一杯卖得掉的咖啡，才是这门生意真正的答案。银行既要判断未来五年算力产业的增长前景，也要算清这五年里一代芯片能赚多少钱、还值多少钱。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>银行给算力租赁企业放贷，还款来源是什么？</h3><p class="faq-a">按全天候科技 12 月 22 日的报道，第一还款来源是租金，即租金扣掉电费、运维与机房成本之后的现金流；第二还款来源是抵押物变现。两个来源存在风险同源性：租金下跌时二手设备价格也在跌，原本用来弥补偿债能力不足的抵押物可能在银行最需要它的时候贬值。设备贷款期限可长达五年，而部分 AI 芯片的换代周期已缩短至一年。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>GPU 抵押物为什么会贬值这么快？</h3><p class="faq-a">报道给出的租金例子是 A800 八卡服务器月租金从 6 万元降至 2.8 万元、H800 从 10 万元降至 6.6 万元；一个案例中 204 台服务器仅 77 台租出、利用率 37.75%；一批账面净值 6090.61 万元的设备，二手市场扣费后只值 2857.06 万元，约为账面净值的 47%。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>设备方与银行各自该核哪几项？</h3><p class="faq-a">设备方要核：贷款期限与芯片换代周期是否匹配、订单期限与资金回笼曲线是否匹配、电费与运维成本是否单列、还款节奏是否前重后轻。银行要核：当前利用率、客户集中度、租金扣成本后的净现金流、按二手市场报价而非账面净值确定抵押率，并把成本表纳入按季更新的贷后检查。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/gpu-lifespan-bank-coffee-machine-checklist/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
