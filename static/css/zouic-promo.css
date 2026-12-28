@@ -1,0 +1,397 @@
+/* ==========================================================================
+   腾讯云推广位（仅中文）：首页条带 + /deals/tencent-cloud/ 落地页
+   约束：扁平底色、1px 全描边，无渐变、无左侧色条、无图标堆砌；只用全站已有色板与字体变量。
+   ========================================================================== */
+
+/* ---------- 首页条带 ---------- */
+.promo-band {
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border-muted);
+    border-bottom: 1px solid var(--color-border-muted);
+    padding: 26px 0 18px;
+}
+
+.promo-band-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 20px 36px;
+    align-items: center;
+}
+
+.promo-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 12px;
+    letter-spacing: .06em;
+    color: var(--color-text-tertiary);
+}
+
+.promo-label-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid var(--color-border-default);
+    border-radius: 2px;
+    font-family: var(--font-family-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--color-text-secondary);
+}
+
+.promo-band-title {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-text-primary);
+}
+
+.promo-band-desc {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+}
+
+.promo-band-link {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--color-primary);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 212, 170, .4);
+    padding-bottom: 2px;
+}
+
+.promo-band-link:hover,
+.promo-band-link:focus-visible {
+    color: var(--color-primary-hover);
+    border-bottom-color: currentColor;
+}
+
+.promo-band-banner {
+    display: block;
+    line-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.promo-band-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.promo-disclosure {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--color-text-tertiary);
+}
+
+@media (max-width: 991.98px) {
+    .promo-band-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* ---------- 落地页 ---------- */
+.promo-page {
+    padding: 40px 0 72px;
+}
+
+.promo-hero {
+    max-width: 860px;
+}
+
+.promo-hero h1 {
+    margin: 12px 0 14px;
+    font-size: clamp(26px, 3.4vw, 38px);
+    font-weight: 700;
+    line-height: 1.28;
+    color: var(--color-text-primary);
+}
+
+.promo-hero-lede {
+    margin: 0 0 22px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+}
+
+.promo-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+}
+
+.promo-cta {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 4px;
+    background: var(--color-primary);
+    color: #06231f;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.promo-cta:hover,
+.promo-cta:focus-visible {
+    background: var(--color-primary-hover);
+    color: #06231f;
+}
+
+.promo-cta-hint {
+    font-size: 13px;
+    color: var(--color-text-tertiary);
+}
+
+.promo-figure {
+    margin: 28px 0 0;
+    max-width: 1010px;
+    line-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.promo-figure a {
+    display: block;
+}
+
+.promo-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.promo-section {
+    margin-top: 56px;
+}
+
+.promo-section-title {
+    margin: 0 0 10px;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.35;
+}
+
+.promo-section-desc {
+    margin: 0 0 22px;
+    max-width: 760px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+}
+
+/* 产品清单：纯文字两列，1px 描边方块，不做左侧色条 */
+.promo-products {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.promo-product {
+    padding: 18px 20px;
+    border: 1px solid var(--color-border-muted);
+    border-radius: 4px;
+    background: var(--color-bg-secondary);
+}
+
+.promo-product-name {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.promo-product-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+}
+
+/* 步骤：左侧窄序号列，编号用等宽字体，不是图标 */
+.promo-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border-muted);
+}
+
+.promo-step {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 6px 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border-muted);
+}
+
+.promo-step-no {
+    font-family: var(--font-family-mono);
+    font-size: 13px;
+    color: var(--color-primary);
+    padding-top: 3px;
+}
+
+.promo-step-title {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+
+.promo-step-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+}
+
+/* 中段横条 */
+.promo-strip {
+    margin-top: 44px;
+}
+
+.promo-strip a {
+    display: block;
+    line-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.promo-strip img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 下单前确认 + 侧边方图 */
+.promo-check {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 28px 40px;
+    align-items: start;
+}
+
+.promo-check-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.promo-check-list li {
+    position: relative;
+    padding: 0 0 12px 18px;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+}
+
+.promo-check-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 1px;
+    background: var(--color-text-tertiary);
+}
+
+.promo-check-list strong {
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+.promo-square {
+    line-height: 0;
+    border: 1px solid var(--color-border-default);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.promo-square a {
+    display: block;
+}
+
+.promo-square img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* FAQ */
+.promo-faq {
+    margin-top: 56px;
+    max-width: 820px;
+}
+
+.promo-faq h3 {
+    margin: 22px 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1.6;
+}
+
+.promo-faq p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--color-text-secondary);
+}
+
+.promo-end {
+    margin-top: 52px;
+    padding: 26px 24px;
+    border: 1px solid var(--color-border-muted);
+    border-radius: 4px;
+    background: var(--color-bg-secondary);
+}
+
+.promo-end p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+}
+
+.promo-back {
+    display: inline-block;
+    margin-top: 26px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border-default);
+    padding-bottom: 2px;
+}
+
+.promo-back:hover {
+    color: var(--color-text-primary);
+}
+
+@media (max-width: 767.98px) {
+    .promo-page {
+        padding: 28px 0 56px;
+    }
+    .promo-products {
+        grid-template-columns: 1fr;
+    }
+    .promo-check {
+        grid-template-columns: 1fr;
+    }
+    .promo-square {
+        max-width: 336px;
+    }
+}
