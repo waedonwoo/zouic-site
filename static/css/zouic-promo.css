@@ -18,6 +18,26 @@
     align-items: center;
 }
 
+/* ---------- 首页条带（第二条：阿里云 OPC） ----------
+   素材为 550×303 的 16:9 横幅，放进 970×250 的右侧栏会被拉得过高，
+   因此改图左文右，图片列固定 310px，移动端最大 320px。 */
+.promo-band + .promo-band {
+    border-top: 0;
+}
+
+.promo-band-grid--media-first {
+    grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
+}
+
+.promo-band-grid--media-first .promo-band-banner {
+    max-width: 320px;
+}
+
+/* 落地页：只有一张 550×303 素材时按原始尺寸封顶，不放大（双类名保证晚于 .promo-figure 生效） */
+.promo-figure.promo-figure--narrow {
+    max-width: 550px;
+}
+
 .promo-label {
     display: flex;
     align-items: center;
