@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="PI 发布 π₁、GPT-Ada 展示机器人操作之后，“No More VLA”成了两句最常被引用悼词。虎嗅采访智平方副总裁莫磊给出的答案不是站队：云端大模型往下吃任务理解，底层运控往上走实时执行，夹在中间的那道缝里，端侧究竟该留多厚的推理能力，取决于断网那一百毫秒和进厂门槛。"><meta name="keywords" content="VLA, π₁, GPT-Ada, 端侧推理, 云端呼叫中心, System 0, 快权重, 智平方, 物理智能"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="云端往下吃，运控往上走，VLA 只剩一道缝"><meta property="og:description" content="PI 发布 π₁、GPT-Ada 展示机器人操作之后，“No More VLA”成了两句最常被引用悼词。虎嗅采访智平方副总裁莫磊给出的答案不是站队：云端大模型往下吃任务理解，底层运控往上走实时执行，夹在中间的那道缝里，端侧究竟该留多厚的推理能力，取决于断网那一百毫秒和进厂门槛。"><meta property="og:url" content="https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="云端往下吃，运控往上走，VLA 只剩一道缝"><meta name="twitter:description" content="PI 发布 π₁、GPT-Ada 展示机器人操作之后，“No More VLA”成了两句最常被引用悼词。虎嗅采访智平方副总裁莫磊给出的答案不是站队：云端大模型往下吃任务理解，底层运控往上走实时执行，夹在中间的那道缝里，端侧究竟该留多厚的推理能力，取决于断网那一百毫秒和进厂门槛。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "PI \u53d1\u5e03 \u03c0\u2081\u3001GPT-Ada \u5c55\u793a\u673a\u5668\u4eba\u64cd\u4f5c\u4e4b\u540e\uff0c\u201cNo More VLA\u201d\u6210\u4e86\u4e24\u53e5\u6700\u5e38\u88ab\u5f15\u7528\u60bc\u8bcd\u3002\u864e\u55c5\u91c7\u8bbf\u667a\u5e73\u65b9\u526f\u603b\u88c1\u83ab\u78ca\u7ed9\u51fa\u7684\u7b54\u6848\u4e0d\u662f\u7ad9\u961f\uff1a\u4e91\u7aef\u5927\u6a21\u578b\u5f80\u4e0b\u5403\u4efb\u52a1\u7406\u89e3\uff0c\u5e95\u5c42\u8fd0\u63a7\u5f80\u4e0a\u8d70\u5b9e\u65f6\u6267\u884c\uff0c\u5939\u5728\u4e2d\u95f4\u7684\u90a3\u9053\u7f1d\u91cc\uff0c\u7aef\u4fa7\u7a76\u7adf\u8be5\u7559\u591a\u539a\u7684\u63a8\u7406\u80fd\u529b\uff0c\u53d6\u51b3\u4e8e\u65ad\u7f51\u90a3\u4e00\u767e\u6beb\u79d2\u548c\u8fdb\u5382\u95e8\u69db\u3002", "headline": "\u4e91\u7aef\u5f80\u4e0b\u5403\uff0c\u8fd0\u63a7\u5f80\u4e0a\u8d70\uff0cVLA \u53ea\u5269\u4e00\u9053\u7f1d", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/", "name": "\u4e91\u7aef\u5f80\u4e0b\u5403\uff0c\u8fd0\u63a7\u5f80\u4e0a\u8d70\uff0cVLA \u53ea\u5269\u4e00\u9053\u7f1d", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u636e\u864e\u55c5 12 \u6708 28 \u65e5\u5bf9\u667a\u5e73\u65b9\u526f\u603b\u88c1\u83ab\u78ca\u7684\u91c7\u8bbf\uff0cVLA \u6700\u65e9\u7531\u8c37\u6b4c RT-2 \u6b63\u5f0f\u63d0\u51fa\uff0c\u540e\u6765\u88ab\u7a84\u5316\u6210\u201cVLM \u52a0\u52a8\u4f5c\u5934\u201d\u3002\u82e5\u6309\u201c\u542c\u61c2\u547d\u4ee4\u3001\u7406\u89e3\u73af\u5883\u3001\u8f93\u51fa\u63a7\u5236\u52a8\u4f5c\u201d\u4e09\u9879\u80fd\u529b\u5b9a\u4e49\uff0c\u89c6\u89c9\u3001\u8bed\u8a00\u3001\u52a8\u4f5c\u4e09\u79cd\u6a21\u6001\u4ecd\u7f3a\u4e00\u4e0d\u53ef\uff0c\u5373\u4fbf\u7531 GPT \u76f4\u63a5\u8f93\u51fa\u63a7\u5236\u52a8\u4f5c\u4e5f\u5c5e\u4e8e VLA\u3002\u53d7\u5230\u51b2\u51fb\u7684\u662f\u72ec\u7acb\u8bad\u7ec3\u5177\u8eab\u6a21\u578b\u8fd9\u95e8\u751f\u610f\uff0c\u800c\u4e0d\u662f VLA \u6240\u8981\u6c42\u7684\u80fd\u529b\u672c\u8eab\u3002"}, "name": "\u201cNo More VLA\u201d \u7684\u8bf4\u6cd5\u4e3a\u4ec0\u4e48\u4e0d\u51c6\u786e\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI \u82b1\u74f6\u6f14\u793a\u4e0b\u65b9\u7684\u5c0f\u5b57\u5199\u660e\uff0c58 \u79d2\u6210\u7247\u538b\u7f29\u4e86\u56db\u6bb5\u603b\u8ba1\u7ea6 73 \u5206\u949f\u64cd\u4f5c\uff0c\u671f\u95f4\u53d1\u751f\u8fc7\u7f51\u7edc\u8fde\u63a5\u4e2d\u65ad\u3002\u667a\u5e73\u65b9\u5728 AlphaBrain 2.0 \u4e2d\u7528\u7ea6 850 \u4e07\u4e2a\u53ef\u52a8\u6001\u66f4\u65b0\u7684\u53c2\u6570\uff0c\u5c06\u6b64\u524d\u64cd\u4f5c\u4e0e\u73af\u5883\u53d8\u5316\u7f16\u7801\u8fdb\u5feb\u6743\u91cd\uff0c\u4f7f\u673a\u5668\u4eba\u5728\u4efb\u52a1\u4e2d\u9014\u8bf7\u6c42\u5916\u90e8\u534f\u52a9\u65f6\u80fd\u540c\u65f6\u4ea4\u4ee3\u5f53\u524d\u753b\u9762\u4e0e\u5148\u524d\u5c1d\u8bd5\uff1b\u7aef\u4fa7\u4fdd\u7559 S2 \u7ea7\u5e38\u8bc6\u63a8\u7406\uff0c\u5e76\u7528\u6d41\u5339\u914d\u8bc4\u4f30\u591a\u5957\u5907\u9009\u52a8\u4f5c\u7684\u98ce\u9669\uff0c\u8d85\u8fc7\u9608\u503c\u624d\u5411\u5916\u6c42\u52a9\u3002"}, "name": "\u673a\u5668\u4eba\u5411\u4e91\u7aef\u6c42\u52a9\u65f6\uff0c\u600e\u4e48\u907f\u514d\u91cd\u590d\u8bd5\u9519\uff1f"}]}]}
+    </script>
+    
+    
+    <title>云端往下吃，运控往上走，VLA 只剩一道缝 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">云端往下吃，运控往上走，VLA 只剩一道缝</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">云端往下吃，运控往上走，VLA 只剩一道缝</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>“No More VLA。”过去两周，给视觉-语言-动作模型写悼词的人手里多了两份证据：12 月 16 日，把 VLA 带火的 Physical Intelligence 发布 π₁，放弃了先借现成视觉语言模型、再教机器人做动作的老办法；五天后，GPT-Ada 指挥机器人完成复杂操作的演示刷屏。争论听上去像路线终局，落到车间里却是一道很窄的缝：一头是云端通用模型不断往下吃任务理解和规划，另一头是底层运控模型不断往上补实时反射与稳定执行，中间留给本体自己拿主意的空间，正在被两头一起挤薄。</p><h2>一句悼词够不够？</h2><p>先把三个字母的定义摆正。智平方副总裁莫磊对虎嗅说，VLA 最早由谷歌发布 RT-2 时正式提出，后来大家慢慢把它理解成“VLM 加一个动作头”，但那只是一种实现方式。“如果物理世界大模型的主要作用是驱动机器人，它必须满足三件事，听懂命令、理解环境、输出控制动作，对应语言、视觉、动作三种模态，这就是 VLA。”按这个定义，哪怕未来 GPT 能直接输出控制动作，它同样落在 VLA 的范围内；真正被挤压的不是这三项能力，而是独立训练具身模型这门生意。悼词写得太早，把实现方式的换挡误读成了能力本身的退场。</p><h2>咖啡杯把朝哪边</h2><p>π₁ 改的地方藏在视觉编码器里。两年前 π₀ 借用了谷歌训练好的视觉语言模型 PaliGemma，再接一个专门生成动作的模块；问题在于，桌上放一个咖啡杯，杯把朝外还是紧贴墙，丝毫不影响模型回答“桌上有什么”，但机器人要端起杯子，得留意杯把朝向、杯子与墙的距离，以及机械手能从什么角度伸进去。PI 改用纯语言模型 Qwen3-8B 作起点，从头训练提取画面信息的视觉编码器，把互联网图文、人类第一视角视频和机器人操作数据放在一起学。莫磊转述这个变化是“最大的变化是视觉部分独立出来”：以前是 VLM，现在是视觉编码器加大语言模型，动作部分还在，只是那双“眼睛”从训练第一天起就得为动手做准备。</p><h2>呼叫中心谁接电话</h2><p>更实用的分歧在于谁调用谁。谷歌 DeepMind 公开的方案里，开发者可以把导航接口甚至一整个 VLA 模型当作工具，交给 Gemini Robotics ER 2 调用：大模型拆解任务、跟踪进度，到了该伸手的时候再调 VLA。莫磊想把这个关系倒过来：“大模型可以做机器人的 call center。”他把云端大模型比作呼叫中心，平时由机器人自身的端侧模型干活，遇到处理不了的问题再向外求助；借用苹果的命名，云端通用模型是 S2 Pro Max，端侧模型只需 S2 SE。这个层级比喻只讲一件事：高配大脑放在外面，低配但够用的常识留在机器上，不是把两端削成一个平均值的模型。</p><h2>断网那一百毫秒</h2><p>为什么非得在缝里留一层本地判断，OpenAI 那段花瓶演示自己给出了反证。虎嗅注意到，视频下方有一行小字：58 秒的成片压缩了四段总计约 73 分钟的操作，期间还发生过网络连接中断。莫磊把场景说得很具体：机械臂拿着工件向下压，到位就该抬起，倘若连何时收手都要等云端发指令，几百毫秒的网络中断就可能压坏工件；工程师可以写保护程序让机器及时停下，可停下来之后，工件没对准要不要退回换个角度，已经试过好几次还有没有必要继续，这些都不是一条急停指令能回答的。“物理世界不像数字世界，坏了就坏了。”他的判断是，单机智能需要 S2，但不需要爱因斯坦级别的智力，需要的是普通蓝领级别的智力。</p><h2>缝里该留多厚？</h2><p>留多厚不能靠拍脑袋，得让机器人自己报告把握。智平方在 AlphaBrain 2.0 里尝试让模型边生成动作边评估风险：通过流匹配学习同一情境下多种可能的动作，每次采样生成一段连续动作，多采样几次得到几套备选方案，系统评估这些方案的失败风险，并把前几步积累的风险算进去，一旦超过阈值就暂停执行、转而求助。求助时还有一道工程细节：任务往往执行到一半才需要外部介入，只发当前画面，云端并不知道此前试过哪几种角度，很可能让它重蹈覆辙。为此团队用约 850 万个可动态更新的参数，把此前的操作与环境变化编码进一组快权重，空间占用基本不变，却能让求助信息带上“我试过什么”。</p><h2>快权重记什么</h2><p>这组快权重填的正是两头顶过来的那道缝。大模型从上往下提供任务理解与代码式的策略，System 0 从下往上提供实时运动控制和快速反射，中间那层要记的是这台机器、这个工位、这几次尝试一点点攒下来的经验。客户把机器人放进汽车工厂，换了一批来料，零件尺寸在公差内有偏差，仍要装得进去；这种有限域泛化靠的不是把通用模型塞进机身，而是把现场偏差留在端侧。莫磊把这套能力概括成三个词：强大单机智能、开放协同的生态、真实数据闭环，最看重的仍是最后一项，因为模型可以换，现场踩过的坑换不掉。</p><h2>95%门槛从哪来</h2><p>真实数据闭环的第一道门是进厂许可。据虎嗅报道，有的客户要求机器人在指定任务上的成功率达到 95%，甚至 99% 以上，才允许进厂；头三个月尽量全量回传脱敏数据，之后转向按事件回传，只收异常与人工介入。工人替机器人解了一次围，下一次它能不能自己解决，取决于那次介入有没有变成可复用的记录：装不进零件，是算法没学会根据阻力调角度、力传感器反馈太慢，还是夹具磨损，三种情况的改法完全不同。上端的大模型再聪明，也替不了这层从现场长出来的判断。</p><h2>本体还在不在自己手里？</h2><p>两头挤压之下，最容易被顺手抹掉的是本体。莫磊反问：“没有本体，怎么进入物理世界？”他认为模型层面的优势可能随通用大模型进步被迅速抹平，硬件踩的坑却没有捷径；模型可以换，交出去的机器人出了问题，客户找的还是整机厂。截至 2026-12-29，π₁ 与 GPT-Ada 证明的是通用能力正在往物理世界渗，并没有证明端侧那道缝可以空着。云端继续往下吃、运控继续往上走，留给具身公司的空间不是更大也不是更小，而是更具体：谁能把每次求助、每次人工补救都沉淀成这台机器在真实工位上的稳定动作，谁才守得住那道缝。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>“No More VLA” 的说法为什么不准确？</h3><p class="faq-a">据虎嗅 12 月 28 日对智平方副总裁莫磊的采访，VLA 最早由谷歌 RT-2 正式提出，后来被窄化成“VLM 加动作头”。若按“听懂命令、理解环境、输出控制动作”三项能力定义，视觉、语言、动作三种模态仍缺一不可，即便由 GPT 直接输出控制动作也属于 VLA。受到冲击的是独立训练具身模型这门生意，而不是 VLA 所要求的能力本身。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>机器人向云端求助时，怎么避免重复试错？</h3><p class="faq-a">OpenAI 花瓶演示下方的小字写明，58 秒成片压缩了四段总计约 73 分钟操作，期间发生过网络连接中断。智平方在 AlphaBrain 2.0 中用约 850 万个可动态更新的参数，将此前操作与环境变化编码进快权重，使机器人在任务中途请求外部协助时能同时交代当前画面与先前尝试；端侧保留 S2 级常识推理，并用流匹配评估多套备选动作的风险，超过阈值才向外求助。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/vla-squeezed-in-the-seam-endpoint-cloud-opinion/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
