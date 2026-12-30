@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="Runway 官网同时提供按使用量付费的 API 服务与可按年购买的模型授权，后者允许客户把模型部署在自有云或机房，并附带训练脚本。Vidu S3 公开许可允许符合条件的企业在授权地域内转售模型，MiniMax H3 的 Professional 许可则不允许搭平台向同行收费，Stability AI 对年收入超…"><meta name="keywords" content="视频模型, Runway, 模型授权, Vidu S3, MiniMax H3, Stability AI, 商用许可, 转售权"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/video-model-license-filter-checklist/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/video-model-license-filter-checklist/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/video-model-license-filter-checklist/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/video-model-license-filter-checklist/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/video-model-license-filter-checklist/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="同一款视频模型，滤网筛出三种生意"><meta property="og:description" content="Runway 官网同时提供按使用量付费的 API 服务与可按年购买的模型授权，后者允许客户把模型部署在自有云或机房，并附带训练脚本。Vidu S3 公开许可允许符合条件的企业在授权地域内转售模型，MiniMax H3 的 Professional 许可则不允许搭平台向同行收费，Stability AI 对年收入超 100 万美元的企业另设企业许可。按客户自己干多少活、拿模型做什么生意逐层过滤，才知道同一款权重能做成几门买卖。"><meta property="og:url" content="https://www.zouic.com/articles/video-model-license-filter-checklist/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="同一款视频模型，滤网筛出三种生意"><meta name="twitter:description" content="Runway 官网同时提供按使用量付费的 API 服务与可按年购买的模型授权，后者允许客户把模型部署在自有云或机房，并附带训练脚本。Vidu S3 公开许可允许符合条件的企业在授权地域内转售模型，MiniMax H3 的 Professional 许可则不允许搭平台向同行收费，Stability AI 对年收入超 100 万美元的企业另设企业许可。按客户自己干多少活、拿模型做什么生意逐层过滤，才知道同一款权重能做成几门买卖。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "Runway \u5b98\u7f51\u540c\u65f6\u63d0\u4f9b\u6309\u4f7f\u7528\u91cf\u4ed8\u8d39\u7684 API \u670d\u52a1\u4e0e\u53ef\u6309\u5e74\u8d2d\u4e70\u7684\u6a21\u578b\u6388\u6743\uff0c\u540e\u8005\u5141\u8bb8\u5ba2\u6237\u628a\u6a21\u578b\u90e8\u7f72\u5728\u81ea\u6709\u4e91\u6216\u673a\u623f\uff0c\u5e76\u9644\u5e26\u8bad\u7ec3\u811a\u672c\u3002Vidu S3 \u516c\u5f00\u8bb8\u53ef\u5141\u8bb8\u7b26\u5408\u6761\u4ef6\u7684\u4f01\u4e1a\u5728\u6388\u6743\u5730\u57df\u5185\u8f6c\u552e\u6a21\u578b\uff0cMiniMax H3 \u7684 Professional \u8bb8\u53ef\u5219\u4e0d\u5141\u8bb8\u642d\u5e73\u53f0\u5411\u540c\u884c\u6536\u8d39\uff0cStability AI \u5bf9\u5e74\u6536\u5165\u8d85 100 \u4e07\u7f8e\u5143\u7684\u4f01\u4e1a\u53e6\u8bbe\u4f01\u4e1a\u8bb8\u53ef\u3002\u6309\u5ba2\u6237\u81ea\u5df1\u5e72\u591a\u5c11\u6d3b\u3001\u62ff\u6a21\u578b\u505a\u4ec0\u4e48\u751f\u610f\u9010\u5c42\u8fc7\u6ee4\uff0c\u624d\u77e5\u9053\u540c\u4e00\u6b3e\u6743\u91cd\u80fd\u505a\u6210\u51e0\u95e8\u4e70\u5356\u3002", "headline": "\u540c\u4e00\u6b3e\u89c6\u9891\u6a21\u578b\uff0c\u6ee4\u7f51\u7b5b\u51fa\u4e09\u79cd\u751f\u610f", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/video-model-license-filter-checklist/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/video-model-license-filter-checklist/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/video-model-license-filter-checklist/", "name": "\u540c\u4e00\u6b3e\u89c6\u9891\u6a21\u578b\uff0c\u6ee4\u7f51\u7b5b\u51fa\u4e09\u79cd\u751f\u610f", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u636e 36\u6c2a\u8f6c\u8f7d\u7684\u738b\u667a\u8fdc\u5206\u6790\uff0cRunway \u5b98\u7f51\u63d0\u4f9b\u4e24\u79cd\u5546\u54c1\uff1aAPI \u670d\u52a1\u6309\u4f7f\u7528\u91cf\u4ed8\u8d39\uff0c\u7b97\u529b\u7531\u6a21\u578b\u516c\u53f8\u51c6\u5907\uff1b\u6a21\u578b\u6388\u6743\u6309\u5e74\u8d2d\u4e70\u4f7f\u7528\u6743\uff0c\u5ba2\u6237\u53ef\u628a\u6a21\u578b\u90e8\u7f72\u5728\u81ea\u6709\u4e91\u6216\u673a\u623f\uff0cRunway \u53e6\u63d0\u4f9b\u8bad\u7ec3\u811a\u672c\u7b49\u5de5\u5177\uff0c\u6388\u6743\u65b9\u6848\u5305\u542b\u5e74\u5ea6\u7eed\u7ea6\u4e0e\u4e0b\u4e00\u4ee3\u6a21\u578b\u6388\u6743\u5b89\u6392\u3002\u6388\u6743\u4e1a\u52a1\u7684\u6536\u5165\u62c6\u5206\u5c1a\u672a\u516c\u5f00\u3002"}, "name": "Runway \u7684 API \u670d\u52a1\u4e0e\u6a21\u578b\u6388\u6743\u6709\u4ec0\u4e48\u533a\u522b\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u8bb8\u53ef\u8303\u56f4\u4e0d\u540c\u3002MiniMax H3 \u7684 Comfy Professional \u8bb8\u53ef\u5141\u8bb8\u5e7f\u544a\u516c\u53f8\u5236\u4f5c\u5e76\u4ea4\u4ed8\u89c6\u9891\u3001\u6309\u4e1a\u52a1\u5fae\u8c03\uff0c\u5374\u4e0d\u5141\u8bb8\u642d\u5e73\u53f0\u5411\u540c\u884c\u6309\u6761\u6536\u8d39\uff1bVidu S3 \u516c\u5f00\u8bb8\u53ef\u5141\u8bb8\u7b26\u5408\u6761\u4ef6\u7684\u4f01\u4e1a\u5728\u6388\u6743\u5730\u57df\u5185\u8f6c\u552e\u6a21\u578b\u3001\u5411\u5176\u4ed6\u4f01\u4e1a\u6388\u4e88\u8bb8\u53ef\uff0c\u5e76\u53ef\u901a\u8fc7 SaaS\u3001API \u7b49\u5f62\u5f0f\u5bf9\u5916\u63d0\u4f9b\u670d\u52a1\uff0c\u524d\u63d0\u662f\u4e0b\u6e38\u7528\u6237\u4e5f\u9075\u5b88\u8bb8\u53ef\u6761\u4ef6\u3002\u533a\u522b\u5728\u662f\u5426\u5141\u8bb8\u628a\u6a21\u578b\u80fd\u529b\u672c\u8eab\u505a\u6210\u5546\u54c1\u3002"}, "name": "\u62ff\u5230\u76f8\u540c\u6a21\u578b\u7684\u5546\u7528\u8bb8\u53ef\uff0c\u4e3a\u4ec0\u4e48\u751f\u610f\u4ecd\u4f1a\u4e0d\u540c\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u540c\u6a21\u578b\u516c\u53f8\u53e3\u5f84\u4e0d\u540c\uff1aStability AI \u89c4\u5b9a\u4f01\u4e1a\u5e74\u6536\u5165\u8d85\u8fc7 100 \u4e07\u7f8e\u5143\uff0c\u5546\u4e1a\u4f7f\u7528\u5176\u793e\u533a\u8bb8\u53ef\u8986\u76d6\u7684\u6a21\u578b\u9700\u53d6\u5f97\u4f01\u4e1a\u8bb8\u53ef\uff1b\u6709\u7684\u6309\u5ba2\u6237\u516c\u53f8\u6574\u4f53\u8425\u6536\u5224\u65ad\uff0c\u6709\u7684\u53ea\u770b\u5305\u542b\u8be5\u6a21\u578b\u7684\u4ea7\u54c1\u4e0e\u670d\u52a1\u6536\u5165\u3002\u8d85\u8fc7\u95e8\u69db\u540e\u7684\u6536\u8d39\u6807\u51c6\u8bb8\u53ef\u6761\u6b3e\u672a\u5199\u6b7b\uff0c\u9700\u53cc\u65b9\u53e6\u8c08\u3002"}, "name": "\u5e74\u6536\u5165\u95e8\u69db\u901a\u5e38\u6309\u54ea\u4e2a\u6570\u8ba1\u7b97\uff1f"}]}]}
+    </script>
+    
+    
+    <title>同一款视频模型，滤网筛出三种生意 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/video-model-license-filter-checklist/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/video-model-license-filter-checklist/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/video-model-license-filter-checklist/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">同一款视频模型，滤网筛出三种生意</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">同一款视频模型，滤网筛出三种生意</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>同样拿到一款视频模型的权重，两家公司谈下来的生意却可能完全不同。36氪转载王智远的分析里设了一个很生活化的开场：一家做视频工具的公司想按使用量调用模型，另一家自己有算力和研发团队，想花一笔钱买下一年的模型使用权，以后视频自己跑。Runway 官网上正好摆着这两种商品，一种是按量付费的 API 服务，一种是按年购买的模型授权，客户可以把模型部署在自家云上或机房里。把许可条款当成一张滤网看，第一层筛的是“谁来出算力”，第二层筛的是“模型能不能再转手”，第三层筛的是“客户公司赚到多少钱之后要另谈授权”。过了这三层，同一款模型究竟能做几门生意，才有了可核对的答案。</p><h2>第一层滤网按量还是按年</h2><p>先照着 Runway 官网把第一条分界线画出来。按量付费的 API 服务里，客户生成一条视频付一次钱，算力由模型公司准备；客户生意好、每天从一万条涨到两万条，模型公司的收入增加，算力开支也可能跟着抬头。年度授权则是另一回事：客户按年买下使用权，把模型放在自有云或自己的机房里跑，每天生成一万条还是两万条，需要多少 GPU、多少电费、几个人运维，主要由客户自己操心，模型公司收年度授权费。Runway 除了模型权重还提供训练脚本等工具，方便企业按业务需求调整模型；授权方案里也写了年度续约以及下一代模型的授权安排，客户有更新需求，双方就有继续做生意的机会。至于授权业务究竟贡献了多少收入，公开材料尚无拆分数据，这一格先空着。</p><h2>谁在替谁出 GPU 钱？</h2><p>把两门生意换算成工位上的动作，差别不在单价，在责任归属。调用 API 的团队不必采购显卡，也不用养一支专门管推理集群的运维队伍，改需求时只调接口；买年授权的团队先要备好机房、供电和散热，再配得上模型微调与故障恢复的人手，换来的是把生产能力留在自己手里。影视公司攒下二十年素材和观众熟悉的角色，想用 AI 拍一部短剧，往往更在意素材不出自家机房；一家轻量工具团队只想把生成按钮接进产品，按量调用就够。选错这一层，后面所有许可条款都白看：把按量预算拿去买年授权，机器还没跑满就先背上了折旧；把该自己掌控的能力交给接口，核心素材与交付节奏又攥在别人手里。</p><h2>第二层滤网看什么权限</h2><p>过了算力那一层，第二张滤网筛的是“拿模型做什么”。MiniMax 的视频模型 H3 权重可在网上下载，Comfy 作为其商用许可的官方独家转售商，有一档面向专业团队的 Professional 许可：一家广告公司买了这份许可，可用相应版本的 H3 给客户制作广告、交付视频并收制作费，也可按业务需求微调模型；可要是老板发现同行也想用 H3，索性搭一个视频生成平台让同行按条数付费，就碰到了许可没给的那部分权限。生数科技的 Vidu S3 公开许可则允许符合条件的企业在授权地域内转售模型、向其他企业授予许可，也可通过 SaaS、API 等形式对外提供服务，前提是下游用户同样遵守许可条件。两相对照，一句话就能记住：一份许可允许的是用模型生产商品，还是允许把模型能力本身做成商品。</p><h2>转售和交付差在哪一格？</h2><p>这一格看着像法务字眼，落到商业上却是两种完全不同的人物动作。交付视频的团队接的是一单内容生意：客户给脚本，团队调模型、剪辑、交片，收的是制作费；转售模型能力的团队接的是渠道生意：搭平台、定计费、管下游许可，收的是调用费或授权费。前者多了几个客户也不会改变模型公司的分发结构，后者一旦跑通，广告公司就从模型的使用者变成了分销商，甚至与模型公司争同一批终端客户。所以同样写着“开放权重”“允许商用”的两个模型，能不能在许可条款里找到转售、再许可、对外提供服务的字样，决定的是这家公司未来站在产业链的哪一排。清单上这一行不能靠宣传语判断，得逐字读许可文本。</p><h2>收入门槛挂在谁身上？</h2><p>第三张滤网不看来历，看客户的经营规模。Stability AI 的社区许可里有一条硬线：企业年收入超过 100 万美元，商业使用其社区许可覆盖的模型，就需要取得企业许可。更细的差异在于“收入”按哪个口径计：有的模型公司看客户整个公司挣了多少钱，有的只看客户拿包含自己模型的产品和服务挣了多少钱。文中举过一个便于区分的例子，一家服装公司一年卖了 2000 万美元的衣服，并不意味着这 2000 万美元都得算进去；可若是一家视频工具公司把 Vidu 接进产品、靠这款产品向用户收会员费，那部分收入就可能被计入。过了这条线要收多少钱，许可条款里并没有写死，需由双方另行商谈。对准备把开源模型嵌进收费产品的团队，这一格比模型榜单先该核对。</p><h2>先看许可再谈权重</h2><p>实操顺序因此要从常见的“先下权重、再补授权”倒过来。截至 2026-12-30，可取的步骤是：先确认这次要做的到底是一次性内容交付、内嵌进自家收费产品，还是把模型能力对外分销；再对照目标模型的许可原文，逐项圈出商用范围、地域限制、再许可条款、收入门槛与下游用户义务；最后才去下载权重、部署环境、算 GPU 与人力开销。顺序反了，最糟的不是多花一笔钱，而是产品已经交付、客户已经验收，才发现许可里少了一行授权。Runway、Vidu S3、MiniMax H3 与 Stability AI 的条款各不相同，并不存在一份通用模板可以套用，逐家读文本就是最省事的避险方式。</p><h2>续约靠什么留住客户</h2><p>年度授权这门生意还有一层容易被忽略的问题：客户今年买了模型，明年凭什么还愿意付钱？Runway 的授权方案把年度续约与下一代模型授权一并写进去，等于把更新需求纳入商品设计；除权重之外还附训练脚本等工具，让客户在自己的数据上把模型调顺，替换成本因此逐年抬高。对模型公司来说，这比单纯拼 API 单价更稳：API 客户随时可以换一家更便宜的接口，年授权客户却已经把机房、运维和微调流程围绕这套模型搭了起来。当然，授权收入拆分尚未公开，这条生意到底占多大比重仍无数字可引；能确认的只是商品形态已经摆在官网上，且续约与下一代授权被放进了条款。</p><h2>清单最后核哪几行</h2><p>三层滤网收成一张可照抄的核对单：第一行写清自己扮演的是调用方、自部署方还是转售方；第二行核对运行时算力与运维由谁承担，别把按量的预算拿去支撑自建机房；第三行圈出许可里是否允许再许可、转售和对外提供 SaaS 或 API；第四行确认收入门槛按公司总营收还是按含模型产品营收计算，并把下游用户须遵守的条件一并记下；第五行留一份许可原文与查询日期，供后续续约或争议时回查。模型能力的变化很快，许可条款的变化未必更慢，同一款模型在不同批次、不同许可档位下的边界可能完全不同。看一家视频模型公司的商业化能力，除了看模型多强、调用量多大，还可以看它能拿同一款模型跟客户做多少种生意；而客户要做的，是先把自己那一行填准。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>Runway 的 API 服务与模型授权有什么区别？</h3><p class="faq-a">据 36氪转载的王智远分析，Runway 官网提供两种商品：API 服务按使用量付费，算力由模型公司准备；模型授权按年购买使用权，客户可把模型部署在自有云或机房，Runway 另提供训练脚本等工具，授权方案包含年度续约与下一代模型授权安排。授权业务的收入拆分尚未公开。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>拿到相同模型的商用许可，为什么生意仍会不同？</h3><p class="faq-a">许可范围不同。MiniMax H3 的 Comfy Professional 许可允许广告公司制作并交付视频、按业务微调，却不允许搭平台向同行按条收费；Vidu S3 公开许可允许符合条件的企业在授权地域内转售模型、向其他企业授予许可，并可通过 SaaS、API 等形式对外提供服务，前提是下游用户也遵守许可条件。区别在是否允许把模型能力本身做成商品。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>年收入门槛通常按哪个数计算？</h3><p class="faq-a">不同模型公司口径不同：Stability AI 规定企业年收入超过 100 万美元，商业使用其社区许可覆盖的模型需取得企业许可；有的按客户公司整体营收判断，有的只看包含该模型的产品与服务收入。超过门槛后的收费标准许可条款未写死，需双方另谈。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/video-model-license-filter-checklist/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>

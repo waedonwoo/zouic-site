@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"><meta name="description" content="摩尔线程公告拟发布 MTT S6000、MTT T1000、MTT S180 与 MTT X500，MDC 2026 同期在北京举行。旗舰算力、数据中心推理、全功能显卡与专业显卡各占一条跑道，客户技术对接与订单需求沟通仍在进行。选哪一颗，决定的是任务能不能落进对应的机房与工位，而不是一张榜单上的名次。"><meta name="keywords" content="摩尔线程, MTT S6000, MTT T1000, MTT S180, MTT X500, MDC 2026, 国产GPU, 超节点, 选型决策"><meta name="author" content="ZouIC"><meta name="theme-color" content="#00E5FF"><link rel="icon" type="image/svg+xml" href="/static/images/favicon.svg"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="canonical" href="https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/"><link rel="alternate" hreflang="zh-CN" href="https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/" /><link rel="alternate" hreflang="en" href="https://www.zouic.com/en/articles/mthreads-s6000-four-chip-lanes-decision/" /><link rel="alternate" hreflang="de" href="https://www.zouic.com/de/articles/mthreads-s6000-four-chip-lanes-decision/" /><link rel="alternate" hreflang="x-default" href="https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/" /><meta name="google-adsense-account" content="ca-pub-3757683766081111">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3757683766081111" crossorigin="anonymous"></script>
+    
+    
+    <meta property="og:title" content="四款芯片四条跑道，摩尔线程这次不比单榜"><meta property="og:description" content="摩尔线程公告拟发布 MTT S6000、MTT T1000、MTT S180 与 MTT X500，MDC 2026 同期在北京举行。旗舰算力、数据中心推理、全功能显卡与专业显卡各占一条跑道，客户技术对接与订单需求沟通仍在进行。选哪一颗，决定的是任务能不能落进对应的机房与工位，而不是一张榜单上的名次。"><meta property="og:url" content="https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="ZouIC"><meta property="og:image" content="https://www.zouic.com/static/images/og-cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ZouIC 开源开发板聚合平台 · 极客微栋"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="四款芯片四条跑道，摩尔线程这次不比单榜"><meta name="twitter:description" content="摩尔线程公告拟发布 MTT S6000、MTT T1000、MTT S180 与 MTT X500，MDC 2026 同期在北京举行。旗舰算力、数据中心推理、全功能显卡与专业显卡各占一条跑道，客户技术对接与订单需求沟通仍在进行。选哪一颗，决定的是任务能不能落进对应的机房与工位，而不是一张榜单上的名次。"><meta name="twitter:image" content="https://www.zouic.com/static/images/og-cover.jpg">
+    
+    
+    <script type="application/ld+json">
+        {"@context": "https://schema.org", "@graph": [{"@type": "Article", "author": {"@type": "Person", "name": "\u6781\u5ba2\u5fae\u680b GeekWaedon", "url": "https://www.zhihu.com/people/Waedon"}, "description": "\u6469\u5c14\u7ebf\u7a0b\u516c\u544a\u62df\u53d1\u5e03 MTT S6000\u3001MTT T1000\u3001MTT S180 \u4e0e MTT X500\uff0cMDC 2026 \u540c\u671f\u5728\u5317\u4eac\u4e3e\u884c\u3002\u65d7\u8230\u7b97\u529b\u3001\u6570\u636e\u4e2d\u5fc3\u63a8\u7406\u3001\u5168\u529f\u80fd\u663e\u5361\u4e0e\u4e13\u4e1a\u663e\u5361\u5404\u5360\u4e00\u6761\u8dd1\u9053\uff0c\u5ba2\u6237\u6280\u672f\u5bf9\u63a5\u4e0e\u8ba2\u5355\u9700\u6c42\u6c9f\u901a\u4ecd\u5728\u8fdb\u884c\u3002\u9009\u54ea\u4e00\u9897\uff0c\u51b3\u5b9a\u7684\u662f\u4efb\u52a1\u80fd\u4e0d\u80fd\u843d\u8fdb\u5bf9\u5e94\u7684\u673a\u623f\u4e0e\u5de5\u4f4d\uff0c\u800c\u4e0d\u662f\u4e00\u5f20\u699c\u5355\u4e0a\u7684\u540d\u6b21\u3002", "headline": "\u56db\u6b3e\u82af\u7247\u56db\u6761\u8dd1\u9053\uff0c\u6469\u5c14\u7ebf\u7a0b\u8fd9\u6b21\u4e0d\u6bd4\u5355\u699c", "image": "https://www.zouic.com/static/images/og-cover.jpg", "inLanguage": "zh-CN", "mainEntityOfPage": {"@id": "https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/", "@type": "WebPage"}, "publisher": {"@id": "https://www.zouic.com/#organization"}, "url": "https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "item": "https://www.zouic.com/", "name": "\u9996\u9875", "position": 1}, {"@type": "ListItem", "item": "https://www.zouic.com/articles", "name": "\u6587\u7ae0", "position": 2}, {"@type": "ListItem", "item": "https://www.zouic.com/articles/mthreads-s6000-four-chip-lanes-decision/", "name": "\u56db\u6b3e\u82af\u7247\u56db\u6761\u8dd1\u9053\uff0c\u6469\u5c14\u7ebf\u7a0b\u8fd9\u6b21\u4e0d\u6bd4\u5355\u699c", "position": 3}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u6469\u5c14\u7ebf\u7a0b 12 \u6708 29 \u65e5\u516c\u544a\u5199\u660e\uff0cMTT S6000 \u662f\u7ee7 MTT S5000 \u4e4b\u540e\u7684\u65b0\u4e00\u4ee3\u9a71\u52a8 AI \u57fa\u7840\u8bbe\u65bd\u6838\u5fc3\u7b97\u529b\u7684\u65d7\u8230\u7ea7 GPU\uff1bMTT T1000 \u662f\u6570\u636e\u4e2d\u5fc3\u7ea7 AI \u63a8\u7406 GPU\uff0c\u53ef\u7ec4\u5efa\u627f\u8f7d\u66f4\u5927\u6a21\u578b\u53c2\u6570\u91cf\u7684\u8d85\u8282\u70b9\u3002\u524d\u8005\u504f\u6838\u5fc3\u7b97\u529b\uff0c\u540e\u8005\u504f\u63a8\u7406\u4e0e\u96c6\u7fa4\u627f\u8f7d\uff0c\u4e24\u8005\u4e0d\u662f\u540c\u4e00\u8dd1\u9053\u7684\u4e24\u4e2a\u540d\u6b21\u3002"}, "name": "MTT S6000 \u4e0e MTT T1000 \u7684\u5b9a\u4f4d\u6709\u4ec0\u4e48\u4e0d\u540c\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u4e0d\u80fd\u300212 \u6708 30 \u65e5\u5a92\u4f53\u62a5\u9053\u4e2d\uff0c\u6469\u5c14\u7ebf\u7a0b\u79f0\u6b63\u5f0f\u53d1\u5e03 S6000 \u4e14 AI \u7b97\u529b\u4e3a\u4e0a\u4ee3 3 \u500d\uff0c\u5c5e\u53d1\u5e03\u53e3\u5f84\uff0c\u516c\u5f00\u6750\u6599\u672a\u89c1\u5b8c\u6574\u6d4b\u8bd5\u6761\u4ef6\u4e0e\u7b2c\u4e09\u65b9\u590d\u6d4b\u3002\u91c7\u8d2d\u524d\u5e94\u6838\u5bf9\u6570\u503c\u7cbe\u5ea6\u3001\u7b97\u5b50\u8986\u76d6\u3001\u663e\u5b58\u5bb9\u91cf\u4e0e\u5e26\u5bbd\u3001\u5361\u95f4\u4e92\u8054\u548c\u8f6f\u4ef6\u6808\u9002\u914d\uff0c\u518d\u6298\u7b97\u5230\u76ee\u6807\u6a21\u578b\u7684\u5b9e\u9645\u541e\u5410\u4e0e\u673a\u67dc\u529f\u8017\u3002"}, "name": "\u201cAI \u7b97\u529b\u4e3a\u4e0a\u4ee3 3 \u500d\u201d\u80fd\u76f4\u63a5\u5f53\u4f5c\u91c7\u8d2d\u4f9d\u636e\u5417\uff1f"}, {"@type": "Question", "acceptedAnswer": {"@type": "Answer", "text": "\u516c\u544a\u5199\u660e\u56db\u6b3e\u4ea7\u54c1\u76ee\u524d\u5904\u4e8e\u5ba2\u6237\u6280\u672f\u5bf9\u63a5\u4e0e\u8ba2\u5355\u9700\u6c42\u6c9f\u901a\u9636\u6bb5\uff0c\u5c1a\u672a\u7ed9\u51fa\u7edf\u4e00\u4ef7\u76ee\u8868\u3001\u6279\u91cf\u4f9b\u8d27\u65f6\u95f4\u4e0e\u5b9e\u6d4b\u529f\u8017\u66f2\u7ebf\u3002\u5efa\u8bae\u5148\u6309\u8bad\u7ec3\u3001\u63a8\u7406\u3001\u56fe\u5f62\u5de5\u4f5c\u7ad9\u5206\u5f00\u5217\u4efb\u52a1\u6e05\u5355\uff0c\u5199\u660e\u6a21\u578b\u89c4\u6a21\u3001\u5e76\u53d1\u5cf0\u503c\u3001\u9996\u5b57\u7b49\u5f85\u4e0e\u673a\u623f\u529f\u7387\u5bc6\u5ea6\uff0c\u4ee5\u5bf9\u63a5\u540e\u7684\u4e66\u9762\u786e\u8ba4\u4e3a\u51c6\u3002"}, "name": "\u73b0\u5728\u4e0b\u8ba2\u5355\u9700\u8981\u6ce8\u610f\u4ec0\u4e48\uff1f"}]}]}
+    </script>
+    
+    
+    <title>四款芯片四条跑道，摩尔线程这次不比单榜 - ZouIC</title><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="dns-prefetch" href="https://cdnjs.cloudflare.com"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5.2.5/900.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5.2.5/400.css" rel="stylesheet"><link rel="stylesheet" href="/static/css/zouic-design-system.css?v=20261024a"><link rel="stylesheet" href="/static/css/zouic-design-optimizations.css?v=20261102a"><noscript>
+        <style>
+            /* With JS disabled, scroll-reveal must not hide content */
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .animate-fade-in-up, .animate-fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+        </style>
+    </noscript>
+    
+    
+    <style>
+        /* Legacy class aliases - will be deprecated */
+        .card-dark { background-color: var(--color-bg-secondary); border: 1px solid var(--color-border-default); border-radius: var(--radius-xl); transition: all var(--transition-base); }
+        .card-dark:hover { transform: translateY(-4px); border-color: var(--color-primary); background-color: var(--color-bg-tertiary); box-shadow: var(--shadow-glow-primary); }
+        .hero-gradient { background: var(--color-bg-secondary); }
+        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--color-border-default); color: var(--color-text-primary); border-radius: var(--radius-lg); }
+        .search-input:focus { background: rgba(255, 255, 255, 0.08); border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15); }
+        .section-title { position: relative; padding-bottom: var(--space-3); margin-bottom: var(--space-8); font-weight: var(--font-weight-bold); }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 60px; height: 3px; background: var(--color-primary); border-radius: var(--radius-full); }
+        .badge-primary { background-color: var(--color-primary-muted); color: var(--color-primary); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .badge-secondary { background-color: var(--color-secondary-muted); color: var(--color-secondary); border: 1px solid rgba(255, 0, 110, 0.3); }
+        .badge-accent { background-color: var(--color-accent-muted); color: var(--color-accent); border: 1px solid rgba(167, 139, 250, 0.3); }
+        .text-yellow-500 { color: #fbbf24; }
+        .text-green-500 { color: #10b981; }
+        .text-red-500 { color: #ef4444; }
+        .text-gray-400 { color: #9ca3af; }
+        .bg-dark { background-color: var(--color-bg-primary); }
+        .hover-underline:hover { text-decoration: underline; }
+        .compare-checkbox-label { z-index: 10; padding: 4px; }
+        .compare-checkbox-label input[type="checkbox"] { cursor: pointer; accent-color: var(--color-primary); }
+        @media (hover: none) { .card-dark:active { transform: scale(0.98); } }
+    </style>
+    <link rel="stylesheet" href="/static/css/zouic-neon-cyber.css?v=20261030a"><link rel="stylesheet" href="/static/css/zouic-refresh-v4.css?v=20261111a"></head><body><a href="#main-content" class="skip-link">跳转到主要内容</a><nav class="navbar navbar-expand-lg navbar-zouic fixed-top" aria-label="主导航"><div class="container"><a class="navbar-brand" href="/" aria-label="ZouIC 首页"><img class="navbar-brand-mark" src="/static/images/favicon.svg" alt="" width="24" height="24" decoding="async"><span class="navbar-brand-word">ZouIC</span></a><span class="nav-hud-status d-none d-xl-inline-flex" aria-hidden="true"><span class="nav-hud-dot"></span>SYS.ONLINE
+            </span><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="/">首页</a></li><li class="nav-item"><a class="nav-link" href="/all-projects/">开源项目</a></li><li class="nav-item"><a class="nav-link" href="/boards/">开源开发板</a></li><li class="nav-item"><a class="nav-link" href="/board-guide/">文档中心</a></li><li class="nav-item"><a class="nav-link nav-link-business" href="/services/component-matching/">商务合作</a></li><li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            更多
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/products/"><i class="fas fa-box me-2"></i>产品介绍</a></li><li><a class="dropdown-item" href="/services/"><i class="fas fa-cogs me-2"></i>服务说明</a></li><li><a class="dropdown-item" href="/services/component-matching/"><i class="fas fa-handshake-angle me-2"></i>元器件撮合</a></li><li><a class="dropdown-item" href="/news/"><i class="fas fa-newspaper me-2"></i>站内动态</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/tutorials/"><i class="fas fa-graduation-cap me-2"></i>开发板教程</a></li><li><a class="dropdown-item" href="/documentation/"><i class="fas fa-book me-2"></i>技术文档</a></li><li><a class="dropdown-item" href="/resources/"><i class="fas fa-compass me-2"></i>资源导航</a></li><li><a class="dropdown-item" href="/rank/"><i class="fas fa-trophy me-2"></i>极客榜</a></li><li><a class="dropdown-item" href="/online-tools/"><i class="fas fa-screwdriver-wrench me-2"></i>在线工具</a></li><li><a class="dropdown-item" href="/tools/"><i class="fas fa-calculator me-2"></i>硬件计算器</a></li><li><a class="dropdown-item" href="/cases/"><i class="fas fa-briefcase me-2"></i>项目案例</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/open-source/"><i class="fas fa-code-branch me-2"></i>开源项目</a></li><li><a class="dropdown-item" href="/articles/"><i class="fas fa-pen-fancy me-2"></i>技术文章</a></li><li><a class="dropdown-item" href="/ideas/"><i class="fas fa-lightbulb me-2"></i>创意树洞</a></li><li><a class="dropdown-item" href="/contribute/"><i class="fas fa-handshake me-2"></i>贡献指南</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="/dashuju/"><i class="fas fa-chart-line me-2"></i>数据大屏</a></li></ul></li><li class="nav-item d-lg-none"><a class="nav-link" href="/search/"><i class="fas fa-search me-1"></i>搜索</a></li></ul><form id="searchForm" class="d-flex me-3 d-none d-lg-flex" role="search"><div class="input-group input-group-zouic"><input type="text" id="searchQuery" class="form-control input-zouic"
+                               placeholder="搜索开发板、项目或技术关键词..." aria-label="搜索" autocomplete="off"><select id="searchType" class="form-select input-zouic" aria-label="搜索类型:"><option value="">全部分类</option><option value="board">开源开发板</option><option value="project">开源项目</option></select><button class="btn-zouic btn-zouic-primary btn-zouic-sm" type="submit" aria-label="搜索"><i class="fas fa-search" aria-hidden="true"></i></button></div></form><div class="d-flex gap-2 align-items-center"><button type="button" class="cmd-trigger d-none d-lg-inline-flex" id="cmdTrigger"
+                            aria-label="打开智能搜索"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><kbd>Ctrl K</kbd></button><div class="dropdown"><button class="btn-zouic btn-zouic-ghost btn-zouic-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-globe me-1"></i> 中文
+                        </button><ul class="dropdown-menu dropdown-menu-dark"><li><a class="dropdown-item" href="/articles/mthreads-s6000-four-chip-lanes-decision/"><i class="fas fa-language me-2"></i> 中文
+                            </a></li><li><a class="dropdown-item" href="/en/articles/mthreads-s6000-four-chip-lanes-decision/"><i class="fas fa-language me-2"></i> English
+                            </a></li><li><a class="dropdown-item" href="/de/articles/mthreads-s6000-four-chip-lanes-decision/"><i class="fas fa-language me-2"></i> 德语
+                            </a></li></ul></div></div></div></div></nav><main id="main-content"><section class="pt-6"><div class="container" style="max-width: 980px;"><nav aria-label="breadcrumb"><ol class="breadcrumb bg-transparent mb-0"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item"><a href="/articles/">技术文章</a></li><li class="breadcrumb-item active" aria-current="page">四款芯片四条跑道，摩尔线程这次不比单榜</li></ol></nav></div></section><section class="page-hero page-hero-articles article-hero py-16"><div class="container text-center"><span class="badge-zouic badge-zouic-primary mb-3">免费公开 · 欢迎转发</span><h1 class="display-4 font-bold mb-4" style="max-width: 980px; margin-left: auto; margin-right: auto;">四款芯片四条跑道，摩尔线程这次不比单榜</h1><p class="text-secondary lead" style="max-width: 820px; margin-left: auto; margin-right: auto;">算力行业观察 · 极客微栋 @GeekWaedon</p><p class="text-secondary text-sm mt-4">极客微栋 @GeekWaedon · 2026 年 11 月</p></div></section><section class="py-8"><div class="container" style="max-width: 960px;"><div class="legacy-article"><p>12 月 29 日早上，一份公告把四颗芯片同时摆上了桌面。摩尔线程公告称，拟发布自主研发的 MTT S6000、MTT T1000 及相关 AI 基础设施产品、MTT S180、MTT X500，同期举行的 MDC 2026 开发者大会从 12 月 29 日持续到 30 日。四款产品被放在同一份公告里，很容易被读成一次排位赛，可公告写得清楚：它们目前处于客户技术对接与订单需求沟通阶段。把四颗芯片铺开看，更像四条并排的跑道：一条冲旗舰算力，一条跑数据中心推理，另外两条分别落向全功能显卡与专业显卡。跑道分岔之后，买卡这件事才从“谁跑分高”变成“哪一趟车接哪一程”。</p><h2>四条跑道先怎么分</h2><p>先把公告里的定位逐句拆开。MTT S6000 被写明为继 MTT S5000 之后的新一代驱动 AI 基础设施核心算力的旗舰级 GPU；MTT T1000 是数据中心级 AI 推理 GPU，公告特别提到它可以组建承载更大模型参数量的超节点；MTT S180 定位全功能显卡，MTT X500 定位高性能专业显卡。四句话对应四种机房与桌面场景，不是同一块硅片换四个包装。旗舰卡面向的是集群里最吃算力的那一层，推理卡面向的是把模型跑起来、把并发顶上去的那一层，全功能与专业显卡则要考虑显示输出、图形驱动和行业软件的适配。把它们摆成四条跑道，是为了让采购先认赛道，再去比具体参数。</p><h2>看公告里那句进展</h2><p>最该被划重点的，不是产品名字，是那句“目前处于客户技术对接与订单需求沟通阶段”。这句话把交付状态说得很实：新品已经走到可以谈需求的门口，但还没有进入规模交付与公开报价的阶段。对正在排 2027 年预算的团队来说，这一句决定了动作顺序：先拿任务清单去对接，确认驱动、框架、整机与机房条件能不能对上，再谈数量与交期，而不是照着发布会上的峰值数字先下单。公开材料里也没有给出四款产品的统一价目表、实测功耗曲线和批量供货时间，把这些空白留着，比拿竞品参数替它填满要稳妥得多。同一份公告还把 MDC 2026 的日程放在一处，说明这轮对接会伴随开发者工具与软件栈的说明一起展开。</p><h2>S6000 跑哪一段？</h2><p>S6000 的关键词是“旗舰级”和“AI 基础设施核心算力”，指向的是训练与大规模推理共同吃紧的那一段。12 月 30 日的媒体报道提到，摩尔线程正式发布 S6000，并称其 AI 算力为上代 3 倍；这一表述来自发布口径，未见配套的第三方复测报告或完整测试条件。倍数本身要连同基准一起读：是在哪一个精度、哪一个模型、哪一种软件栈下测出来的，和机房里实际能跑出多少吞吐，中间还隔着编译、通信与调度。对集群采购方而言，S6000 更像是给下一代基础设施预留的一条主跑道，真正要签字之前，仍得把单卡功耗、卡间互联、机柜功率密度与液冷条件一并放进对接清单。旗舰跑得快不快是一回事，跑道能不能承住整列车是另一回事。</p><h2>T1000 的推理位置</h2><p>T1000 的写法和 S6000 明显不同，公告直接点了两个词：数据中心级 AI 推理、组建超节点。超节点要解决的不是单张卡的上限，而是把多张卡、多台机器在互联与调度上拧成一台更大的机器，让更大的模型参数量落得进去、让并发请求排得开。换句话说，T1000 争的是推理位置上的连续可用性：模型加载时间、首字等待、单请求成本以及扩容时能不能线性加机器，都比单次峰值算力更贴近业务的日常。截至 2026-12-30，公开公告没有披露 T1000 的超节点规模、互联带宽与具体并发成绩，几项指标要在技术对接和实测里逐项补齐。把推理卡按超节点来谈，采购方问的第一句话也该换一换：不是“单卡多快”，而是“加到第几台还能稳住”。</p><h2>先分清全功能与专业</h2><p>S180 与 X500 在公告里只各得了一句话，却恰好是四条跑道里最容易被混读的两条。全功能显卡强调通用显示、图形能力与日常计算覆盖，对应的是工作站、开发桌面和轻量调试；高性能专业显卡则更靠近仿真、可视化、专业软件认证与长时稳定输出。两类卡都可能被放进“国产 GPU”这一张大标签里，落到工位上却不是同一件工具：一个先把屏幕点亮、把开发环境跑顺，一个要保证行业软件在长时间渲染里不出错。开发者拿 S180 调试算子、验证驱动，设计或仿真团队拿 X500 跑专业负载，两者并不互相替代。把这层分清，选型会上少吵一轮“为什么不能一块卡通吃”的争论。</p><h2>三倍算力怎么换算？</h2><p>把“AI 算力为上代 3 倍”这句发布口径换算成工程语言，至少需要问三件事。第一，倍数对应的是哪种数值精度与算子组合，稀疏、低精度与真实业务里的混合负载不能画等号；第二，算力涨了之后，显存容量与带宽有没有同步跟上，否则卡吃得饱与装得下仍然打架；第三，卡间互联和软件栈能不能把多卡的效率带起来，单机三倍在集群里未必还是三倍。这些追问不是给发布口径挑刺，而是把宣传数字翻译成机柜里的可验收项。同一天公告里提到“相关 AI 基础设施产品”，本身也说明芯片之外的系统配套是这轮发布的组成部分。跑道划好了，还得看铺路材料够不够。</p><h2>对接清单怎么填</h2><p>技术对接阶段最有价值的动作，是把自己这一侧的任务写成一张可回查的清单。训练、推理、图形工作站三类负载先分开，标出模型规模、并发峰值、显存占用和允许的首字等待；再把机房侧的电流、机柜功率密度、散热方式与网络拓扑写进同一张表。摩尔线程公告里列出的四个型号，正好可以按这张表逐个对号，而不是先定型号再倒推场景。对还在观望的团队，另一条现实约束是订单需求沟通尚未结束，交期、价格与交付批次都要以对接后的书面确认为准；此时把“我们想试什么”说清楚，比急着锁定数量更容易拿到贴合的样机与工具链支持。清单空着，四条跑道就都只是名字。</p><h2>榜单之外看什么</h2><p>四款芯片同时出现，最容易生出的念头是给它们排个高低，可公告给出的信息更像一张分工图。旗舰算力、超节点推理、全功能显示与专业图形，各自对应不同的机房和工位；一个团队里甚至可能同时需要其中两条，而不是只选一个第一名。摩尔线程把新品放在 MDC 2026 的开发者日程里一起推，重点也在工具链与客户对接，而非单榜冲刺。等到批量交付、第三方复测和真实订单陆续落地，四条跑道各自能跑出多快的成绩才会有答案。眼下更稳的判断是：先把任务说准，再看哪条跑道接得住，别让一张榜单替自己决定整年的机柜布局。</p></div><section class="card-dark p-5 mt-5 legacy-faq"><h2 class="section-title text-2xl font-bold mb-4">常见问题</h2><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>MTT S6000 与 MTT T1000 的定位有什么不同？</h3><p class="faq-a">摩尔线程 12 月 29 日公告写明，MTT S6000 是继 MTT S5000 之后的新一代驱动 AI 基础设施核心算力的旗舰级 GPU；MTT T1000 是数据中心级 AI 推理 GPU，可组建承载更大模型参数量的超节点。前者偏核心算力，后者偏推理与集群承载，两者不是同一跑道的两个名次。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>“AI 算力为上代 3 倍”能直接当作采购依据吗？</h3><p class="faq-a">不能。12 月 30 日媒体报道中，摩尔线程称正式发布 S6000 且 AI 算力为上代 3 倍，属发布口径，公开材料未见完整测试条件与第三方复测。采购前应核对数值精度、算子覆盖、显存容量与带宽、卡间互联和软件栈适配，再折算到目标模型的实际吞吐与机柜功耗。</p></div><div class="faq-item"><h3 class="faq-q"><i class="fas fa-circle-question text-secondary me-2" aria-hidden="true"></i>现在下订单需要注意什么？</h3><p class="faq-a">公告写明四款产品目前处于客户技术对接与订单需求沟通阶段，尚未给出统一价目表、批量供货时间与实测功耗曲线。建议先按训练、推理、图形工作站分开列任务清单，写明模型规模、并发峰值、首字等待与机房功率密度，以对接后的书面确认为准。</p></div></section><div class="d-flex justify-content-center flex-wrap gap-2 mt-5"><a href="/articles/" class="btn-zouic">技术文章</a><a href="/boards/" class="btn-zouic">开源开发板</a><a href="/compare/" class="btn-zouic btn-zouic-primary">开发板对比</a></div></div></section></main><section id="follow" class="py-12" style="background: var(--color-bg-secondary);"><div class="container"><div class="newsletter-card"><div class="row align-items-center"><div class="col-lg-7"><h3 class="text-xl font-bold mb-2">关注「极客微栋」获取每周更新</h3><p class="text-secondary text-sm mb-4 mb-lg-0">开发板推荐、项目解析和硬件工程技巧，首发于微信公众号与知识星球。</p></div><div class="col-lg-5"><a href="/#follow" class="btn-zouic btn-zouic-primary btn-zouic-lg w-full text-center">查看关注方式</a><div class="newsletter-benefits"><span class="newsletter-benefit"><i class="fas fa-check"></i> 每周精选开发板推荐</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 独家项目深度解析</span><span class="newsletter-benefit"><i class="fas fa-check"></i> 公众号与知识星球同步更新</span></div></div></div></div></div></section><section class="py-4" aria-label="出品人"><div class="author-card"><div class="author-card-info"><div class="author-card-avatar"><i class="fas fa-microchip"></i></div><div><div class="author-card-name">出品人 · 极客微栋 <span>@GeekWaedon</span></div><div class="author-card-bio">硬件玩家，AI 实践者。这个网站就是我和 AI 一起「手搓」出来的。</div></div></div><div class="author-card-actions"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="author-card-planet"><i class="fas fa-star me-1"></i>加入知识星球</a><span class="author-card-mp"><i class="fab fa-weixin me-1"></i>微信公众号搜索：极客微栋</span></div></div></section><footer class="footer-zouic" role="contentinfo"><div class="container"><div class="row footer-main"><div class="col-lg-4 col-md-6 mb-4 mb-lg-0 footer-brand-col"><a href="/" class="footer-brand" aria-label="ZouIC 首页"><img class="footer-brand-mark" src="/static/images/favicon.svg" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ZouIC</span></a><p class="footer-tagline">聚合全球开源硬件平台的优质项目 · 仅供开发者参考</p><p class="footer-business-contact">
+                        商务合作 / 器件选型：
+                        <a href="mailto:waedon@zouic.com?subject=%E5%95%86%E5%8A%A1%E5%90%88%E4%BD%9C%E5%92%A8%E8%AF%A2"><i class="fas fa-envelope me-1" aria-hidden="true"></i>waedon@zouic.com</a></p><div class="footer-meta"><p class="footer-author">
+                            出品人 · <strong>极客微栋</strong><span class="footer-author-handle">@GeekWaedon</span></p><div class="footer-slash-tags"><span class="footer-slash-tag"><i class="fas fa-microchip"></i> 硬件爱好者</span><span class="footer-slash-tag"><i class="fas fa-robot"></i> AI 实践者</span><a href="/about#services" class="footer-slash-tag footer-slash-tag--highlight" title="企业微信服务商"><i class="fab fa-weixin"></i> 企业微信服务商
+                            </a></div></div><div class="footer-social"><a href="https://t.zsxq.com/BDSsv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知识星球 · 极客微栋" title="知识星球 · 极客微栋"><i class="fas fa-star"></i></a><a href="https://www.toutiao.com/c/user/token/CiYEH0OUN0c4uQAZwaCvZ5HtkmiEQRaiYxJlXpRtNjjknDsGcJ03ZxpJCjwAAAAAAAAAAAAAUQtiAiJy10qmxgQQnnhEN98sWPBxj96Z3cvIKDZB0AYJLEtS4_1q8HA9dh0q2Gyl-sUQisafDhjDxYPqBCIBA3Lpa3k=/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="今日头条 · 极客微栋" title="今日头条 · 极客微栋"><i class="fas fa-newspaper"></i></a><a href="https://www.iqiyi.com/u/2347359194/videos" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="爱奇艺号 · 极客微栋" title="爱奇艺号 · 极客微栋"><i class="fas fa-tv"></i></a><a href="https://weibo.com/u/1572006684" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微博 · @GeekWaedon" title="微博 · @GeekWaedon"><i class="fab fa-weibo"></i></a><a href="https://www.zhihu.com/people/Waedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="知乎 · 极客微栋" title="知乎 · 极客微栋"><i class="fab fa-zhihu"></i></a><a href="/#follow" class="footer-social-link" aria-label="微信公众号 · 极客微栋" title="微信公众号 · 极客微栋"><i class="fab fa-weixin"></i></a><a href="https://www.douyin.com/user/MS4wLjABAAAAHFzbdWymZenJ7DA7ru-dokt5aWg3M6e8UYaPbtEBfgA" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="抖音 · 极客微栋" title="抖音 · 极客微栋"><i class="fab fa-tiktok"></i></a><a href="https://weixin.qq.com/sph/AYgkenllNv" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="微信视频号 · 极客微栋" title="微信视频号 · 极客微栋"><i class="fas fa-video"></i></a><a href="https://space.bilibili.com/325938071" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="哔哩哔哩 · 极客微栋" title="哔哩哔哩 · 极客微栋"><i class="fab fa-bilibili"></i></a><a href="https://news.qq.com/omn/author/16506116" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="企鹅号 · 极客微栋" title="企鹅号 · 极客微栋"><i class="fab fa-qq"></i></a><a href="https://www.youtube.com/@GeekWaedon" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="YouTube · @GeekWaedon" title="YouTube · @GeekWaedon"><i class="fab fa-youtube"></i></a></div></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>产品</h5><ul><li><a href="/products/">产品介绍</a></li><li><a href="/services/">服务说明</a></li><li><a href="/services/website-building/">建站服务</a></li><li><a href="/services/component-matching/">元器件撮合</a></li><li><a href="/news/">站内动态</a></li><li><a href="/boards/">开源开发板</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>资源</h5><ul><li><a href="/board-guide/">选型指南</a></li><li><a href="/compare/">开发板对比</a></li><li><a href="/tutorials/">开发板教程</a></li><li><a href="/documentation/">技术文档</a></li><li><a href="/online-tools/">在线工具</a></li><li><a href="/tools/">硬件计算器</a></li><li><a href="/cases/">项目案例</a></li><li><a href="/help/">文档中心</a></li><li><a href="/games/resistor/">色环电阻识别挑战</a></li><li><a href="/dashuju/">数据大屏</a></li><li><a href="/rank/">极客榜</a></li></ul></div><div class="col-6 col-md-2 mb-4 mb-md-0"><h5>开源生态</h5><ul><li><a href="/open-source/">开源项目</a></li><li><a href="/all-projects/">全部项目</a></li><li><a href="/articles/">技术文章</a></li><li><a href="/ideas/">创意树洞</a></li><li><a href="/wechat/">公众号专栏</a></li><li><a href="/contribute/">贡献指南</a></li><li><a href="https://github.com/waedonwoo" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div><div class="col-6 col-md-2"><h5>关于</h5><ul><li><a href="/about/">关于我们</a></li><li><a href="/about/#contact">联系我们</a></li><li><a href="/licenses/">开源协议</a></li><li><a href="/pricing/">服务报价</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/terms/">服务条款</a></li><li><a href="/refund/">退款政策</a></li></ul></div></div><div class="footer-category-strip"><span class="footer-category-label">热门分类</span><div class="footer-category-links"><a href="/category/">全部</a><a href="/category/fpga/">FPGA</a><a href="/category/general/">综合</a><a href="/category/ai_hardware/">AI 硬件</a><a href="/category/vision/">机器视觉</a><a href="/category/esp32/">ESP32</a><a href="/category/robotics/">机器人</a><a href="/source/github/">GitHub</a><a href="/source/hackster/">Hackster.io</a><a href="/resources/">资源导航</a></div></div><div class="footer-producer-bar"><img src="/static/images/author/avatar-mascot.png" alt="极客微栋" width="40" height="40" loading="lazy" style="border-radius:50%;border:2px solid rgba(167,139,250,.5);background:var(--color-bg-tertiary);flex-shrink:0;"><div style="line-height:1.6;"><div class="font-bold" style="font-size:14px;color:var(--color-text-primary);">由 极客微栋 @GeekWaedon 一手打造 · <span style="color:#a78bfa;">人与 AI 协作</span></div><div class="text-xs text-secondary">一个真人运营的个人项目：从搭站、抓数据、写文章到画配图，都是本人（和 AI 智能体）一点点做出来的。 <a href="/about/" class="text-primary" style="text-decoration:none;">了解背后的那个人 →</a></div></div></div><div class="footer-bottom"><p>© 2026 ZouIC. All rights reserved.</p><p>本站聚合的开源项目仅供开发者参考：ZouIC 只做收录与索引，不托管代码与文件，版权与授权归原作者，遵循其各自开源协议。详情请参阅 <a href="/licenses/">开源协议</a> 页面。</p><p class="footer-hud-status"><span class="nav-hud-dot"></span>SYS.STATUS: OPERATIONAL // BUILD v3.0</p></div></div></footer><button id="backToTop" class="back-to-top" aria-label="返回顶部"><i class="fas fa-chevron-up"></i></button><div class="cmd-palette" id="cmdPalette" hidden><div class="cmd-backdrop" data-cmd-close></div><div class="cmd-dialog" role="dialog" aria-modal="true"
+             aria-label="站内智能搜索"><div class="cmd-input-row"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><input type="text" id="cmdInput" autocomplete="off" spellcheck="false"
+                       placeholder="搜索开发板、项目、文章，或直接输入问题…"
+                       aria-label="站内智能搜索"><kbd>ESC</kbd></div><div class="cmd-body" id="cmdBody"></div><div class="cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span class="cmd-foot-brand">ZouIC · SMART SEARCH</span></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script defer src="/static/js/smart-palette.js?v=20261111a"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Navbar scroll hide/show + glassmorphism state ---
+            const navbar = document.querySelector('.navbar-zouic');
+            let lastScrollY = window.scrollY;
+            let ticking = false;
+
+            if (navbar) {
+                window.addEventListener('scroll', function() {
+                    if (!ticking) {
+                        window.requestAnimationFrame(function() {
+                            const currentScrollY = window.scrollY;
+                            const scrollDelta = currentScrollY - lastScrollY;
+
+                            navbar.classList.toggle('navbar-scrolled', currentScrollY > 10);
+
+                            if (currentScrollY < 50) {
+                                navbar.classList.remove('navbar-hidden');
+                            } else if (scrollDelta > 50) {
+                                navbar.classList.add('navbar-hidden');
+                            } else if (scrollDelta < -20) {
+                                navbar.classList.remove('navbar-hidden');
+                            }
+
+                            lastScrollY = currentScrollY;
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                }, { passive: true });
+            }
+
+            // --- Scroll reveal ---
+            // Mark <html> as reveal-ready first, so the CSS only hides sections that
+            // have not entered the viewport; if the observer fails, reveal everything
+            // after 2s instead of leaving a blank screen.
+            const revealElements = document.querySelectorAll('.reveal');
+            document.documentElement.classList.add('reveal-ready');
+            if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(function(el) { revealObserver.observe(el); });
+                setTimeout(function() {
+                    revealElements.forEach(function(el) { el.classList.add('visible'); });
+                }, 2000);
+            } else if (revealElements.length > 0) {
+                revealElements.forEach(function(el) { el.classList.add('visible'); });
+            }
+
+            // --- Back to Top ---
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 300) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+            
+            // --- Search form handler ---
+            const handleSearch = function(e, queryId, typeId) {
+                e.preventDefault();
+                const queryInput = document.getElementById(queryId);
+                if (!queryInput || !queryInput.value.trim()) return;
+                const query = queryInput.value;
+                const typeEl = typeId ? document.getElementById(typeId) : null;
+                let url = '/search?q=' + encodeURIComponent(query);
+                if (typeEl && typeEl.value) url += '&type=' + encodeURIComponent(typeEl.value);
+                window.location.href = url;
+            };
+            
+            const navSearchForm = document.getElementById('searchForm');
+            if (navSearchForm) {
+                navSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'searchQuery', 'searchType');
+                });
+            }
+            
+            const heroSearchForm = document.getElementById('heroSearchForm');
+            if (heroSearchForm) {
+                heroSearchForm.addEventListener('submit', function(e) {
+                    handleSearch(e, 'heroSearchQuery', null);
+                });
+            }
+            
+            // --- Active nav link ---
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.navbar-zouic .nav-link').forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && currentPath.startsWith(href) && href !== '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                } else if (href === '/' && currentPath === '/') {
+                    link.classList.add('active');
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+
+            // --- Close mobile menu when a nav link is clicked ---
+            const navbarCollapse = document.getElementById('navbarNav');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            if (navbarCollapse) {
+                navbarCollapse.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        if (window.innerWidth < 992 && navbarCollapse.classList.contains('show') && navbarToggler) {
+                            navbarToggler.click();
+                        }
+                    });
+                });
+            }
+
+            // --- Collapse nested open dropdowns on outside click ---
+            document.addEventListener('click', function(e) {
+                if (navbar && !navbar.contains(e.target)) {
+                    const openDropdowns = document.querySelectorAll('.navbar .dropdown-menu.show');
+                    openDropdowns.forEach(function(menu) { menu.classList.remove('show'); });
+                    const toggles = document.querySelectorAll('.navbar .dropdown-toggle[aria-expanded="true"]');
+                    toggles.forEach(function(toggle) { toggle.setAttribute('aria-expanded', 'false'); });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // --- Share & Save helpers ---
+        window.copyToClipboard = function(text) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    const toast = document.createElement('div');
+                    toast.className = 'toast-zouic toast-zouic-success show';
+                    toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> 已复制';
+                    document.body.appendChild(toast);
+                    setTimeout(function() { toast.remove(); }, 3000);
+                });
+            }
+        };
+        
+        window.saveForLater = function(id) {
+            let saved = JSON.parse(localStorage.getItem('zouic_saved_boards') || '[]');
+            if (saved.includes(id)) {
+                saved = saved.filter(function(i) { return i !== id; });
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('已取消收藏');
+            } else {
+                saved.push(id);
+                localStorage.setItem('zouic_saved_boards', JSON.stringify(saved));
+                showToast('收藏成功');
+            }
+        };
+        
+        window.showToast = function(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-zouic toast-zouic-success show';
+            toast.innerHTML = '<i class="fas fa-check-circle" style="color: var(--color-success);"></i> ' + message;
+            document.body.appendChild(toast);
+            setTimeout(function() { toast.remove(); }, 3000);
+        };
+    </script>
+    
+    
+    
+    
+    <script defer src="/static/js/zouic-track.js?v=20261203a"
+            data-api="https://zouic-monitor-api.app.workbuddy.host" data-sharecode="OXY5X72F7D" data-site="zouic"></script>
+    
+    <img src="https://zouic-monitor-api.app.workbuddy.host/pixel?sharecode=OXY5X72F7D&amp;path=/articles/mthreads-s6000-four-chip-lanes-decision/" alt="" width="1" height="1" style="display:none" aria-hidden="true" onerror="this.style.display='none'">
+    
+    
+    <script>
+    (function () {
+        try {
+            if (localStorage.getItem('zouic.pa.off') === '1') return;
+        } catch (e) { /* localStorage 不可用时按默认加载 */ }
+        if (navigator.connection && navigator.connection.saveData) return;  // 省流量模式不加载
+
+        var VERSION = '1.12.4';
+        // jsDelivr 优先；国内访问不通时回落到 npmmirror 镜像
+        var SOURCES = [
+            ['https://cdn.jsdelivr.net/npm/page-agent@', VERSION, '/dist/iife/page-agent.demo.js'],
+            ['https://registry.npmmirror.com/page-agent/', VERSION, '/files/dist/iife/page-agent.demo.js']
+        ];
+        function params() {
+            var q = ['autoInit=true', 'showPanel=true', 'lang=zh-CN'];
+            var map = {model: 'zouic.pa.model', baseURL: 'zouic.pa.baseURL', apiKey: 'zouic.pa.apiKey'};
+            try {
+                Object.keys(map).forEach(function (k) {
+                    var v = localStorage.getItem(map[k]);
+                    if (v) q.push(k + '=' + encodeURIComponent(v));
+                });
+            } catch (e) {}
+            return q.join('&');
+        }
+        function load(i) {
+            if (i >= SOURCES.length || window.PageAgent) return;
+            var src = SOURCES[i];
+            var s = document.createElement('script');
+            s.src = src[0] + src[1] + src[2] + '?' + params();
+            s.crossOrigin = 'anonymous';
+            s.async = true;
+            s.onerror = function () { s.remove(); load(i + 1); };
+            document.head.appendChild(s);
+        }
+        // 页面加载完成后再拉脚本，避免影响首屏渲染
+        function boot() { setTimeout(function () { load(0); }, 600); }
+        if (document.readyState === 'complete') boot();
+        else window.addEventListener('load', boot, {once: true});
+    })();
+    </script>
+    
+</body></html>
